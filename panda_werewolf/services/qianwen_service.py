@@ -11,16 +11,63 @@ from panda_common.logger_config import logger
 class QianwenService:
     """阿里云千问模型服务"""
     
-    # API Keys池（9个玩家，可以循环使用）
-    API_KEYS = [
-        "sk-2f3f1f3b04ef4e76ad6501348e1cd5d3",
-        "sk-ce5c439bab084c319806015f21714a73",
-        "sk-2b8f6909a3154fe7932b026e10e0c532",
-        "sk-c818ea6ed80b44e9882fd668b2c755cd",
-        "sk-7a96ba155e2e400bacbdb0906a57f21e",
-        "sk-7c3fc2e0ff624e1fb4291e2757bf60f7",
-        "sk-58a8c9683e964e3e9b2704d6c2eb4b30"
-    ]
+    # API Keys池（延迟加载，从环境变量读取）
+    _API_KEYS = None
+    
+    @classmethod
+    def _load_api_keys(cls) -> list:
+        """
+        从环境变量加载 API Keys
+        
+        环境变量格式：
+        - QIANWEN_API_KEYS: 逗号分隔的多个 API keys，例如 "key1,key2,key3"
+        或者
+        - QIANWEN_API_KEY_0, QIANWEN_API_KEY_1, ... 等多个环境变量
+        
+        Returns:
+            API keys 列表
+        """
+        api_keys = []
+        
+        # 方式1: 从单个环境变量读取（逗号分隔）
+        keys_str = os.getenv("QIANWEN_API_KEYS", "")
+        if keys_str:
+            api_keys = [key.strip() for key in keys_str.split(",") if key.strip()]
+        
+        # 方式2: 从多个环境变量读取（QIANWEN_API_KEY_0, QIANWEN_API_KEY_1, ...）
+        if not api_keys:
+            index = 0
+            while True:
+                key = os.getenv(f"QIANWEN_API_KEY_{index}", None)
+                if key:
+                    api_keys.append(key)
+                    index += 1
+                else:
+                    break
+        
+        # 如果都没有，尝试读取单个 QIANWEN_API_KEY
+        if not api_keys:
+            single_key = os.getenv("QIANWEN_API_KEY", None)
+            if single_key:
+                api_keys = [single_key]
+        
+        if not api_keys:
+            raise ValueError(
+                "未找到 API Keys！请设置环境变量：\n"
+                "  - QIANWEN_API_KEYS (逗号分隔的多个keys)\n"
+                "  或 QIANWEN_API_KEY_0, QIANWEN_API_KEY_1, ... (多个环境变量)\n"
+                "  或 QIANWEN_API_KEY (单个key)\n"
+                "详见 .env.example 文件或 API_KEY_SETUP.md"
+            )
+        
+        return api_keys
+    
+    @classmethod
+    def _get_api_keys(cls) -> list:
+        """延迟加载 API keys（首次访问时从环境变量读取）"""
+        if cls._API_KEYS is None:
+            cls._API_KEYS = cls._load_api_keys()
+        return cls._API_KEYS
     
     # 北京地域base_url
     BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -35,8 +82,9 @@ class QianwenService:
         Args:
             api_key_index: API key的索引（0-2），用于为不同玩家分配不同的key
         """
-        self.api_key_index = api_key_index % len(self.API_KEYS)
-        self.api_key = self.API_KEYS[self.api_key_index]
+        api_keys = self._get_api_keys()
+        self.api_key_index = api_key_index % len(api_keys)
+        self.api_key = api_keys[self.api_key_index]
         
         self.client = OpenAI(
             api_key=self.api_key,
@@ -100,19 +148,19 @@ class QianwenService:
 class APIKeyManager:
     """API Key管理器 - 为不同玩家分配不同的key"""
     
-    API_KEYS = QianwenService.API_KEYS
-    
     @staticmethod
     def get_key_for_player(player_id: int) -> int:
         """
         为玩家分配API key索引
         
         Args:
-            player_id: 玩家ID (1-9)
+            player_id: 玩家ID (1-N)
         
         Returns:
-            API key索引 (0-2)
+            API key索引
         """
-        # 简单循环分配：Player 1-3用key 0, Player 4-6用key 1, Player 7-9用key 2
-        return (player_id - 1) % len(APIKeyManager.API_KEYS)
+        # 从环境变量加载 API keys
+        api_keys = QianwenService._get_api_keys()
+        # 简单循环分配：Player 1-3用key 0, Player 4-6用key 1, ...
+        return (player_id - 1) % len(api_keys)
 

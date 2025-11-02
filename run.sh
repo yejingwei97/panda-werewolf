@@ -27,6 +27,17 @@ fi
 echo "🔧 激活虚拟环境..."
 source venv/bin/activate
 
+# 加载 .env 文件（如果存在）
+if [ -f .env ]; then
+    echo "📝 加载环境变量配置文件..."
+    set -a  # 自动导出所有变量
+    source .env
+    set +a
+else
+    echo "⚠️  未找到 .env 文件，请确保已设置 QIANWEN_API_KEYS 环境变量"
+    echo "   参考 .env.example 文件创建 .env 文件"
+fi
+
 # 检查并安装依赖
 echo "📦 检查依赖包..."
 python -c "import openai" 2>/dev/null

@@ -51,3 +51,12 @@ logs/archive/
 test_*.py
 *_test_qianwen.py
 
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.env
+config.local.*
+secrets.yaml
+secrets.yml
+
