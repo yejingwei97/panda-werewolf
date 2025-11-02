@@ -1,0 +1,1495 @@
+{
+  "game_info": {
+    "total_players": 9,
+    "game_start_time": "20251102_113235",
+    "sheriff_id": 1,
+    "total_rounds": 3,
+    "game_result": "好人阵营胜利！所有狼人已被淘汰。",
+    "game_end_time": "20251102_113949"
+  },
+  "players": [
+    {
+      "player_id": 1,
+      "name": "Player 1",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": true,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 1
+    },
+    {
+      "player_id": 2,
+      "name": "Player 2",
+      "role": "预言家",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 3,
+      "votes_count": 3,
+      "night_actions_count": 3
+    },
+    {
+      "player_id": 3,
+      "name": "Player 3",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 3,
+      "votes_count": 3,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 4,
+      "name": "Player 4",
+      "role": "女巫",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 3,
+      "votes_count": 3,
+      "night_actions_count": 2
+    },
+    {
+      "player_id": 5,
+      "name": "Player 5",
+      "role": "猎人",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 6,
+      "name": "Player 6",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 7,
+      "name": "Player 7",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 8,
+      "name": "Player 8",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 3,
+      "votes_count": 3,
+      "night_actions_count": 2
+    },
+    {
+      "player_id": 9,
+      "name": "Player 9",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 1,
+            "content": {
+              "action_type": "attack",
+              "target_id": 2
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 2,
+            "content": {
+              "action_type": "check",
+              "target_id": 3,
+              "result": "村民"
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 4,
+            "content": {
+              "action_type": "save",
+              "target_id": 2
+            },
+            "phase": "night"
+          }
+        ],
+        "day": [
+          {
+            "event_type": "speech_order",
+            "player_id": 1,
+            "content": {
+              "reason": "警长 Player 1 决定从 Player 1 开始发言",
+              "first_speaker_id": 1,
+              "speech_order": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "昨晚平安夜，说明女巫可能用了解药救了人，或者压根没人被刀。但从现在局面看，信息太少，大家身份都很白，不容易直接抓狼。作为前置位发言，我更倾向于先观察后置位的表态，尤其是中后位置有没有跳神职或者带节奏的玩家。目前没有明确线索的情况下，不建议盲踩任何人。建议预言家如果活着，今天最好能给一个查验信息，帮助我们梳理方向。平民也不要着急暴露身份，避免被狼人记仇。接下来几位的发言很关键，特别是3号到6号位，希望你们不要划水，共同推进信息透明化。今天的重点是听逻辑，而不是急着站边。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 2,
+            "content": "昨晚是平安夜，说明女巫大概率用了救药，而被刀的是2号玩家。我作为预言家，昨晚查验了3号，结果是村民，这个信息我可以担保。现在1号发言比较谨慎，说要观察中后置位的动向，这本身没问题，但有一点值得注意：他提到“可能没人被刀”，可实际上刀口是存在的，只是被救了，这点信息掌握不准确，让我对他是否拿到确切信息存疑。不过暂时不能断定身份。目前查杀还没出，建议手握信息的神职，尤其是女巫，适当给一点信息帮助我们推进。今天建议大家重点听4到7号的发言，看有没有踩预言家或者反逻辑的点。好人请尽量暴露视角，帮我们归票。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "昨晚确实是平安夜，但根据2号玩家的发言，他被刀了并且被救，这说明女巫大概率用了救药。现在关键点在于——2号跳了预言家，查验3号是村民。这个信息目前无法验证，但逻辑上说得通。1号发言偏保守，说“可能没人被刀”，对夜晚机制理解不够准确，这点稍显奇怪，毕竟作为前置位却没能掌握基本事实，值得留意。不过暂时不下定论。我作为3号，被查验为村民，身份透明，愿意自证好人。如果后续有更多信息，建议女巫适当给出手法或救人细节来印证局势。今天重点应听4-7号位的发言，看是否有踩2号预言家或者出现反逻辑带节奏的情况。好人请积极归边，避免让狼队操控投票方向。当前暂无明确怀疑目标，但要警惕抢话、控场的行为。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "昨晚确实是有人被刀的，我是女巫，我救了Player 2，所以才是平安夜。救人是我基于自保和保护潜在神职的判断，目前看来这个决定是对的。Player 2跳预言家并查验3号是村民，这个信息现在能对上——因为我是唯一知道刀口在2号的人，他的发言没有编造，基本可以确认是真预言家。Player 1说“可能没人被刀”，说明他对夜晚机制不了解或故意模糊事实，身份存疑，需要后续观察。Player 3被查验为村民，发言也较平稳，暂时偏好人。建议今天听4到7号位的发言是否质疑预言家视角，重点盯是否有踩2号或者反推逻辑的点。好人请归边预言家，不要让狼队带偏节奏。暂不毒人，保留毒药给后续关键轮次。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "昨晚确实有人被刀，女巫救了2号，平安夜成立。现在2号跳预言家，查验3号是村民，这个信息已经被4号女巫的发言印证——刀口在2号，说明2号不可能自知被刀，他的查验逻辑成立，基本可以确定是真预言家。4号作为女巫，能准确说出救人细节，身份也相对扎实。反观1号发言说“可能没人被刀”，对基本事实掌握不清，显得异常，值得怀疑。3号被查验后发言偏稳，暂无问题。我作为5号，目前倾向相信2号预言家视角，建议好人统一归边，今天重点听6到9号是否踩预言家或出现逻辑断裂。狼队很可能试图质疑真预带节奏，大家要警惕反逻辑发言，投票阶段优先出嫌疑位。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "昨晚确实是有人被刀的，刀口在2号，女巫用了救药，所以是平安夜。现在4号明跳女巫，说她救了2号，这个信息非常关键——只有真正的女巫才知道刀口在哪，而2号跳预言家查验3号是村民，这个查验在女巫发言后得到了间接印证，逻辑闭环成立，基本可以确定2号是真预言家。反观1号发言说“可能没人被刀”，明显对夜晚机制理解有误，作为前置位却传递错误信息，非常可疑。3号被查验后发言平稳，暂无问题。我作为6号，目前认为2号预言家视角可信，建议好人统一归边，今天重点听7到9号是否质疑预言家、踩神职或出现逻辑矛盾。狼队大概率会试图搅乱视线，大家务必盯紧反逻辑点，投票阶段优先出1号这样的高危嫌疑位。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "昨晚确实有人被刀，刀口在2号，女巫用救药救了人，所以是平安夜。现在4号明跳女巫并准确说出救人细节，身份可信；2号跳预言家查验3号是村民，这个信息与女巫的发言形成闭环，逻辑成立，基本能确定是真预言家。1号发言说“可能没人被刀”，对基本事实掌握不清，显得异常，作为前置位却传递错误信息，非常可疑，值得重点怀疑。3号被查验后发言平稳，暂无问题。我作为7号，目前完全相信2号预言家视角，建议好人统一归边，今天听8、9号是否踩预、反逻辑或带节奏。狼队很可能试图质疑真预搅局，大家要盯紧发言漏洞，投票阶段优先出1号这样的高危位，避免让狼坑控场。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "昨晚确实是有人被刀的，刀口在2号，女巫救了人所以是平安夜。现在4号明跳女巫并准确说出救人细节，身份可信；2号跳预言家查验3号是村民，信息与女巫对得上，逻辑闭环成立，基本可以确定是真预言家。1号说“可能没人被刀”，明显对局势掌握不清或故意误导，非常可疑，值得重点怀疑。3号被查验后发言平稳，暂无问题。我作为8号，目前完全认同2号预言家视角，建议好人统一归边，听9号发言是否踩预、反逻辑或带节奏。狼队很可能试图质疑真预搅局，大家要盯紧漏洞，投票阶段优先出1号这样的高危位，避免让狼坑控场。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "昨晚确实有人被刀，刀口在2号，女巫救了人所以是平安夜。现在4号明跳女巫并准确说出救人细节，身份可信；2号跳预言家查验3号是村民，信息与女巫对得上，逻辑闭环成立，基本能确定是真预言家。1号说“可能没人被刀”，明显对局势掌握不清或故意误导，非常可疑，值得重点怀疑。3号被查验后发言平稳，暂无问题。我作为9号，完全认同2号预言家视角，建议好人统一归边，今天重点出1号这个高危嫌疑位。狼队很可能试图质疑真预搅局，但当前信息链完整，大家不要被带偏节奏，投票阶段务必集中出1号，避免让狼坑控场。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 1,
+            "content": "被投票淘汰（获得9.5票）",
+            "phase": "voting"
+          }
+        ],
+        "special": [
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 1,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 2,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 3,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 4,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 5,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 6,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 7,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 8,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 9,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 1,
+            "content": "我竞选警长，是因为我相信逻辑和发言的细节才能带好人走向胜利。目前局势尚不明朗，但昨晚的平安夜让我警觉——这意味着狼人可能在刻意控刀或自刀骗水。作为预言家，我首夜查验了7号为查杀，他作为悍跳狼必定要搅乱视野。如果我是好人，我会以验明信息为核心，结合发言漏洞与投票倾向，带领大家精准出狼。现在9号对7号的过度维护已显蹊跷，极可能是狼队友接应。我恳求大家信任我的查验，跟我走，才能撕开狼队伪装。警徽在我手中...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 2,
+            "content": "我是预言家，昨晚查验了Player 3，确认是狼人。我起跳竞选警长，是因为现在局势混乱，好人必须掌握警徽才能避免被带节奏。警下信息混乱，若让狼人上警反踩，好人将陷入被动。我若当选，会第一时间亮明查验，带队出杀，同时结合发言和投票行为持续追查悍跳狼与倒钩。好人请无脑跟我走，尤其被查验为好的玩家，请站稳视角，共同排坑。今晚狼坑大概率在3号周边，希望各位清醒判断，把警徽交给我，我们今晚归票落座，明天白天...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 3,
+            "content": "我想竞选警长，是因为我相信好人需要一个清醒、理性且愿意承担责任的领导者。目前游戏才刚开始，信息非常有限，但正因为如此，我们更不能乱投，要建立逻辑框架去分析后续的发言和行为。作为村民，我没有额外信息，但我有判断力和耐心。如果我是警长，我会优先关注首轮发言中的矛盾点，观察谁在带节奏、谁在无脑跟风。我会组织大家聚焦查验链和行动轨迹，推动有序讨论，杜绝盲猜。好人最大的优势就是坦荡，我会以公开、公正的态度主...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 4,
+            "content": "大家好，我是女巫，现在站出来竞选警长，是因为我相信自己有能力通过手里的信息帮助团队理清局势。目前9人存活，狼队很可能采取隐匿策略，甚至悍跳混淆视听。作为好人，我拥有自救和救人能力，能精准规避刀伤并掌握至少一次救人的机会，这让我在夜里有更强的容错率。如果当选警长，我会优先信任闭眼玩家的验人逻辑，结合发言状态综合判断，绝不在无证据时乱打标签。同时我会利用身份威慑狼人不敢轻举妄动，白天引导讨论聚焦矛盾点...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 5,
+            "content": "我是猎人，我竞选警长是因为我有翻牌即带队的能力。一旦查出信息，我能果断开枪带走威胁，给好人争取优势。目前九人全在，狼坑不明，但警上九人全部起跳是极不正常的信号，说明狼队很可能藏在其中混淆视听。我建议所有候选人自证身份、梳理逻辑，重点排查发言松散、站边混乱的人。如果我是警长，我会优先信任夜间有行动的角色，结合投票倾向锁定疑点玩家。猎人本身无视野，但我愿意扛起责任，用判断和担当为好人指明方向。请把警徽...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 6,
+            "content": "我是Player 1，我竞选警长是因为我相信清晰的逻辑和冷静的判断是当前局势最需要的。目前场上九人全部参选，信息几乎为零，但正因为如此，我们更需要一个能整合信息、主导发言顺序的警长来避免混乱。如果我是警长，我会优先让后置位玩家发言，压缩狼人操控节奏的空间。作为村民，我没有金水或查杀信息，但我愿意承担起组织讨论的责任，通过发言细节、归票逻辑和行为模式寻找破绽。我不会盲信任何人的身份，也会警惕抱团投票...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 7,
+            "content": "大家好，我是Player 1。我竞选警长，是因为我相信清晰的逻辑和冷静的分析是带好人走向胜利的关键。目前场上信息空白，但正因为如此，我们更需要一个中立、有条理的视角来梳理发言、统一投票方向。作为村民，我没有身份优势，正因如此我会更加谨慎，不偏信预言家查杀，而是结合发言、逻辑链和行为模式综合判断。如果我当选警长，我会优先保护疑似神职，推动归票机制，避免分散出错。同时我会主动暴露自己的视角，接受大家监...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 8,
+            "content": "我竞选警长，是因为我相信自己能冷静分析局势，带领大家走向胜利。目前游戏初期信息有限，但警徽的归属至关重要——它意味着查验优先权和带队方向。作为预言家或强身份玩家，我需要警徽来第一时间亮明查杀；即便我是平民，也会通过逻辑推理配合查杀推进。我认为现在所有候选人都有嫌疑，因此必须通过投票筛出划水或穿衣服的人。如果我是好人，我会以警徽流为核心，明确查杀后坚决带队抗推，绝不给狼人搅局机会。希望大家信任我，把...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 9,
+            "content": "我想竞选警长，是因为我相信自己有足够的逻辑和判断力，在这个混乱的局势中帮助大家理清方向。目前信息尚少，但越早建立清晰的发言秩序，越能暴露狼人的破绽。如果我是好人，我会优先关注发言中的逻辑矛盾与情绪操控，尤其是那些急于带队、制造恐慌的人。作为警长，我不会轻易交出警徽，会通过轮次对比和视角共享，让每个人的行为经得起推敲。我知道狼人擅长伪装，所以我不会轻信查杀，而是结合行为链做综合判断。请大家相信理性，...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_elected",
+            "player_id": 1,
+            "content": "当选警长",
+            "phase": "sheriff_election"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 8,
+            "content": {
+              "action_type": "attack",
+              "target_id": 5
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 2,
+            "content": {
+              "action_type": "check",
+              "target_id": 5,
+              "result": "猎人"
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "death",
+            "player_id": 5,
+            "content": "被狼人攻击死亡",
+            "phase": "night"
+          }
+        ],
+        "day": [
+          {
+            "event_type": "speech_order",
+            "player_id": null,
+            "content": {
+              "reason": "从死者下一位 Player 6 开始发言",
+              "first_speaker_id": 6,
+              "speech_order": [
+                6,
+                7,
+                8,
+                9,
+                2,
+                3,
+                4
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "昨晚狼人刀了5号，女巫没有选择救人，说明她可能还在保留毒药，也可能是被扛推压力影响。现在场上存活7人，1号已因发言漏洞过大被统一归票淘汰，当时全票出局，说明好人阵营在上一轮已经初步达成共识。目前2号预言家和4号女巫的双视角逻辑闭环依然成立，3号被查验为村民且发言平稳，大概率是好人。重点在于5号死亡后无人自跳神职，守卫、猎人等身份未亮明，需要警惕有人藏身份。今天听7到9号位的发言是否维持之前的归边逻辑，尤其注意是否有反水踩预或带节奏转移焦点的行为。建议继续围绕未归边或发言突变的玩家进行质疑，优先出嫌疑点大的目标，避免让狼队借机反扑。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "昨晚狼人刀了5号，女巫没有救，说明解药已经用过，毒药还在。目前场上7人，1号已被全票淘汰，当时归票非常统一，说明好人阵营对2号预言家和4号女巫的双视角是认可的。现在5号倒牌未跳神职，身份存疑，但更关键的是6号刚才发言中提到“3号被查验为村民且发言平稳，大概率是好人”，这其实是在重复已知信息，并未提供新视角，反而有点急于定调。反观8、9号尚未发言，我们需要重点听他们是否继续支持预女逻辑闭环。我作为7号，坚持第一轮立场：2号是真预言家，4号是真女巫，3号偏好人，当前焦点应放在后置位是否有反水踩预或带节奏的行为。建议今天优先出未归边或发言突变的高危目标，不能让狼队借5号之死搅乱局势。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "昨晚狼刀5号，女巫没救，说明解药已用在上一轮，毒药大概率还在。目前场上7人，1号已被全票带走，当时归票非常统一，基本确认了2号预言家和4号女巫的双视角闭环成立，3号被查验为村民且发言平稳，可信度高。6号和7号刚才的发言都在巩固这个逻辑链，但值得注意的是，他们反复强调“维持归边”，却没人提出新的信息或质疑点，反而有点急于定调，压制后续讨论空间。8、9号位还没发言，尤其是9号作为最后置位，他的态度至关重要。我建议今天重点听9号是否坚定站边预女，若出现摇摆或微妙措辞，要警惕双狼控场可能。当前局势好人占优，但需防狼队借势反推。今天优先出未归边或节奏异常者。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "昨晚狼刀5号，女巫没救，说明解药已经用在上一轮，毒药大概率还在。目前场上7人，1号已被全票带走，当时归票极其统一，基本坐实了2号预言家和4号女巫的双视角闭环，3号被查验为村民且全程发言平稳，可信度很高。6、7、8号接连重复强调预女逻辑成立，但缺乏新信息输出，反而有种强行定调的感觉。尤其是6号，作为前置位第一个发言，直接定义3号是好人，节奏引导意味太重。而5号死前并未跳神职，身份存疑，可能是守卫或普通村民，但他的沉默也让场上信息断层。现在关键是听后置位是否有人反水踩预。我作为9号，坚持第一轮立场：2号是真预言家，4号是真女巫，当前焦点应放在6号这种带节奏过狠的玩家身上，建议今天优先出6号，防狼队...",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 2,
+            "content": "昨晚我查验了5号，结果是猎人，这意味着他并非被女巫救起的刀口，而是实实在在被狼人击杀出局的神职。这个信息非常关键——5号作为猎人倒牌未翻牌，要么是被狼队误导集火，要么就是狼队有意控刀避开女巫毒药轮次。现在6、7、8、9号接连强调“预女双视角成立”，看似站边稳固，但集体回避对5号身份的深入讨论，反而急于定调归票方向，这很不正常。尤其是6号第一个发言就定义3号是好人，节奏引导过于明显。当前局势好人确实占优，但正因为如此，狼队更可能藏在看似统一的归边里搅局。我建议今天重点 scrutinize 6号和9号的发言动机，防备双狼控场反推。优先出节奏异常、带节奏过狠的高危位。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "昨晚狼刀5号，女巫没救，说明解药已经用在上一轮救了2号，毒药大概率还在。现在场上7人，1号已被全票淘汰，当时归票极其统一，基本确认了2号预言家、4号女巫的双视角闭环成立，3号被查验为村民且我本人全程发言稳定，身份透明，无需多洗。  \n\n但本轮6、7、8、9号接连重复强调“预女成立”，却无人深入分析5号猎人身份的意义，反而急于定调出人方向，尤其6号作为首置位直接定义好人阵营，节奏引导过强；9号甚至突然转向建议出6号，逻辑突兀。而2号刚明确查杀5号是猎人，这才是关键信息——5号作为神职未翻牌被刀，说明狼队掌握信息精准，极可能有内隐狼或倒钩。  \n\n当前焦点应是排查谁在刻意回避5号身份、转移视线。建...",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "昨晚狼刀5号，我确实没有使用解药，因为解药已在上一轮救了2号，这是公开信息。目前毒药仍在手中，尚未使用。2号查验5号是猎人，这个查杀非常关键——5号作为神职被刀未翻牌，说明狼队精准控刀，极可能掌握内部信息。6、7、8、9号接连强调“预女闭环”，却回避5号身份的冲击性，反而急于定调出人，尤其6号首置位就定义3号是好人，节奏引导过重。9号突然转向建议出6号，逻辑突兀。当前焦点应是排查谁在淡化猎人死亡的信息。我支持2号查杀，建议重点 scrutinize 6号和9号的立场漂移，防双狼控场。今天优先出带节奏、回避核心信息的高危目标。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 6,
+            "content": "被投票淘汰（获得7票）",
+            "phase": "voting"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 8,
+            "content": {
+              "action_type": "attack",
+              "target_id": 7
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 2,
+            "content": {
+              "action_type": "check",
+              "target_id": 7,
+              "result": "村民"
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 4,
+            "content": {
+              "action_type": "poison",
+              "target_id": 9
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "death",
+            "player_id": 7,
+            "content": "被狼人攻击死亡",
+            "phase": "night"
+          },
+          {
+            "event_type": "death",
+            "player_id": 9,
+            "content": "被女巫毒死",
+            "phase": "night"
+          }
+        ],
+        "day": [
+          {
+            "event_type": "speech_order",
+            "player_id": null,
+            "content": {
+              "reason": "从死者下一位 Player 8 开始发言",
+              "first_speaker_id": 8,
+              "speech_order": [
+                8,
+                2,
+                3,
+                4
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "昨晚狼刀5号，女巫没救，解药早已用在2号身上，毒药还在是明确的。目前场上只剩四人，局势非常清晰：2号预言家查验5号是猎人，这个查杀信息已被女巫和3号共同认可，逻辑链完整。而6号作为前置位第一个发言，全程强调归边却回避猎人死亡的关键点，甚至试图定义3号是好人，节奏引导太强，最终被票出也说明大家意识到了问题。现在7号还在重复站边预女，但缺乏新视角，反而显得过于一致。8号位的我此前已多次表达对统一归边中潜在控场的警惕，当前更需防双狼残局反扑。建议今天重点 scrutinize 7号是否过度维护现有格局，避免让狼队借势翻盘。投票优先出节奏异常、掩盖核心信息者。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 2,
+            "content": "昨晚我查验了7号，结果是村民。这个信息现在可以公开——7号并非狼人，身份偏好人。目前场上只剩四人，局势更加清晰：2号预言家（即我）的查验链始终真实可靠，4号女巫救人逻辑成立，3号被查验为村民且发言稳定，而6号已在上轮被票出，其首置位强行定调、引导归边的行为已被多数人识破。8号本轮发言提到“防双狼反扑”，看似警觉，却刻意回避7号查验结果，反而持续施压7号，节奏引导明显。7号虽站边一致，但并无异常带节奏行为，而8号作为唯一未被查杀且掌握“女巫用药”细节的人，至今未被深究，嫌疑极大。建议今天出8号，以防残局控场翻盘。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "昨晚狼刀7号，而2号明确查验7号是村民，这意味着7号身份进一步做实，属于偏好人阵营。目前场上只剩四人，2号预言家视角始终稳定，4号女巫用药逻辑清晰，3号即我本人被查验为村民且全程发言无归边压力下仍坚持独立分析，身份透明。反观8号，本轮发言看似警觉“防双狼”，却刻意回避2号查杀7号的关键信息，反而引导对7号的质疑，节奏操控极为隐蔽。更值得注意的是，8号作为唯一未被查验、也未被深究的角色，始终掌握“女巫用药”细节却不被挑战，极可能藏有狼坑。当前局势已非常明朗，建议出8号，杜绝残局反扑可能。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "昨晚狼刀7号，而2号查验7号是村民，这个信息已经坐实了7号的好人身份。目前场上仅剩四人，局势非常清晰：2号预言家视角始终稳定，查验链真实可信，我和3号的身份也早已亮明且无矛盾。反观8号，整轮发言看似警觉，却刻意回避2号查杀7号这一关键事实，反而持续引导对7号的质疑，节奏操控极其隐蔽。更可疑的是，8号作为唯一未被查验、也未被深究的角色，掌握大量信息却不被挑战，极可能藏有狼坑。当前好人已占优，但必须警惕残局双狼反扑。我建议今天出8号，杜绝任何翻盘可能。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 8
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 8
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 8
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 8,
+            "content": "被投票淘汰（获得3票）",
+            "phase": "voting"
+          }
+        ]
+      }
+    }
+  ],
+  "game_history": [
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 1,
+      "content": {
+        "action_type": "attack",
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 2,
+      "content": {
+        "action_type": "check",
+        "target_id": 3,
+        "result": "村民"
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 4,
+      "content": {
+        "action_type": "save",
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 1,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 2,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 3,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 4,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 5,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 6,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 7,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 8,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 9,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 1,
+      "content": "我竞选警长，是因为我相信逻辑和发言的细节才能带好人走向胜利。目前局势尚不明朗，但昨晚的平安夜让我警觉——这意味着狼人可能在刻意控刀或自刀骗水。作为预言家，我首夜查验了7号为查杀，他作为悍跳狼必定要搅乱视野。如果我是好人，我会以验明信息为核心，结合发言漏洞与投票倾向，带领大家精准出狼。现在9号对7号的过度维护已显蹊跷，极可能是狼队友接应。我恳求大家信任我的查验，跟我走，才能撕开狼队伪装。警徽在我手中..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 2,
+      "content": "我是预言家，昨晚查验了Player 3，确认是狼人。我起跳竞选警长，是因为现在局势混乱，好人必须掌握警徽才能避免被带节奏。警下信息混乱，若让狼人上警反踩，好人将陷入被动。我若当选，会第一时间亮明查验，带队出杀，同时结合发言和投票行为持续追查悍跳狼与倒钩。好人请无脑跟我走，尤其被查验为好的玩家，请站稳视角，共同排坑。今晚狼坑大概率在3号周边，希望各位清醒判断，把警徽交给我，我们今晚归票落座，明天白天..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 3,
+      "content": "我想竞选警长，是因为我相信好人需要一个清醒、理性且愿意承担责任的领导者。目前游戏才刚开始，信息非常有限，但正因为如此，我们更不能乱投，要建立逻辑框架去分析后续的发言和行为。作为村民，我没有额外信息，但我有判断力和耐心。如果我是警长，我会优先关注首轮发言中的矛盾点，观察谁在带节奏、谁在无脑跟风。我会组织大家聚焦查验链和行动轨迹，推动有序讨论，杜绝盲猜。好人最大的优势就是坦荡，我会以公开、公正的态度主..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 4,
+      "content": "大家好，我是女巫，现在站出来竞选警长，是因为我相信自己有能力通过手里的信息帮助团队理清局势。目前9人存活，狼队很可能采取隐匿策略，甚至悍跳混淆视听。作为好人，我拥有自救和救人能力，能精准规避刀伤并掌握至少一次救人的机会，这让我在夜里有更强的容错率。如果当选警长，我会优先信任闭眼玩家的验人逻辑，结合发言状态综合判断，绝不在无证据时乱打标签。同时我会利用身份威慑狼人不敢轻举妄动，白天引导讨论聚焦矛盾点..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 5,
+      "content": "我是猎人，我竞选警长是因为我有翻牌即带队的能力。一旦查出信息，我能果断开枪带走威胁，给好人争取优势。目前九人全在，狼坑不明，但警上九人全部起跳是极不正常的信号，说明狼队很可能藏在其中混淆视听。我建议所有候选人自证身份、梳理逻辑，重点排查发言松散、站边混乱的人。如果我是警长，我会优先信任夜间有行动的角色，结合投票倾向锁定疑点玩家。猎人本身无视野，但我愿意扛起责任，用判断和担当为好人指明方向。请把警徽..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 6,
+      "content": "我是Player 1，我竞选警长是因为我相信清晰的逻辑和冷静的判断是当前局势最需要的。目前场上九人全部参选，信息几乎为零，但正因为如此，我们更需要一个能整合信息、主导发言顺序的警长来避免混乱。如果我是警长，我会优先让后置位玩家发言，压缩狼人操控节奏的空间。作为村民，我没有金水或查杀信息，但我愿意承担起组织讨论的责任，通过发言细节、归票逻辑和行为模式寻找破绽。我不会盲信任何人的身份，也会警惕抱团投票..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 7,
+      "content": "大家好，我是Player 1。我竞选警长，是因为我相信清晰的逻辑和冷静的分析是带好人走向胜利的关键。目前场上信息空白，但正因为如此，我们更需要一个中立、有条理的视角来梳理发言、统一投票方向。作为村民，我没有身份优势，正因如此我会更加谨慎，不偏信预言家查杀，而是结合发言、逻辑链和行为模式综合判断。如果我当选警长，我会优先保护疑似神职，推动归票机制，避免分散出错。同时我会主动暴露自己的视角，接受大家监..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 8,
+      "content": "我竞选警长，是因为我相信自己能冷静分析局势，带领大家走向胜利。目前游戏初期信息有限，但警徽的归属至关重要——它意味着查验优先权和带队方向。作为预言家或强身份玩家，我需要警徽来第一时间亮明查杀；即便我是平民，也会通过逻辑推理配合查杀推进。我认为现在所有候选人都有嫌疑，因此必须通过投票筛出划水或穿衣服的人。如果我是好人，我会以警徽流为核心，明确查杀后坚决带队抗推，绝不给狼人搅局机会。希望大家信任我，把..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 9,
+      "content": "我想竞选警长，是因为我相信自己有足够的逻辑和判断力，在这个混乱的局势中帮助大家理清方向。目前信息尚少，但越早建立清晰的发言秩序，越能暴露狼人的破绽。如果我是好人，我会优先关注发言中的逻辑矛盾与情绪操控，尤其是那些急于带队、制造恐慌的人。作为警长，我不会轻易交出警徽，会通过轮次对比和视角共享，让每个人的行为经得起推敲。我知道狼人擅长伪装，所以我不会轻信查杀，而是结合行为链做综合判断。请大家相信理性，..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_elected",
+      "player_id": 1,
+      "content": "当选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 1,
+      "content": {
+        "reason": "警长 Player 1 决定从 Player 1 开始发言",
+        "first_speaker_id": 1,
+        "speech_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "昨晚平安夜，说明女巫可能用了解药救了人，或者压根没人被刀。但从现在局面看，信息太少，大家身份都很白，不容易直接抓狼。作为前置位发言，我更倾向于先观察后置位的表态，尤其是中后位置有没有跳神职或者带节奏的玩家。目前没有明确线索的情况下，不建议盲踩任何人。建议预言家如果活着，今天最好能给一个查验信息，帮助我们梳理方向。平民也不要着急暴露身份，避免被狼人记仇。接下来几位的发言很关键，特别是3号到6号位，希望你们不要划水，共同推进信息透明化。今天的重点是听逻辑，而不是急着站边。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 2,
+      "content": "昨晚是平安夜，说明女巫大概率用了救药，而被刀的是2号玩家。我作为预言家，昨晚查验了3号，结果是村民，这个信息我可以担保。现在1号发言比较谨慎，说要观察中后置位的动向，这本身没问题，但有一点值得注意：他提到“可能没人被刀”，可实际上刀口是存在的，只是被救了，这点信息掌握不准确，让我对他是否拿到确切信息存疑。不过暂时不能断定身份。目前查杀还没出，建议手握信息的神职，尤其是女巫，适当给一点信息帮助我们推进。今天建议大家重点听4到7号的发言，看有没有踩预言家或者反逻辑的点。好人请尽量暴露视角，帮我们归票。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "昨晚确实是平安夜，但根据2号玩家的发言，他被刀了并且被救，这说明女巫大概率用了救药。现在关键点在于——2号跳了预言家，查验3号是村民。这个信息目前无法验证，但逻辑上说得通。1号发言偏保守，说“可能没人被刀”，对夜晚机制理解不够准确，这点稍显奇怪，毕竟作为前置位却没能掌握基本事实，值得留意。不过暂时不下定论。我作为3号，被查验为村民，身份透明，愿意自证好人。如果后续有更多信息，建议女巫适当给出手法或救人细节来印证局势。今天重点应听4-7号位的发言，看是否有踩2号预言家或者出现反逻辑带节奏的情况。好人请积极归边，避免让狼队操控投票方向。当前暂无明确怀疑目标，但要警惕抢话、控场的行为。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "昨晚确实是有人被刀的，我是女巫，我救了Player 2，所以才是平安夜。救人是我基于自保和保护潜在神职的判断，目前看来这个决定是对的。Player 2跳预言家并查验3号是村民，这个信息现在能对上——因为我是唯一知道刀口在2号的人，他的发言没有编造，基本可以确认是真预言家。Player 1说“可能没人被刀”，说明他对夜晚机制不了解或故意模糊事实，身份存疑，需要后续观察。Player 3被查验为村民，发言也较平稳，暂时偏好人。建议今天听4到7号位的发言是否质疑预言家视角，重点盯是否有踩2号或者反推逻辑的点。好人请归边预言家，不要让狼队带偏节奏。暂不毒人，保留毒药给后续关键轮次。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "昨晚确实有人被刀，女巫救了2号，平安夜成立。现在2号跳预言家，查验3号是村民，这个信息已经被4号女巫的发言印证——刀口在2号，说明2号不可能自知被刀，他的查验逻辑成立，基本可以确定是真预言家。4号作为女巫，能准确说出救人细节，身份也相对扎实。反观1号发言说“可能没人被刀”，对基本事实掌握不清，显得异常，值得怀疑。3号被查验后发言偏稳，暂无问题。我作为5号，目前倾向相信2号预言家视角，建议好人统一归边，今天重点听6到9号是否踩预言家或出现逻辑断裂。狼队很可能试图质疑真预带节奏，大家要警惕反逻辑发言，投票阶段优先出嫌疑位。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "昨晚确实是有人被刀的，刀口在2号，女巫用了救药，所以是平安夜。现在4号明跳女巫，说她救了2号，这个信息非常关键——只有真正的女巫才知道刀口在哪，而2号跳预言家查验3号是村民，这个查验在女巫发言后得到了间接印证，逻辑闭环成立，基本可以确定2号是真预言家。反观1号发言说“可能没人被刀”，明显对夜晚机制理解有误，作为前置位却传递错误信息，非常可疑。3号被查验后发言平稳，暂无问题。我作为6号，目前认为2号预言家视角可信，建议好人统一归边，今天重点听7到9号是否质疑预言家、踩神职或出现逻辑矛盾。狼队大概率会试图搅乱视线，大家务必盯紧反逻辑点，投票阶段优先出1号这样的高危嫌疑位。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "昨晚确实有人被刀，刀口在2号，女巫用救药救了人，所以是平安夜。现在4号明跳女巫并准确说出救人细节，身份可信；2号跳预言家查验3号是村民，这个信息与女巫的发言形成闭环，逻辑成立，基本能确定是真预言家。1号发言说“可能没人被刀”，对基本事实掌握不清，显得异常，作为前置位却传递错误信息，非常可疑，值得重点怀疑。3号被查验后发言平稳，暂无问题。我作为7号，目前完全相信2号预言家视角，建议好人统一归边，今天听8、9号是否踩预、反逻辑或带节奏。狼队很可能试图质疑真预搅局，大家要盯紧发言漏洞，投票阶段优先出1号这样的高危位，避免让狼坑控场。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "昨晚确实是有人被刀的，刀口在2号，女巫救了人所以是平安夜。现在4号明跳女巫并准确说出救人细节，身份可信；2号跳预言家查验3号是村民，信息与女巫对得上，逻辑闭环成立，基本可以确定是真预言家。1号说“可能没人被刀”，明显对局势掌握不清或故意误导，非常可疑，值得重点怀疑。3号被查验后发言平稳，暂无问题。我作为8号，目前完全认同2号预言家视角，建议好人统一归边，听9号发言是否踩预、反逻辑或带节奏。狼队很可能试图质疑真预搅局，大家要盯紧漏洞，投票阶段优先出1号这样的高危位，避免让狼坑控场。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "昨晚确实有人被刀，刀口在2号，女巫救了人所以是平安夜。现在4号明跳女巫并准确说出救人细节，身份可信；2号跳预言家查验3号是村民，信息与女巫对得上，逻辑闭环成立，基本能确定是真预言家。1号说“可能没人被刀”，明显对局势掌握不清或故意误导，非常可疑，值得重点怀疑。3号被查验后发言平稳，暂无问题。我作为9号，完全认同2号预言家视角，建议好人统一归边，今天重点出1号这个高危嫌疑位。狼队很可能试图质疑真预搅局，但当前信息链完整，大家不要被带偏节奏，投票阶段务必集中出1号，避免让狼坑控场。"
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 1,
+      "content": "被投票淘汰（获得9.5票）"
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 8,
+      "content": {
+        "action_type": "attack",
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 2,
+      "content": {
+        "action_type": "check",
+        "target_id": 5,
+        "result": "猎人"
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "death",
+      "player_id": 5,
+      "content": "被狼人攻击死亡"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": null,
+      "content": {
+        "reason": "从死者下一位 Player 6 开始发言",
+        "first_speaker_id": 6,
+        "speech_order": [
+          6,
+          7,
+          8,
+          9,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "昨晚狼人刀了5号，女巫没有选择救人，说明她可能还在保留毒药，也可能是被扛推压力影响。现在场上存活7人，1号已因发言漏洞过大被统一归票淘汰，当时全票出局，说明好人阵营在上一轮已经初步达成共识。目前2号预言家和4号女巫的双视角逻辑闭环依然成立，3号被查验为村民且发言平稳，大概率是好人。重点在于5号死亡后无人自跳神职，守卫、猎人等身份未亮明，需要警惕有人藏身份。今天听7到9号位的发言是否维持之前的归边逻辑，尤其注意是否有反水踩预或带节奏转移焦点的行为。建议继续围绕未归边或发言突变的玩家进行质疑，优先出嫌疑点大的目标，避免让狼队借机反扑。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "昨晚狼人刀了5号，女巫没有救，说明解药已经用过，毒药还在。目前场上7人，1号已被全票淘汰，当时归票非常统一，说明好人阵营对2号预言家和4号女巫的双视角是认可的。现在5号倒牌未跳神职，身份存疑，但更关键的是6号刚才发言中提到“3号被查验为村民且发言平稳，大概率是好人”，这其实是在重复已知信息，并未提供新视角，反而有点急于定调。反观8、9号尚未发言，我们需要重点听他们是否继续支持预女逻辑闭环。我作为7号，坚持第一轮立场：2号是真预言家，4号是真女巫，3号偏好人，当前焦点应放在后置位是否有反水踩预或带节奏的行为。建议今天优先出未归边或发言突变的高危目标，不能让狼队借5号之死搅乱局势。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "昨晚狼刀5号，女巫没救，说明解药已用在上一轮，毒药大概率还在。目前场上7人，1号已被全票带走，当时归票非常统一，基本确认了2号预言家和4号女巫的双视角闭环成立，3号被查验为村民且发言平稳，可信度高。6号和7号刚才的发言都在巩固这个逻辑链，但值得注意的是，他们反复强调“维持归边”，却没人提出新的信息或质疑点，反而有点急于定调，压制后续讨论空间。8、9号位还没发言，尤其是9号作为最后置位，他的态度至关重要。我建议今天重点听9号是否坚定站边预女，若出现摇摆或微妙措辞，要警惕双狼控场可能。当前局势好人占优，但需防狼队借势反推。今天优先出未归边或节奏异常者。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "昨晚狼刀5号，女巫没救，说明解药已经用在上一轮，毒药大概率还在。目前场上7人，1号已被全票带走，当时归票极其统一，基本坐实了2号预言家和4号女巫的双视角闭环，3号被查验为村民且全程发言平稳，可信度很高。6、7、8号接连重复强调预女逻辑成立，但缺乏新信息输出，反而有种强行定调的感觉。尤其是6号，作为前置位第一个发言，直接定义3号是好人，节奏引导意味太重。而5号死前并未跳神职，身份存疑，可能是守卫或普通村民，但他的沉默也让场上信息断层。现在关键是听后置位是否有人反水踩预。我作为9号，坚持第一轮立场：2号是真预言家，4号是真女巫，当前焦点应放在6号这种带节奏过狠的玩家身上，建议今天优先出6号，防狼队..."
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 2,
+      "content": "昨晚我查验了5号，结果是猎人，这意味着他并非被女巫救起的刀口，而是实实在在被狼人击杀出局的神职。这个信息非常关键——5号作为猎人倒牌未翻牌，要么是被狼队误导集火，要么就是狼队有意控刀避开女巫毒药轮次。现在6、7、8、9号接连强调“预女双视角成立”，看似站边稳固，但集体回避对5号身份的深入讨论，反而急于定调归票方向，这很不正常。尤其是6号第一个发言就定义3号是好人，节奏引导过于明显。当前局势好人确实占优，但正因为如此，狼队更可能藏在看似统一的归边里搅局。我建议今天重点 scrutinize 6号和9号的发言动机，防备双狼控场反推。优先出节奏异常、带节奏过狠的高危位。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "昨晚狼刀5号，女巫没救，说明解药已经用在上一轮救了2号，毒药大概率还在。现在场上7人，1号已被全票淘汰，当时归票极其统一，基本确认了2号预言家、4号女巫的双视角闭环成立，3号被查验为村民且我本人全程发言稳定，身份透明，无需多洗。  \n\n但本轮6、7、8、9号接连重复强调“预女成立”，却无人深入分析5号猎人身份的意义，反而急于定调出人方向，尤其6号作为首置位直接定义好人阵营，节奏引导过强；9号甚至突然转向建议出6号，逻辑突兀。而2号刚明确查杀5号是猎人，这才是关键信息——5号作为神职未翻牌被刀，说明狼队掌握信息精准，极可能有内隐狼或倒钩。  \n\n当前焦点应是排查谁在刻意回避5号身份、转移视线。建..."
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "昨晚狼刀5号，我确实没有使用解药，因为解药已在上一轮救了2号，这是公开信息。目前毒药仍在手中，尚未使用。2号查验5号是猎人，这个查杀非常关键——5号作为神职被刀未翻牌，说明狼队精准控刀，极可能掌握内部信息。6、7、8、9号接连强调“预女闭环”，却回避5号身份的冲击性，反而急于定调出人，尤其6号首置位就定义3号是好人，节奏引导过重。9号突然转向建议出6号，逻辑突兀。当前焦点应是排查谁在淡化猎人死亡的信息。我支持2号查杀，建议重点 scrutinize 6号和9号的立场漂移，防双狼控场。今天优先出带节奏、回避核心信息的高危目标。"
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 6,
+      "content": "被投票淘汰（获得7票）"
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 8,
+      "content": {
+        "action_type": "attack",
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 2,
+      "content": {
+        "action_type": "check",
+        "target_id": 7,
+        "result": "村民"
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 4,
+      "content": {
+        "action_type": "poison",
+        "target_id": 9
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "death",
+      "player_id": 7,
+      "content": "被狼人攻击死亡"
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "death",
+      "player_id": 9,
+      "content": "被女巫毒死"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": null,
+      "content": {
+        "reason": "从死者下一位 Player 8 开始发言",
+        "first_speaker_id": 8,
+        "speech_order": [
+          8,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "昨晚狼刀5号，女巫没救，解药早已用在2号身上，毒药还在是明确的。目前场上只剩四人，局势非常清晰：2号预言家查验5号是猎人，这个查杀信息已被女巫和3号共同认可，逻辑链完整。而6号作为前置位第一个发言，全程强调归边却回避猎人死亡的关键点，甚至试图定义3号是好人，节奏引导太强，最终被票出也说明大家意识到了问题。现在7号还在重复站边预女，但缺乏新视角，反而显得过于一致。8号位的我此前已多次表达对统一归边中潜在控场的警惕，当前更需防双狼残局反扑。建议今天重点 scrutinize 7号是否过度维护现有格局，避免让狼队借势翻盘。投票优先出节奏异常、掩盖核心信息者。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 2,
+      "content": "昨晚我查验了7号，结果是村民。这个信息现在可以公开——7号并非狼人，身份偏好人。目前场上只剩四人，局势更加清晰：2号预言家（即我）的查验链始终真实可靠，4号女巫救人逻辑成立，3号被查验为村民且发言稳定，而6号已在上轮被票出，其首置位强行定调、引导归边的行为已被多数人识破。8号本轮发言提到“防双狼反扑”，看似警觉，却刻意回避7号查验结果，反而持续施压7号，节奏引导明显。7号虽站边一致，但并无异常带节奏行为，而8号作为唯一未被查杀且掌握“女巫用药”细节的人，至今未被深究，嫌疑极大。建议今天出8号，以防残局控场翻盘。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "昨晚狼刀7号，而2号明确查验7号是村民，这意味着7号身份进一步做实，属于偏好人阵营。目前场上只剩四人，2号预言家视角始终稳定，4号女巫用药逻辑清晰，3号即我本人被查验为村民且全程发言无归边压力下仍坚持独立分析，身份透明。反观8号，本轮发言看似警觉“防双狼”，却刻意回避2号查杀7号的关键信息，反而引导对7号的质疑，节奏操控极为隐蔽。更值得注意的是，8号作为唯一未被查验、也未被深究的角色，始终掌握“女巫用药”细节却不被挑战，极可能藏有狼坑。当前局势已非常明朗，建议出8号，杜绝残局反扑可能。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "昨晚狼刀7号，而2号查验7号是村民，这个信息已经坐实了7号的好人身份。目前场上仅剩四人，局势非常清晰：2号预言家视角始终稳定，查验链真实可信，我和3号的身份也早已亮明且无矛盾。反观8号，整轮发言看似警觉，却刻意回避2号查杀7号这一关键事实，反而持续引导对7号的质疑，节奏操控极其隐蔽。更可疑的是，8号作为唯一未被查验、也未被深究的角色，掌握大量信息却不被挑战，极可能藏有狼坑。当前好人已占优，但必须警惕残局双狼反扑。我建议今天出8号，杜绝任何翻盘可能。"
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 8
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 8
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 8
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 8,
+      "content": "被投票淘汰（获得3票）"
+    }
+  ]
+}

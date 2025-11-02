@@ -1,0 +1,1118 @@
+{
+  "game_info": {
+    "total_players": 9,
+    "game_start_time": "20251102_124512",
+    "sheriff_id": 1,
+    "total_rounds": 2,
+    "game_result": "狼人阵营胜利！狼人数量已达到或超过好人数量。",
+    "game_end_time": "20251102_125147"
+  },
+  "players": [
+    {
+      "player_id": 1,
+      "name": "Player 1",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": true,
+      "final_status": "alive",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 2,
+      "name": "Player 2",
+      "role": "预言家",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 1
+    },
+    {
+      "player_id": 3,
+      "name": "Player 3",
+      "role": "猎人",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 4,
+      "name": "Player 4",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 2
+    },
+    {
+      "player_id": 5,
+      "name": "Player 5",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 2
+    },
+    {
+      "player_id": 6,
+      "name": "Player 6",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 2
+    },
+    {
+      "player_id": 7,
+      "name": "Player 7",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 8,
+      "name": "Player 8",
+      "role": "女巫",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 2
+    },
+    {
+      "player_id": 9,
+      "name": "Player 9",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 0
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 4,
+            "content": {
+              "action_type": "werewolf_discussion",
+              "werewolf_ids": [
+                4,
+                5,
+                6
+              ],
+              "suggestions": [
+                {
+                  "werewolf_id": 4,
+                  "target_id": 7
+                },
+                {
+                  "werewolf_id": 5,
+                  "target_id": 7
+                },
+                {
+                  "werewolf_id": 6,
+                  "target_id": 7
+                }
+              ],
+              "final_target_id": 7
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 4,
+            "content": {
+              "action_type": "attack",
+              "target_id": 7,
+              "werewolf_ids": [
+                4,
+                5,
+                6
+              ]
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 2,
+            "content": {
+              "action_type": "check",
+              "target_id": 3,
+              "result": "猎人"
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 8,
+            "content": {
+              "action_type": "save",
+              "target_id": 7
+            },
+            "phase": "night"
+          }
+        ],
+        "day": [
+          {
+            "event_type": "speech_order",
+            "player_id": 1,
+            "content": {
+              "reason": "警长 Player 1 决定从自己的右边 Player 2 开始发言",
+              "first_speaker_id": 2,
+              "speech_order": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                1
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 2,
+            "content": "我是昨晚的预言家，查验了Player 3，结果是猎人，这个信息我选择在第一天就亮出来。一方面是为了给好人阵营建立信任，另一方面也是希望借助大家的视角一起排查狼坑。\n\n目前场上9人全部存活，没有发生减员，但昨晚我作为预言家行动时，系统提示狼人袭击了Player 7——这意味着狼人昨晚刀了Player 7，但Player 7并没有死亡。这种情况只有一种解释：Player 7是守卫，并且昨晚恰好守护了自己或被他人守护。更合理的推测是，守卫可能守到了Player 7，说明Player 7可能是被重点保护的对象，或者守卫有明确的查杀目标意识。\n\n不过这里有个矛盾点：如果守卫知道要守Player 7，那他大概率是预判到了某些危险。结合我查验到的信息，Player 3是猎人，属于强力神职，暂时安全。那么接下来狼队很可能会转向收割其他神职或平民。\n\n我现在最大的疑点集中在Player 7身上：为什么狼人第一晚要刀他？是不是想抢节奏、制造混乱？还是说Player 7白天发言容易暴露身份？也有可能，刀他是空刀，因为被守护了。但这说明狼人可能掌握了一些我们不知道的信息。\n\n建议大家重点关注接下来的发言逻辑，...",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "我是猎人，Player 2刚才说他验了Player 3是猎人，那这里就出问题了——我才是真正的猎人。他的发言从根上就崩了。预言家不可能验出两个猎人，这意味着要么他在撒谎，要么信息被扭曲了。但场上只有一个猎人身份，所以只有一种可能：Player 2是狼人悍跳预言家，想抢节奏带崩好人视角。\n\n他话里还提到“系统提示狼人袭击了Player 7”，但昨晚根本没人死亡，这属于公开信息。他用这个来包装自己像真预言家掌握隐性信息，但实际上所有活着的人都知道没死人，这种强行加戏反而暴露了心虚。真正的预言家不会拿已知事实当专属情报去渲染。\n\n再看他对Player 7的分析，试图把守卫逻辑绕进去，说什么“守护预判”“重点保护”，可问题是——守卫昨夜守护谁我们完全不知道，他却据此构建一整套推理，明显是在编故事立人设。\n\n我现在明确表态：Player 2是悍跳狼。建议所有人盯紧他后续动作，今晚如果有人倒牌，尤其是神职，那基本就能坐实他是狼坑带头的。今天必须出他，不能让狼队掌握预言家话语权。白天大家也别交底，留好信息给后置位分辨。如果真预言家还在闭麦，希望你尽快跳出来对跳，别再拖了。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "这局情况确实有点复杂，我作为平民视角先来理一下逻辑。Player 2说自己是预言家，验了Player 3是猎人，还提到“系统提示狼人袭击了Player 7”——但这个信息其实所有人都知道，昨晚没人死，根本不需要系统特别提示。他把这个当专属信息来讲，反而显得刻意包装，像是在伪造夜间视角。\n\n更关键的是，Player 3立刻跳猎人对跳身份，而场上只有一个猎人，这意味着其中必然有一方是假的。Player 3的反应很自然：你要是真预言家，怎么能把我的身份说反？而且猎人这种牌一般不会轻易藏，尤其是在被查验后有人悍跳的情况下，真猎人肯定要第一时间站出来澄清。所以目前来看，Player 2的验人结果直接崩盘，可信度极低。\n\n至于刀Player 7却没死，大概率说明守卫昨晚守中了。但问题来了：如果狼人第一晚选择刀一个无信息的Player 7，要么是乱刀，要么就是他们知道某些信息。可如果是乱刀，那说明狼队节奏混乱；如果是有针对性地刀，那Player 7可能已经被怀疑？但现在没人发言暴露过他，所以这个刀法反而像是在试探或者配合某种战术铺垫。\n\n我倾向于认为Player 2是狼坑带头悍跳，目的就是抢预言家身...",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "这局的局势确实有点意思。Player 2一上来就跳预言家，说验了Player 3是猎人，还特意强调“系统提示狼人袭击了Player 7”——但这个信息根本不是秘密，昨晚没人死，谁都清楚。他非要把这个当专属视角来讲，反而显得刻意，像是在强行建立权威感。\n\n更关键的是，Player 3立刻跳猎人对跳身份，而场上只有一个猎人，这意味着Player 2的查验结果直接崩盘。真预言家不可能验错身份，除非他是瞎报，但动机是什么？所以更大的可能是：Player 2是悍跳狼，在编故事抢节奏。\n\n至于刀Player 7却没死，大概率是守卫守中了。但狼人为何第一晚刀一个毫无发言痕迹的人？如果是乱刀，说明狼队缺乏信息；但如果是有目的的刀，那是不是意味着他们掌握了一些隐藏线索？目前看不出来，所以这刀更像是试探或运气差。\n\n我目前更倾向于相信Player 3的反应真实自然——被验出身份后立即澄清，符合神职自保逻辑。而Player 2的整套叙述太完整，像提前排练过，尤其是在没有验人铁证的情况下就妄下判断，还试图引导大家去怀疑Player 7，有拉踩带节奏之嫌。\n\n建议今天先出Player 2。如果他是真预言家，那我...",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "这局确实有点意思，Player 2一上来就跳预言家，说验了Player 3是猎人，还强调“系统提示狼人袭击了Player 7”——但这个信息根本不是秘密，昨晚没人死，谁都清楚。他非要把这个当专属视角来讲，反而显得刻意，像是在强行建立权威感。\n\n更关键的是，Player 3立刻跳猎人对跳身份，而场上只有一个猎人，这意味着Player 2的查验结果直接崩盘。真预言家住不可能验错身份，除非他是瞎报，但动机是什么？所以更大的可能是：Player 2是悍跳狼，在编故事抢节奏。\n\n至于刀Player 7却没死，大概率是守卫守中了。但狼人为何第一晚刀一个毫无发言痕迹的人？如果是乱刀，说明狼队缺乏信息；但如果是有目的的刀，那是不是意味着他们掌握了一些隐藏线索？目前看不出来，所以这刀更像是试探或运气差。\n\n我目前更倾向于相信Player 3的反应真实自然——被验出身份后立即澄清，符合神职自保逻辑。而Player 2的整套叙述太完整，像提前排练过，尤其是在没有验人铁证的情况下就妄下判断，还试图引导大家去怀疑Player 7，有拉踩带节奏之嫌。\n\n建议今天先出Player 2。如果他是真预言家，那我认错；但...",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "这局信息量确实不小，我作为平民慢慢理一下。Player 2一上来跳预言家，说验了Player 3是猎人，还提到“系统提示狼人袭击了Player 7”——但这个“系统提示”其实所有人白天睁眼就知道没人死，他拿这个当专属视角来包装自己，反而显得刻意，像是在虚构夜间信息来立身份。\n\n更关键的是，Player 3立刻跳猎人对跳身份，而场上只有一个猎人，这意味着Player 2的查验结果直接崩盘。真预言家不可能验错身份，除非他是瞎报，但没理由这么做。所以更大的可能是：Player 2是悍跳狼，在抢预言家身份带节奏。\n\n再看他发言的内容，整套逻辑看似完整，说什么“守卫预判守护Player 7”，可守卫昨夜守谁我们根本不知道，他却据此构建推理链条，明显是在编故事。真正的神职没必要这么用力表演，反而是这种过度解读、强行加戏的行为更像狼队在组织话语权。\n\nPlayer 3的反应很自然——被验出身份后立刻澄清，符合神职自保逻辑。相比之下，Player 2的叙述太流畅，像提前排练过，尤其是在没有铁证的情况下就引导大家怀疑Player 7，有拉踩之嫌。\n\n目前我倾向相信Player 3是真猎人，Player ...",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "这局的焦点非常明确，就是Player 2和Player 3的身份对跳。Player 2自称预言家，验出Player 3是猎人，但Player 3立刻跳猎人身份反打，这就形成了直接冲突。而我们知道，场上只有一个猎人，所以两人中必然有一方在说谎。\n\n关键问题在于：谁的逻辑更站得住脚？Player 2提到“系统提示狼人袭击了Player 7”，可这个信息根本不是神职专属——昨晚没人死亡，所有存活玩家白天睁眼就知道这一点，他却拿来当作自己夜间视角的佐证，明显是在虚构信息优势，立威抢节奏。这种操作更符合悍跳狼的常见手法。\n\n而Player 3的反应迅速且合理：被查验后立即澄清身份，否认被验结果，指出矛盾点，这是真神职常见的自保本能。他的发言没有过度包装，反而质疑Player 2用公开信息冒充隐性视角，直击要害。\n\n至于刀Player 7未死，大概率是守卫守中，但这不能成为怀疑我的理由——我作为被刀对象都还没开口，就被用来当推理垫脚石，显然有人急于引导风向。Player 2反复拿我做文章，试图建立“狼队 targeting 我”的假象，反而暴露了带节奏的意图。\n\n目前我认为Player 2是悍跳狼...",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "这局的焦点非常集中，就是Player 2和Player 3的身份对跳问题。Player 2一上来就跳预言家，说验了Player 3是猎人，还特别强调“系统提示狼人袭击了Player 7”。但这个所谓的“系统提示”根本不是神职独有的信息——昨晚没人死亡，所有人睁眼就知道这个结果。他把这个当作自己的夜间视角来包装，反而显得刻意，像是在虚构专属情报来立身份。\n\n更关键的是，Player 3立刻跳猎人反打，而场上只有一个猎人身份，这意味着Player 2的查验结果直接崩盘。真预言家不可能验错身份，除非他是故意撒谎，那他的动机就值得深究了。从发言风格看，Player 2整套逻辑看似完整，甚至提前预判守卫行为、构建Player 7被重点保护的假象，但这恰恰暴露了过度编排的痕迹。真正的神职通常不会在没有铁证的情况下强行输出这么多细节推理。\n\n相比之下，Player 3的反应迅速且自然：被查验后第一时间澄清身份，指出矛盾点，质疑对方用公开信息冒充隐性视角，逻辑闭环清晰。这种自保本能更符合真神职的表现。\n\n至于刀我未死，大概率是守卫守中，但不能因此把我当成推理工具人。Player 2反复拿我做文章，试图...",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "这局的焦点非常明确，就是Player 2和Player 3的身份对跳。Player 2一上来就跳预言家，说验了Player 3是猎人，还特别强调“系统提示狼人袭击了Player 7”。但这个所谓的“系统提示”根本不是神职独有的信息——昨晚没人死亡，所有人睁眼就知道这个结果。他把这个当作自己的夜间视角来包装，反而显得刻意，像是在虚构专属情报来立身份。\n\n更关键的是，Player 3立刻跳猎人反打，而场上只有一个猎人身份，这意味着Player 2的查验结果直接崩盘。真预言家不可能验错身份，除非他是故意撒谎，那他的动机就值得深究了。从发言风格看，Player 2整套逻辑看似完整，甚至提前预判守卫行为、构建Player 7被重点保护的假象，但这恰恰暴露了过度编排的痕迹。真正的神职通常不会在没有铁证的情况下强行输出这么多细节推理。\n\n相比之下，Player 3的反应迅速且自然：被查验后第一时间澄清身份，指出矛盾点，质疑对方用公开信息冒充隐性视角，逻辑闭环清晰。这种自保本能更符合真神职的表现。\n\n至于刀我未死，大概率是守卫守中，但不能因此把我当成推理工具人。Player 2反复拿我做文章，试图建立...",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 2,
+            "content": "被投票淘汰（获得9.5票）",
+            "phase": "voting"
+          }
+        ],
+        "special": [
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 1,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 2,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 3,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 4,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 5,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 6,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 7,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 8,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 9,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 1,
+            "content": "各位玩家，大家好，我是Player 1。我竞选警长，不是为了权力，而是出于责任感。昨晚是平安夜，女巫大概率用了救药，这意味着狼人目标明确，可能已经锁定神职或核心好人。这种情况下，警徽必须掌握在清醒、有逻辑的好人手中，才能避免信息错乱、带队失误。\n\n目前局势非常微妙：九人全部存活，无人出局，我们拥有完整的信息潜力，但也最容易陷入互信危机。狼人会伪装得比谁都像好人，甚至抢先跳身份、带节奏。因此，我们必...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 2,
+            "content": "我是预言家，昨晚查验Player 3为查杀，他是我验出来的明确狼人。正因为如此，我深知信息的准确性和带队责任的重大，所以我必须竞选警长。\n\n警长不是权力，而是责任。作为预言家，我掌握着最核心的信息——真话只能由我来传递，而警徽能让我在后续的发言和投票中主导节奏，防止狼队搅浑水、倒钩骗票。昨晚是平安夜，说明女巫用了救药，这侧面印证了场上存在救人逻辑的好人结构，也意味着我们有机会通过信息链逐步推进。\n...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 3,
+            "content": "大家好，我是Player 1，今晚是平安夜，这本身就值得我们高度警惕。作为猎人，我清楚自己的身份和责任——我不能轻易倒下，一旦被刀或被骗票，我的出局可能直接带走一名队友，这是我们都无法承受的代价。正因如此，我更需要警徽在手，掌握发言顺序和归票主动权，保护自己，也保护真预言家。\n\n平安夜说明女巫用了救药，意味着昨晚有人被查验或被刀。如果是查杀，那现在有信息却不敢跳，局势混乱；如果是救人，那狼队很可能...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 4,
+            "content": "大家好，我是Player 1。我竞选警长，是因为我相信在平安夜之后，局势变得更加微妙，也更需要一个冷静、有逻辑的指挥者来带领好人理清信息、避免误杀。\n\n昨晚是平安女巫的解药选择救人的平安夜，这意味着狼人刀了人，但被救了。这个信息非常关键——说明女巫大概率还在，并且已经用了解药。如果女巫之后再选择毒人，那她就是双药全交，后续夜里将无法救人。因此，接下来的夜晚对好人来说会越来越危险，我们必须尽快通过发...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 5,
+            "content": "大家好，我是Player 1。我竞选警长，不是因为我多想站在风口浪尖，而是因为昨晚是平安夜，这意味着女巫大概率用了救药，说明她知道谁是狼队的刀口。这个信息极其关键——如果女巫在场，她必须站出来为局势负责。而作为警长，我可以第一时间查验女巫的身份，确认她的发言是否可信，从而锁定第一波信任链条。\n\n目前场上9人全部参选，说明局势混沌未明。但正因为如此，才更需要一个能控场、有逻辑的人来带领好人理清节奏。...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 6,
+            "content": "大家好，我是Player 1。我竞选警长，不是因为想掌控局面，而是觉得现在局势混沌，必须有人站出来理清信息、凝聚共识。昨晚是平安夜，女巫大概率用了救药，这意味着首夜被刀的是真神或者平民。作为存活玩家之一，我从第一天就认真听每个人发言，观察逻辑链条的断裂点。\n\n目前没人跳身份，场上九人全部参选，恰恰说明狼队在搅混水，试图通过全员竞选来瓦解预言家的查验空间。我认为真正的预言家一定在谨慎观望，而狼人则会...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 7,
+            "content": "大家好，我是Player 1。我竞选警长，不是因为想站在风口浪尖，而是因为我相信逻辑和秩序是好人翻盘的关键。昨晚是平安夜，这意味着狼人选择不刀人——可能是为了藏身份，也可能是女巫救了人。但无论哪种情况，都说明场上信息极其有限，而警徽将成为第一个撬动真相的支点。\n\n作为村民，我没有神职视角，但我有分析的能力。九人全在警上，说明有人想浑水摸鱼。这种全员参警的情况往往是狼队集体搅局的信号，尤其是倒钩狼或...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 8,
+            "content": "大家好，我是Player 3。我竞选警长，是因为昨晚我作为女巫救了Player 7，我知道他是被刀的那个人。我本可以不亮身份，但为了团队的信任和局势的明朗，我选择在此刻站出来，用信息换取大家的判断。\n\n目前是平安夜，说明狼人昨晚空刀，或者目标被救。而我明确知道Player 7是真被刀的，解药已用，毒药尚在。这说明我有完整的信息链，也能验证Player 7的清白——他不可能是自刀骗药，因为女巫救人是...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 9,
+            "content": "大家好，我是Player 1。我竞选警长，不是为了站台压人，而是想用逻辑和观察帮好人理清局势。昨晚是平安夜，说明女巫大概率用了救药，这意味着首夜有人被刀，狼队信息已被部分干扰，而我们更需要一个清醒的警长来梳理验人逻辑、避免信息错乱。\n\n目前9人全部参选，身份混沌，但越是这样，越需要有人站出来建立发言秩序。作为村民，我没有金水自证，但我有清晰的视角：我会以首轮发言态度、归票逻辑和夜间反馈为基础，重点...",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_elected",
+            "player_id": 1,
+            "content": "当选警长",
+            "phase": "sheriff_election"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 4,
+            "content": {
+              "action_type": "werewolf_discussion",
+              "werewolf_ids": [
+                4,
+                5,
+                6
+              ],
+              "suggestions": [
+                {
+                  "werewolf_id": 4,
+                  "target_id": 3
+                },
+                {
+                  "werewolf_id": 5,
+                  "target_id": 7
+                },
+                {
+                  "werewolf_id": 6,
+                  "target_id": 3
+                }
+              ],
+              "final_target_id": 3
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 4,
+            "content": {
+              "action_type": "attack",
+              "target_id": 3,
+              "werewolf_ids": [
+                4,
+                5,
+                6
+              ]
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 8,
+            "content": {
+              "action_type": "poison",
+              "target_id": 9
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "death",
+            "player_id": 3,
+            "content": "被狼人攻击死亡",
+            "phase": "night"
+          },
+          {
+            "event_type": "death",
+            "player_id": 9,
+            "content": "被女巫毒死",
+            "phase": "night"
+          }
+        ],
+        "day": [],
+        "voting": []
+      }
+    }
+  ],
+  "game_history": [
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 4,
+      "content": {
+        "action_type": "werewolf_discussion",
+        "werewolf_ids": [
+          4,
+          5,
+          6
+        ],
+        "suggestions": [
+          {
+            "werewolf_id": 4,
+            "target_id": 7
+          },
+          {
+            "werewolf_id": 5,
+            "target_id": 7
+          },
+          {
+            "werewolf_id": 6,
+            "target_id": 7
+          }
+        ],
+        "final_target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 4,
+      "content": {
+        "action_type": "attack",
+        "target_id": 7,
+        "werewolf_ids": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 2,
+      "content": {
+        "action_type": "check",
+        "target_id": 3,
+        "result": "猎人"
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 8,
+      "content": {
+        "action_type": "save",
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 1,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 2,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 3,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 4,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 5,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 6,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 7,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 8,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 9,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 1,
+      "content": "各位玩家，大家好，我是Player 1。我竞选警长，不是为了权力，而是出于责任感。昨晚是平安夜，女巫大概率用了救药，这意味着狼人目标明确，可能已经锁定神职或核心好人。这种情况下，警徽必须掌握在清醒、有逻辑的好人手中，才能避免信息错乱、带队失误。\n\n目前局势非常微妙：九人全部存活，无人出局，我们拥有完整的信息潜力，但也最容易陷入互信危机。狼人会伪装得比谁都像好人，甚至抢先跳身份、带节奏。因此，我们必..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 2,
+      "content": "我是预言家，昨晚查验Player 3为查杀，他是我验出来的明确狼人。正因为如此，我深知信息的准确性和带队责任的重大，所以我必须竞选警长。\n\n警长不是权力，而是责任。作为预言家，我掌握着最核心的信息——真话只能由我来传递，而警徽能让我在后续的发言和投票中主导节奏，防止狼队搅浑水、倒钩骗票。昨晚是平安夜，说明女巫用了救药，这侧面印证了场上存在救人逻辑的好人结构，也意味着我们有机会通过信息链逐步推进。\n..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 3,
+      "content": "大家好，我是Player 1，今晚是平安夜，这本身就值得我们高度警惕。作为猎人，我清楚自己的身份和责任——我不能轻易倒下，一旦被刀或被骗票，我的出局可能直接带走一名队友，这是我们都无法承受的代价。正因如此，我更需要警徽在手，掌握发言顺序和归票主动权，保护自己，也保护真预言家。\n\n平安夜说明女巫用了救药，意味着昨晚有人被查验或被刀。如果是查杀，那现在有信息却不敢跳，局势混乱；如果是救人，那狼队很可能..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 4,
+      "content": "大家好，我是Player 1。我竞选警长，是因为我相信在平安夜之后，局势变得更加微妙，也更需要一个冷静、有逻辑的指挥者来带领好人理清信息、避免误杀。\n\n昨晚是平安女巫的解药选择救人的平安夜，这意味着狼人刀了人，但被救了。这个信息非常关键——说明女巫大概率还在，并且已经用了解药。如果女巫之后再选择毒人，那她就是双药全交，后续夜里将无法救人。因此，接下来的夜晚对好人来说会越来越危险，我们必须尽快通过发..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 5,
+      "content": "大家好，我是Player 1。我竞选警长，不是因为我多想站在风口浪尖，而是因为昨晚是平安夜，这意味着女巫大概率用了救药，说明她知道谁是狼队的刀口。这个信息极其关键——如果女巫在场，她必须站出来为局势负责。而作为警长，我可以第一时间查验女巫的身份，确认她的发言是否可信，从而锁定第一波信任链条。\n\n目前场上9人全部参选，说明局势混沌未明。但正因为如此，才更需要一个能控场、有逻辑的人来带领好人理清节奏。..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 6,
+      "content": "大家好，我是Player 1。我竞选警长，不是因为想掌控局面，而是觉得现在局势混沌，必须有人站出来理清信息、凝聚共识。昨晚是平安夜，女巫大概率用了救药，这意味着首夜被刀的是真神或者平民。作为存活玩家之一，我从第一天就认真听每个人发言，观察逻辑链条的断裂点。\n\n目前没人跳身份，场上九人全部参选，恰恰说明狼队在搅混水，试图通过全员竞选来瓦解预言家的查验空间。我认为真正的预言家一定在谨慎观望，而狼人则会..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 7,
+      "content": "大家好，我是Player 1。我竞选警长，不是因为想站在风口浪尖，而是因为我相信逻辑和秩序是好人翻盘的关键。昨晚是平安夜，这意味着狼人选择不刀人——可能是为了藏身份，也可能是女巫救了人。但无论哪种情况，都说明场上信息极其有限，而警徽将成为第一个撬动真相的支点。\n\n作为村民，我没有神职视角，但我有分析的能力。九人全在警上，说明有人想浑水摸鱼。这种全员参警的情况往往是狼队集体搅局的信号，尤其是倒钩狼或..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 8,
+      "content": "大家好，我是Player 3。我竞选警长，是因为昨晚我作为女巫救了Player 7，我知道他是被刀的那个人。我本可以不亮身份，但为了团队的信任和局势的明朗，我选择在此刻站出来，用信息换取大家的判断。\n\n目前是平安夜，说明狼人昨晚空刀，或者目标被救。而我明确知道Player 7是真被刀的，解药已用，毒药尚在。这说明我有完整的信息链，也能验证Player 7的清白——他不可能是自刀骗药，因为女巫救人是..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 9,
+      "content": "大家好，我是Player 1。我竞选警长，不是为了站台压人，而是想用逻辑和观察帮好人理清局势。昨晚是平安夜，说明女巫大概率用了救药，这意味着首夜有人被刀，狼队信息已被部分干扰，而我们更需要一个清醒的警长来梳理验人逻辑、避免信息错乱。\n\n目前9人全部参选，身份混沌，但越是这样，越需要有人站出来建立发言秩序。作为村民，我没有金水自证，但我有清晰的视角：我会以首轮发言态度、归票逻辑和夜间反馈为基础，重点..."
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_elected",
+      "player_id": 1,
+      "content": "当选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 1,
+      "content": {
+        "reason": "警长 Player 1 决定从自己的右边 Player 2 开始发言",
+        "first_speaker_id": 2,
+        "speech_order": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          1
+        ]
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 2,
+      "content": "我是昨晚的预言家，查验了Player 3，结果是猎人，这个信息我选择在第一天就亮出来。一方面是为了给好人阵营建立信任，另一方面也是希望借助大家的视角一起排查狼坑。\n\n目前场上9人全部存活，没有发生减员，但昨晚我作为预言家行动时，系统提示狼人袭击了Player 7——这意味着狼人昨晚刀了Player 7，但Player 7并没有死亡。这种情况只有一种解释：Player 7是守卫，并且昨晚恰好守护了自己或被他人守护。更合理的推测是，守卫可能守到了Player 7，说明Player 7可能是被重点保护的对象，或者守卫有明确的查杀目标意识。\n\n不过这里有个矛盾点：如果守卫知道要守Player 7，那他大概率是预判到了某些危险。结合我查验到的信息，Player 3是猎人，属于强力神职，暂时安全。那么接下来狼队很可能会转向收割其他神职或平民。\n\n我现在最大的疑点集中在Player 7身上：为什么狼人第一晚要刀他？是不是想抢节奏、制造混乱？还是说Player 7白天发言容易暴露身份？也有可能，刀他是空刀，因为被守护了。但这说明狼人可能掌握了一些我们不知道的信息。\n\n建议大家重点关注接下来的发言逻辑，..."
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "我是猎人，Player 2刚才说他验了Player 3是猎人，那这里就出问题了——我才是真正的猎人。他的发言从根上就崩了。预言家不可能验出两个猎人，这意味着要么他在撒谎，要么信息被扭曲了。但场上只有一个猎人身份，所以只有一种可能：Player 2是狼人悍跳预言家，想抢节奏带崩好人视角。\n\n他话里还提到“系统提示狼人袭击了Player 7”，但昨晚根本没人死亡，这属于公开信息。他用这个来包装自己像真预言家掌握隐性信息，但实际上所有活着的人都知道没死人，这种强行加戏反而暴露了心虚。真正的预言家不会拿已知事实当专属情报去渲染。\n\n再看他对Player 7的分析，试图把守卫逻辑绕进去，说什么“守护预判”“重点保护”，可问题是——守卫昨夜守护谁我们完全不知道，他却据此构建一整套推理，明显是在编故事立人设。\n\n我现在明确表态：Player 2是悍跳狼。建议所有人盯紧他后续动作，今晚如果有人倒牌，尤其是神职，那基本就能坐实他是狼坑带头的。今天必须出他，不能让狼队掌握预言家话语权。白天大家也别交底，留好信息给后置位分辨。如果真预言家还在闭麦，希望你尽快跳出来对跳，别再拖了。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "这局情况确实有点复杂，我作为平民视角先来理一下逻辑。Player 2说自己是预言家，验了Player 3是猎人，还提到“系统提示狼人袭击了Player 7”——但这个信息其实所有人都知道，昨晚没人死，根本不需要系统特别提示。他把这个当专属信息来讲，反而显得刻意包装，像是在伪造夜间视角。\n\n更关键的是，Player 3立刻跳猎人对跳身份，而场上只有一个猎人，这意味着其中必然有一方是假的。Player 3的反应很自然：你要是真预言家，怎么能把我的身份说反？而且猎人这种牌一般不会轻易藏，尤其是在被查验后有人悍跳的情况下，真猎人肯定要第一时间站出来澄清。所以目前来看，Player 2的验人结果直接崩盘，可信度极低。\n\n至于刀Player 7却没死，大概率说明守卫昨晚守中了。但问题来了：如果狼人第一晚选择刀一个无信息的Player 7，要么是乱刀，要么就是他们知道某些信息。可如果是乱刀，那说明狼队节奏混乱；如果是有针对性地刀，那Player 7可能已经被怀疑？但现在没人发言暴露过他，所以这个刀法反而像是在试探或者配合某种战术铺垫。\n\n我倾向于认为Player 2是狼坑带头悍跳，目的就是抢预言家身..."
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "这局的局势确实有点意思。Player 2一上来就跳预言家，说验了Player 3是猎人，还特意强调“系统提示狼人袭击了Player 7”——但这个信息根本不是秘密，昨晚没人死，谁都清楚。他非要把这个当专属视角来讲，反而显得刻意，像是在强行建立权威感。\n\n更关键的是，Player 3立刻跳猎人对跳身份，而场上只有一个猎人，这意味着Player 2的查验结果直接崩盘。真预言家不可能验错身份，除非他是瞎报，但动机是什么？所以更大的可能是：Player 2是悍跳狼，在编故事抢节奏。\n\n至于刀Player 7却没死，大概率是守卫守中了。但狼人为何第一晚刀一个毫无发言痕迹的人？如果是乱刀，说明狼队缺乏信息；但如果是有目的的刀，那是不是意味着他们掌握了一些隐藏线索？目前看不出来，所以这刀更像是试探或运气差。\n\n我目前更倾向于相信Player 3的反应真实自然——被验出身份后立即澄清，符合神职自保逻辑。而Player 2的整套叙述太完整，像提前排练过，尤其是在没有验人铁证的情况下就妄下判断，还试图引导大家去怀疑Player 7，有拉踩带节奏之嫌。\n\n建议今天先出Player 2。如果他是真预言家，那我..."
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "这局确实有点意思，Player 2一上来就跳预言家，说验了Player 3是猎人，还强调“系统提示狼人袭击了Player 7”——但这个信息根本不是秘密，昨晚没人死，谁都清楚。他非要把这个当专属视角来讲，反而显得刻意，像是在强行建立权威感。\n\n更关键的是，Player 3立刻跳猎人对跳身份，而场上只有一个猎人，这意味着Player 2的查验结果直接崩盘。真预言家住不可能验错身份，除非他是瞎报，但动机是什么？所以更大的可能是：Player 2是悍跳狼，在编故事抢节奏。\n\n至于刀Player 7却没死，大概率是守卫守中了。但狼人为何第一晚刀一个毫无发言痕迹的人？如果是乱刀，说明狼队缺乏信息；但如果是有目的的刀，那是不是意味着他们掌握了一些隐藏线索？目前看不出来，所以这刀更像是试探或运气差。\n\n我目前更倾向于相信Player 3的反应真实自然——被验出身份后立即澄清，符合神职自保逻辑。而Player 2的整套叙述太完整，像提前排练过，尤其是在没有验人铁证的情况下就妄下判断，还试图引导大家去怀疑Player 7，有拉踩带节奏之嫌。\n\n建议今天先出Player 2。如果他是真预言家，那我认错；但..."
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "这局信息量确实不小，我作为平民慢慢理一下。Player 2一上来跳预言家，说验了Player 3是猎人，还提到“系统提示狼人袭击了Player 7”——但这个“系统提示”其实所有人白天睁眼就知道没人死，他拿这个当专属视角来包装自己，反而显得刻意，像是在虚构夜间信息来立身份。\n\n更关键的是，Player 3立刻跳猎人对跳身份，而场上只有一个猎人，这意味着Player 2的查验结果直接崩盘。真预言家不可能验错身份，除非他是瞎报，但没理由这么做。所以更大的可能是：Player 2是悍跳狼，在抢预言家身份带节奏。\n\n再看他发言的内容，整套逻辑看似完整，说什么“守卫预判守护Player 7”，可守卫昨夜守谁我们根本不知道，他却据此构建推理链条，明显是在编故事。真正的神职没必要这么用力表演，反而是这种过度解读、强行加戏的行为更像狼队在组织话语权。\n\nPlayer 3的反应很自然——被验出身份后立刻澄清，符合神职自保逻辑。相比之下，Player 2的叙述太流畅，像提前排练过，尤其是在没有铁证的情况下就引导大家怀疑Player 7，有拉踩之嫌。\n\n目前我倾向相信Player 3是真猎人，Player ..."
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "这局的焦点非常明确，就是Player 2和Player 3的身份对跳。Player 2自称预言家，验出Player 3是猎人，但Player 3立刻跳猎人身份反打，这就形成了直接冲突。而我们知道，场上只有一个猎人，所以两人中必然有一方在说谎。\n\n关键问题在于：谁的逻辑更站得住脚？Player 2提到“系统提示狼人袭击了Player 7”，可这个信息根本不是神职专属——昨晚没人死亡，所有存活玩家白天睁眼就知道这一点，他却拿来当作自己夜间视角的佐证，明显是在虚构信息优势，立威抢节奏。这种操作更符合悍跳狼的常见手法。\n\n而Player 3的反应迅速且合理：被查验后立即澄清身份，否认被验结果，指出矛盾点，这是真神职常见的自保本能。他的发言没有过度包装，反而质疑Player 2用公开信息冒充隐性视角，直击要害。\n\n至于刀Player 7未死，大概率是守卫守中，但这不能成为怀疑我的理由——我作为被刀对象都还没开口，就被用来当推理垫脚石，显然有人急于引导风向。Player 2反复拿我做文章，试图建立“狼队 targeting 我”的假象，反而暴露了带节奏的意图。\n\n目前我认为Player 2是悍跳狼..."
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "这局的焦点非常集中，就是Player 2和Player 3的身份对跳问题。Player 2一上来就跳预言家，说验了Player 3是猎人，还特别强调“系统提示狼人袭击了Player 7”。但这个所谓的“系统提示”根本不是神职独有的信息——昨晚没人死亡，所有人睁眼就知道这个结果。他把这个当作自己的夜间视角来包装，反而显得刻意，像是在虚构专属情报来立身份。\n\n更关键的是，Player 3立刻跳猎人反打，而场上只有一个猎人身份，这意味着Player 2的查验结果直接崩盘。真预言家不可能验错身份，除非他是故意撒谎，那他的动机就值得深究了。从发言风格看，Player 2整套逻辑看似完整，甚至提前预判守卫行为、构建Player 7被重点保护的假象，但这恰恰暴露了过度编排的痕迹。真正的神职通常不会在没有铁证的情况下强行输出这么多细节推理。\n\n相比之下，Player 3的反应迅速且自然：被查验后第一时间澄清身份，指出矛盾点，质疑对方用公开信息冒充隐性视角，逻辑闭环清晰。这种自保本能更符合真神职的表现。\n\n至于刀我未死，大概率是守卫守中，但不能因此把我当成推理工具人。Player 2反复拿我做文章，试图..."
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "这局的焦点非常明确，就是Player 2和Player 3的身份对跳。Player 2一上来就跳预言家，说验了Player 3是猎人，还特别强调“系统提示狼人袭击了Player 7”。但这个所谓的“系统提示”根本不是神职独有的信息——昨晚没人死亡，所有人睁眼就知道这个结果。他把这个当作自己的夜间视角来包装，反而显得刻意，像是在虚构专属情报来立身份。\n\n更关键的是，Player 3立刻跳猎人反打，而场上只有一个猎人身份，这意味着Player 2的查验结果直接崩盘。真预言家不可能验错身份，除非他是故意撒谎，那他的动机就值得深究了。从发言风格看，Player 2整套逻辑看似完整，甚至提前预判守卫行为、构建Player 7被重点保护的假象，但这恰恰暴露了过度编排的痕迹。真正的神职通常不会在没有铁证的情况下强行输出这么多细节推理。\n\n相比之下，Player 3的反应迅速且自然：被查验后第一时间澄清身份，指出矛盾点，质疑对方用公开信息冒充隐性视角，逻辑闭环清晰。这种自保本能更符合真神职的表现。\n\n至于刀我未死，大概率是守卫守中，但不能因此把我当成推理工具人。Player 2反复拿我做文章，试图建立..."
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 2,
+      "content": "被投票淘汰（获得9.5票）"
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 4,
+      "content": {
+        "action_type": "werewolf_discussion",
+        "werewolf_ids": [
+          4,
+          5,
+          6
+        ],
+        "suggestions": [
+          {
+            "werewolf_id": 4,
+            "target_id": 3
+          },
+          {
+            "werewolf_id": 5,
+            "target_id": 7
+          },
+          {
+            "werewolf_id": 6,
+            "target_id": 3
+          }
+        ],
+        "final_target_id": 3
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 4,
+      "content": {
+        "action_type": "attack",
+        "target_id": 3,
+        "werewolf_ids": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 8,
+      "content": {
+        "action_type": "poison",
+        "target_id": 9
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "death",
+      "player_id": 3,
+      "content": "被狼人攻击死亡"
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "death",
+      "player_id": 9,
+      "content": "被女巫毒死"
+    }
+  ]
+}

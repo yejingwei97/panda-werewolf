@@ -1,0 +1,35 @@
+{
+    // Python解释器配置 - 自动使用项目虚拟环境
+    "python.defaultInterpreterPath": "${workspaceFolder}/venv/bin/python3",
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    
+    // Python 扩展会自动激活虚拟环境（通过 python.terminal.activateEnvironment）
+    // 但为了确保新终端也能激活，我们设置环境变量
+    "terminal.integrated.env.osx": {
+        "VIRTUAL_ENV": "${workspaceFolder}/venv",
+        "PYTHONPATH": "${workspaceFolder}/../panda_factor/panda_common:${workspaceFolder}/../panda_factor/panda_llm:${env:PYTHONPATH}"
+    },
+    
+    // Shell 集成功能
+    "terminal.integrated.shellIntegration.enabled": true,
+    
+    // Python相关设置
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/../panda_factor/panda_common",
+        "${workspaceFolder}/../panda_factor/panda_llm"
+    ],
+    "python.analysis.autoImportCompletions": true,
+    "python.linting.enabled": true,
+    "python.formatting.provider": "none",
+    
+    // 文件关联
+    "files.associations": {
+        "*.py": "python"
+    },
+    
+    // 自动保存
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000
+}

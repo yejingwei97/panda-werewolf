@@ -1,0 +1,2004 @@
+{
+  "game_info": {
+    "total_players": 12,
+    "game_start_time": "20251102_210804_975321_pid83122",
+    "sheriff_id": 6,
+    "total_rounds": 3,
+    "game_result": "狼人阵营胜利！狼人数量已达到或超过好人数量。",
+    "game_end_time": "20251102_211818"
+  },
+  "players": [
+    {
+      "player_id": 1,
+      "name": "Player 1",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 2,
+      "name": "Player 2",
+      "role": "预言家",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 1
+    },
+    {
+      "player_id": 3,
+      "name": "Player 3",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 3
+    },
+    {
+      "player_id": 4,
+      "name": "Player 4",
+      "role": "白痴",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 5,
+      "name": "Player 5",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 6,
+      "name": "Player 6",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": true,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 7,
+      "name": "Player 7",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 3
+    },
+    {
+      "player_id": 8,
+      "name": "Player 8",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 3
+    },
+    {
+      "player_id": 9,
+      "name": "Player 9",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 10,
+      "name": "Player 10",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 3
+    },
+    {
+      "player_id": 11,
+      "name": "Player 11",
+      "role": "女巫",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 1
+    },
+    {
+      "player_id": 12,
+      "name": "Player 12",
+      "role": "猎人",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 3,
+            "content": {
+              "action_type": "werewolf_discussion",
+              "werewolf_ids": [
+                3,
+                7,
+                8,
+                10
+              ],
+              "discussions": [
+                {
+                  "werewolf_id": 3,
+                  "opinion": "我建议刀5号玩家，首夜盲刀个中间偏前的位置，看看女巫和预言家的反应，容易打出信息差。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 7,
+                  "opinion": "我建议刀5号玩家，首夜盲刀中间偏前位置，容易引发女巫或预言家反应，便于我们后续观察身份动向，配合3号的思路打信息差。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 8,
+                  "opinion": "我建议刀5号玩家，首夜盲刀中间偏前位置，容易引发女巫或预言家反应，和3号、7号形成共识，便于后续观察身份动向，打信息差。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 10,
+                  "opinion": "我建议刀5号玩家，首夜盲刀中间偏前位置，和3号、7号、8号形成统一思路，便于后续观察女巫或预言家的反应，打出信息差。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 3,
+                  "opinion": "我建议刀5号玩家，和队友保持一致。首夜统一刀法能避免查杀暴露，且5号位置居中偏前，容易触发女巫或预言家救人/跳身份，便于我们后续搭班子做视野，打好人信息差。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 7,
+                  "opinion": "我建议刀5号玩家，首夜集火中间偏前位能最大化信息压力，尤其容易逼女巫暴露解药使用倾向。3、8、10都统一在此目标，便于后续我们狼队统一视角，避免查杀错位，也方便我白天接话跟风带节奏。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 8,
+                  "opinion": "我建议刀5号玩家，和队友保持一致。首夜集火中间偏前位置容易引发女巫交解药或预言家跳验，能快速打出身份信息，便于我们后续控节奏。统一行动也避免误伤，提高命中率。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 10,
+                  "opinion": "我建议刀5号玩家，和队友们保持一致。首夜集火中间偏前位置容易打出信息差，这个号码在白天发言时可能显得关键，便于我们观察女巫或预言家是否会跳救，后续能更好地理清神职分布。统一刀法也避免内讧风险。",
+                  "target_id": 5
+                }
+              ],
+              "suggestions": [
+                {
+                  "werewolf_id": 3,
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 7,
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 8,
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 10,
+                  "target_id": 5
+                }
+              ],
+              "final_target_id": 5
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 3,
+            "content": {
+              "action_type": "attack",
+              "target_id": 5,
+              "werewolf_ids": [
+                3,
+                7,
+                8,
+                10
+              ]
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 2,
+            "content": {
+              "action_type": "check",
+              "target_id": 6,
+              "result": "村民"
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 11,
+            "content": {
+              "action_type": "save",
+              "target_id": 5
+            },
+            "phase": "night"
+          }
+        ],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "dead_players": []
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚是平安夜。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 1,
+            "content": {
+              "reason": "警长 1号玩家 决定从自己的右边 2号玩家 开始发言",
+              "first_speaker_id": 2,
+              "speech_order": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                1
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 2,
+            "content": "我是2号玩家。我有点懵啊，毕竟第一个发言，信息量太少。但我还是得把昨晚的情况跟大家同步一下——昨晚我作为预言家查了6号玩家，结果是个村民，这个信息我可以直接报出来。\n\n5号昨晚被刀了，现在身份还没亮，我心里是有点打鼓的。6号是村民，那他那边暂时安全，但5号这事儿吧……我目前只能看谁跳身份跳得突兀、或者后面发言有问题。现在没人说话，我也不能乱指。\n\n不过我想提醒大家，尤其是后置位的兄弟们，注意一下自己的站边和逻辑链，别被人牵着鼻子走。我现在没查验到狼，心里也没底谁有问题，但5号这事儿肯定有蹊跷。如果后面有人跳预言家对跳，我会根据查杀来站边，但现在我只能先报出6号是村民，希望大家警觉一点，特别是靠近5号位置的几个玩家，多留意自己的视角。\n\n我暂时就这么多，等后面人发言我再补。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "我是3号玩家。2号跳预言家查6是村民？我先不急着信，也不急着踩，但你这跳得也太顺了——5号刚倒牌，你立马就报查验，节奏带得太快了吧？我现在反而更怀疑5号的死因了，你说你是预，那狼是不是可以故意让5号被刀来造神民视角？这盘水太深了。\n\n6号是村民没错，可问题是——你为什么查6？位置？直觉？还是说……你提前知道5号会出事？这时间点太巧了，我听着有点别扭。而且你现在不报查杀，也不说验过谁有疑点，光报个金水，让我觉得你在铺垫什么。\n\n我目前对2号是认不下的，不是直接打他狼，而是这个行为模式太像在引导投票风向了。5号还没翻牌，我们连他是好是坏都不知道，你就急着定调子，后面的人怎么活？等会儿要是有人对跳预言家，我反倒觉得正常，毕竟现在信息一面倒，太整齐反而假。\n\n我建议后面的人别被牵着走，尤其是4、7这些靠近5号的，多说说自己昨晚的视角。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "我是4号玩家。2号跳预查6是村民，这个信息我先记下了，但说实话我现在有点犯嘀咕。3号说得不无道理——5号刚倒牌，你立马就跳出来报查验，节奏确实太顺了，像是早就准备好了一样。我不是直接打你狼，但你这动作让我觉得有点赶场子的意思。\n\n我现在最在意的是5号的死。他被刀了，身份没亮，我们连他是好是坏都不知道，你就急着定调子，是不是有点操之过急？你说你验了6，那为什么不去验更关键的位置？比如挨着你的3、4、5这些号？你验6，位置上说不过去啊。\n\n而且你现在只报金水，不报查杀，等于一手信息都没给压力。狼队完全有可能让5号被刀来造神视角，你这么一跳，反而帮他们把风向带偏了。我现在对2号称预是认不下的，得看后面有没有人对跳，有没有补查验。等会儿7到12号里要是有人跳预，我反倒觉得正常。现在这盘面太整齐，越整齐我越怕。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我是5号玩家。我刚刚被狼人刀了，但女巫救了我，我现在还活着，能正常发言。首先我得澄清一下，我没死，别听错了。\n\n2号跳预说验了6是村民，这个信息我先收着，但我心里真有点打鼓。你一上来就报金水，还不带查杀的，位置也偏，验6？你跟6有仇还是有缘？隔那么远不验近的，这验人逻辑我不太盘得通。而且3号和4号都说了，节奏太顺了，5号刚倒你就跳，像提前排练过一样，这视角太整齐反而假。\n\n我不是直接打你狼坑，但你现在等于一手压力没给出去，光发金水，谁信你啊？真预言家不都应该先验对角或者关键位吗？你这操作更像是在保6。再加上你发言这么稳，一点犹豫没有，我更觉得有问题。\n\n我现在身份亮了，我是村民，好人这边可以放心踩我出局不用心疼。接下来我建议后面有人跳预赶紧对跳，不然这盘面真要被带歪了。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我是6号玩家。2号跳预说验我是村民，这信息我听着心里有点复杂——你说他是真预吧，这验人逻辑确实太怪了。你第一晚不验靠近5号的关键位置，不去看3、4、5这些紧挨着出事位的号码，反而隔着跳去验我？我在6号位，跟5号就挨着，狼刀5号你不查他周边，先报我这个远端金水，这视角太刻意了。\n\n而且你看他发言多稳，一点犹豫没有，5号刚倒他就立马定调，跟剧本写好一样。3号和4号都说了节奏太顺，我也觉得有问题，现在全场风向全被他带着走，后面的人根本不好说话。你要是真预，起码得有个查杀或者疑点牌吧？光一个金水撑不起 credibility 啊。\n\n我现在身份是明村民，可以当个参考锚点。但我得说，2号这个操作更像是在保我，而不是正常验人。我不认他这个预，等后面有没有对跳再说。如果有其他人跳预补查验，我可能更愿意信那个后出来的，毕竟现在这个太整齐了，不像真预言家的节奏。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我是7号玩家。2号跳预查6是村民，这个事儿我听着有点膈应。首先我不是直接打他狼，但你们想想啊——5号刚倒牌，他立马就报金水，而且验的是6？这位置关系太微妙了。5、6挨着，刀5不查4、5自己人，先跑去验6，你是真预还是在保谁？我现在反而觉得6号也有点问题，你被发金水第一反应不是怀疑，而是跟着节奏一起踩2号，是不是太配合了？\n\n再说了，3号、4号都提出质疑了，5号本人也被救活了出来说话，身份亮得明明白白是村民，按理说这时候风向该稳一稳吧？结果6号还在那儿强调“我不信2号”，你不早说？等一圈人都说完你才跟着附和，是不是在看局势下注？\n\n我现在对2号认不下，但对6号也存疑。你们俩一个跳得急，一个跟得巧，像串通好了一样。我建议后面有查验的赶紧跳，别让这盘面被带歪了。真预言家第一晚不该这么安逸地只发金水，起码得有个查杀或者疑点牌吧？光一个金水就想让我们全盘接受，没那么容易。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我是8号玩家。2号跳预查6是村民，这个事儿我听着确实有点别扭。3、4、5、6号都对这个验人逻辑提出质疑了，我也觉得踩得有道理——你第一晚不验靠近5号的位置，反而隔一个去验6，这动线不太自然。而且5号刚倒你就立马报金水，节奏太顺了，像提前排练好的剧本，一点犹豫没有，真预言家第一晚不该这么笃定。\n\n我现在更在意的是6号的反应。你被发金水后，不是先自证清白，而是跟着大家一起反打2号，这步调太整齐了。7号说得对，你有点跟得太巧了，像是在等风向稳了才下注。我不是直接打你们俩狼，但这一对互动让我起疑。\n\n5号亮明是村民，这是个好消息，至少少一个心眼。但我建议后面有查验的赶紧跳出来对跳，别让场上只有一种声音。现在信息一面倒，越整齐越危险。我暂时认不下2号这个预，得看后续有没有补查验或者查杀。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我是9号玩家。刚才8号说完，我这位置听着前面一圈下来，越听越觉得2号这个预跳得有点太顺了——不是说不能跳，但你这节奏跟踩着点似的，5号一倒立马就报6是村民，连个犹豫都没有，真预言家第一晚查验能这么笃定？我不盘这个逻辑。\n\n3、4、5、6、7、8号全都在质疑你验6的动机，我觉得不是没道理。你放着挨着5号的3、4不验，也不验自己边上的，非得隔一个去验6，这动线不像常规预的查人习惯。而且你现在光给金水，没查杀也没疑点牌，等于一手压力没给出去，狼队完全可以借你这波操作洗白6号。\n\n我特别注意一点：6号被发金水后，没第一时间自证，反而等一圈人都踩完才跟着附和，这步调太整齐了，像配合演出。我不是直接打2和6双狼，但这互动太默契，一个跳得急，一个跟得巧，听着别扭。\n\n我现在身份是村民，没信息，但我觉得场上不能让2号这么轻易立住预言家身份。后面有查验的赶紧跳，不然这盘好人要被带沟里。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我是10号玩家。前面听了一圈，我其实有点犯怵啊——2号跳预报6是村民，这事儿吧，我不是不能信，但你们一个个都揪着验人逻辑说事，我也跟着盘了盘，越盘越觉得不对劲。\n\n首先，2号你验6，位置确实偏了点。5号刚倒，你不查边上3、4、5这些近的，反而跳过去验6，这动线不像常规预的操作。而且你一上来就报金水，一点压力不给，查杀呢？疑点呢？第一晚就这么安逸，我不太认得下。\n\n6号这边我也留意了，被发金水后没急着自证，反而等一圈人都踩完才跟着应和，这反应节奏太巧了，像在等风向稳了再站边。我不是直接打你们双狼，但这互动太默契了，一个跳得准，一个跟得顺，听着别扭。\n\n我现在手里没信息，身份是狼但我不能说，只能装村民视角。5号亮明是村民，这是个锚点，但我更担心场上风向被带歪。后面有查验的赶紧跳，别让2号这么轻易立住身份。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 11,
+            "content": "我是11号玩家。前面听了一圈，我最在意的点是——2号你跳预言家报6是村民，这个动作太顺了，真的太顺了。我不是第一个质疑的人，但我想从另一个角度说：你有没有可能是想借着第一轮发言位置的优势，强行定调子？你一上来就报金水，把6号钉成明好人，结果现在全场都在讨论6号是不是跟你是串通的，这节奏是你带出来的，但你又不给查杀，等于场上只有你一个信息源，这太危险了。\n\n5号被刀救活了，亮身份是村民，这是实打实的好人牌。但他一说话就在踩你，而且踩得有理有据，验人逻辑确实说不通——你不验近的专验远的？我不信真预言家第一晚会这么操作。我现在对2号称预是认不下的，而且我怀疑他是在保6号。6号你自己呢？被发金水你不慌，反而等一圈人都踩完你才跟着应和，这反应太冷静了，不像正常村民。\n\n我建议12号或者后面有人手里有查验赶紧跳，别让2号这么轻易立住身份。现在风向太偏，再没人对跳，好人要被带沟里了。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 12,
+            "content": "我是12号玩家。前面听了一圈，从2号跳预开始，到5号被救活亮身份，再到6号跟着反打，这整个节奏我越盘越觉得不对劲。我不是直接打2和6双狼，但他们这个互动太丝滑了——一个急着发金水，一个等全场都踩完才顺势站边，像配合好了一样。\n\n3、4、5、7、8、9、10、11全都在质疑2号验6的逻辑，这不是一两个人灵光一闪，是集体视角都在打他。你第一晚不验近的专验远的，刀5号你不查3、4、5这些关键位，反而跑去验6？这动线不像真预，倒像是要保6号安全。\n\n而且我现在特别注意一点：6号你被发金水后，没第一时间自证清白，也没说“我和2号没关系”，而是等一圈人都踩完你才跟着应和，这反应太冷静了，不像正常村民被救的慌乱感。你俩一个跳得准，一个跟得巧，听着太默契。\n\n我现在身份是猎人，白天不跳怕被狼坑，但为了好人盘逻辑，我必须出来说一句：如果后面没人对跳预言家，我就默认2号是狼预，6号大概率是他的同伙。建议警徽流先盯这两人，别让这波节奏带歪了好人。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我是1号玩家。前面听了一圈，从2号跳预开始，到5号被救亮身份，再到6号跟着反打，这整个节奏我越盘越觉得不对劲。我不是直接打2和6双狼，但他们这个互动太丝滑了——一个急着发金水，一个等全场都踩完才顺势站边，像配合好了一样。\n\n3、4、5、7、8、9、10、11全都在质疑2号验6的逻辑，这不是一两个人灵光一闪，是集体视角都在打他。你第一晚不验近的专验远的，刀5号你不查3、4、5这些关键位，反而跑去验6？这动线不像真预，倒像是要保6号安全。\n\n而且我现在特别注意一点：6号你被发金水后，没第一时间自证清白，也没说“我和2号没关系”，而是等一圈人都踩完你才跟着应和，这反应太冷静了，不像正常村民被救的慌乱感。你俩一个跳得准，一个跟得巧，听着太默契。\n\n我现在身份是猎人，白天不跳怕被狼坑，但为了好人盘逻辑，我必须出来说一句：如果后面没人对跳预言家，我就默认2号是狼预，6号大概率是他的同伙。建议警徽流先盯这两人，别让这波节奏带歪了好人。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 12,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 2,
+            "content": "被投票淘汰（获得10.5票）",
+            "phase": "voting"
+          }
+        ],
+        "special": [
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 1,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 2,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 3,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 5,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 7,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 1,
+            "content": "我是1号玩家，我想竞个警长。昨晚是平安夜，说明女巫可能用了解药，场上信息不多，但我觉得现在需要有人站出来带队。我是村民，没身份，但正因为这样我更能客观看局面。警徽给我，我可以配合预言家，白天好好聊细节，抓狼坑。警徽我想拿一下，希望大家支持。",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 2,
+            "content": "我是2号玩家，我想争一下警徽。昨晚是平安夜，说明女巫可能用了药，场上信息不多，但我作为预言家，必须站出来带队。我查了3号玩家，他是我的查杀，绝对狼人，不能让他穿衣服。警徽给我，我白天带视野，晚上继续验人，好人一定要相信我。现在局势关键，警徽在手才能掌握节奏，我有信息，也愿意扛责任，希望大家投我一票。",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 3,
+            "content": "我是3号玩家，我想竞个警长。昨晚是平安夜，说明女巫可能用了药，场上现在信息不多，但我感觉局势对我们好人来说还能控得住。我不跳预言家，但我是标准的好人，愿意带队抗推。如果拿到警徽，我会优先听大家发言，尤其是早上跳身份的人，谁着急谁有问题。这局狼坑不会太深，我有信心带好人走对方向，警徽给我一个机会。",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 5,
+            "content": "我是5号玩家，我想竞选警长。昨晚是平安夜，说明狼人开始藏了，可能是想苟着打后期。我作为村民虽然没信息，但我觉得现在更需要有人站出来带节奏，别让狼队牵着鼻子走。我会支持明面上跳预言家的好人，警徽给我我也愿意当这个主心骨。警徽我想拿一下，给好人一个方向。",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 7,
+            "content": "我是7号玩家，我想竞个警长。昨晚平安夜，狼人没刀人，可能是想控轮次或者有别的打算。我不跳身份，但我态度很明确——站在我这边就是好人阵营。这局我感觉场上有点安静，得有人出来带节奏，警徽我想拿一下，带队查信息。如果没人跟我争，那我就当仁不让了；要是有对跳，咱们慢慢盘。总之，我相信自己能扛起这个责任。",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 12,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_elected",
+            "player_id": 1,
+            "content": "当选警长",
+            "phase": "sheriff_election"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 3,
+            "content": {
+              "action_type": "werewolf_discussion",
+              "werewolf_ids": [
+                3,
+                7,
+                8,
+                10
+              ],
+              "discussions": [
+                {
+                  "werewolf_id": 3,
+                  "opinion": "我建议刀5号玩家，位置靠中间且白天发言偏划水，容易藏身份，刀他不容易暴露狼坑。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 7,
+                  "opinion": "我建议刀5号玩家，跟3号思路一致，位置靠中间且白天发言偏划水，容易藏身份，刀他不容易暴露狼坑，也能试探女巫是否救人。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 8,
+                  "opinion": "我建议刀5号玩家，跟3号、7号思路一致，位置靠中间且白天划水，容易藏身份，刀他能降低暴露狼坑风险，也能试探女巫是否救人。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 10,
+                  "opinion": "我建议刀5号玩家，跟3、7、8号思路一致，位置靠中间且白天划水，容易藏身份，刀他既能降低暴露风险，也能试探女巫是否救人，推进轮次。",
+                  "target_id": 5
+                },
+                {
+                  "werewolf_id": 3,
+                  "opinion": "我建议刀1号玩家，位置偏前且首夜未被波及，容易拿高身份，刀他能打乱好人节奏。相比5号已被集中讨论，改刀1号可避免暴露狼坑一致性，留后手。",
+                  "target_id": 1
+                },
+                {
+                  "werewolf_id": 7,
+                  "opinion": "我建议刀1号玩家，位置靠前且首夜未被波及，容易拿高身份牌。若3、8、10坚持刀5，可能引起好人警觉狼坑集中，换刀1可分散焦点，降低共沉风险。",
+                  "target_id": 1
+                },
+                {
+                  "werewolf_id": 8,
+                  "opinion": "我建议刀1号玩家，位置偏左且首轮无人提及，容易被忽略。刀5号虽稳但连续两轮刀中间可能引起怀疑，换目标可降低套路感，避免暴露狼队思路。",
+                  "target_id": 1
+                },
+                {
+                  "werewolf_id": 10,
+                  "opinion": "我建议刀1号玩家，位置偏左且首轮无人提及，容易被忽略。刀5号虽然三票集中，但过于集火可能暴露狼坑，换目标可分散怀疑，同时避免女巫防备心下直接救人。",
+                  "target_id": 1
+                }
+              ],
+              "suggestions": [
+                {
+                  "werewolf_id": 3,
+                  "target_id": 1
+                },
+                {
+                  "werewolf_id": 7,
+                  "target_id": 1
+                },
+                {
+                  "werewolf_id": 8,
+                  "target_id": 1
+                },
+                {
+                  "werewolf_id": 10,
+                  "target_id": 1
+                }
+              ],
+              "final_target_id": 1
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 3,
+            "content": {
+              "action_type": "attack",
+              "target_id": 1,
+              "werewolf_ids": [
+                3,
+                7,
+                8,
+                10
+              ]
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "death",
+            "player_id": 1,
+            "content": "被狼人攻击死亡",
+            "phase": "night"
+          },
+          {
+            "event_type": "sheriff_badge_transferred",
+            "player_id": 6,
+            "content": "警长 1号玩家 死亡，警徽移交给 6号玩家",
+            "phase": "night"
+          }
+        ],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "dead_players": [
+                1,
+                2
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚发生以下情况：\n- 1号玩家被狼人攻击，死亡。\n\n共 1 人死亡。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "我是3号玩家。昨晚2号被投出去了，现在这盘面反而更乱了——我本来只是质疑他跳预的时机和验人逻辑，结果全场跟风把他打了，节奏有点失控啊。现在回过头看，2号是不是真狼其实还没实锤，更多是大家集体视角踩下去的，可问题是：**有没有可能狼队就是想借我们这波集体误判，把一个真预给冲了？**\n\n我不是要倒打回去说2号一定是真预，但你们想想，6号从头到尾都没自证过自己跟2号没关系，哪怕被发金水也没立刻划清界限，反而全程跟着踩，这反应太稳了。而且5号是村民我们都认了，但他一活就跟着踩2号，像早就商量好的剧本。\n\n我现在有点怀疑是不是反着来了——狼坑在故意带节奏洗6号？毕竟刀1号、留5号，这波操作也不像纯扛推。我建议后面有人手里有查验赶紧跳，别让好人继续盲打了。现在风向太偏，再没人补信息，咱们可能已经中套了。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "我是4号玩家。3号刚才说的我部分认同，但有一点我得掰扯清楚——你说现在风向太偏，可上一轮是谁带头把2号打下去的？咱们十个人里八个都投了2号，你现在回头说“可能冲错真预”，那当时你为啥跟着踩？这锅不能全甩狼队头上。\n\n我认2号那个预确实有问题，验6不验近位，节奏也太顺，但我更在意的是5号被刀这事怎么收场。5号是村民，被救活了，这信息咱们都认，可刀他的人到现在没跳，预言家也没出来说话。现在场上一片混沌，没人敢认预，是不是有点太反常了？\n\n6号全程跟着反打2号，听着像好人，但他反应太冷静了，一点不慌。你要真是被冤枉的金水，早该急着自证了，可你等一圈人都踩完才开口，这步调太巧。我现在怀疑是不是狼队一早就设计好——刀5造神，2号跳假预发金水保6，然后让全场集火自己，走间谍套路。\n\n如果真预还活着，赶紧跳，别等了。再不补查验，这局好人就断视野了。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我是5号玩家。3号刚才说“可能冲错真预”，这话听着像复盘，但咱现在是活着的人在打牌，不是事后诸葛亮。你上一轮投了2号，现在回头说风向偏，那你当时干嘛去了？这锅甩得有点远啊。\n\n4号说得对，我认——现在没人跳预才是最大问题。但你们盯6号盯得太死，反而被带沟里了。我被刀救回来的，身份明打明是村民，按理说我该最恨狼，可我现在看的是时间线：2号跳预的时候，场上根本没人带节奏，是他第一个站出来报信息，要是他要造神，为啥不验更近的？狼想保6，完全可以让女巫毒了我，而不是刀我再让他跳预洗6，这操作太绕了。\n\n我不是认2号是真预，但我盘不通的是——如果2是狼，那谁吃查杀？现在全票打了2，结果连个对跳都没有，预言家是不是早就被刀了？1号昨晚被刀，是不是因为手里有查验要爆？我建议别再围着6号转了，先看8、9这些还没开口的有没有信息，不然咱们就是在帮狼清神。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我是6号玩家。3号刚才说“可能冲错真预”，这话我听着有点后知后觉了——上一轮全票打了2号，你也是投手之一，现在回头复盘风向偏，那你当时干嘛不站出来拦？4号说得对，这锅不能甩给狼队，咱们自己跟风得太狠。\n\n但我更想说的是5号这个点。你是村民，被刀救回来的，身份明牌好人，按理说该最有动力拆解2号那个假预。可你一活就跟着踩，节奏跟我们完全一致，像早就串通好了一样。你俩一个发金水不带查杀，一个被救立刻反打，互动太默契了。7号质疑我跟2号配合，我现在反过来觉得——**5号才是那个最像在执行剧本的人**。\n\n刀5、保6、冲预，这一整套操作下来，5号就像个诱饵，把所有人注意力引到2号身上，好让真正的狼坑藏住。我现在怀疑1号是不是因为手里有查验要爆才被刀的。归票：这轮先打5号，他反应太反常。警徽流8、9，优先看有没有人跳预补查验。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我是7号玩家。3号刚才说“可能冲错真预”，我听着有点后知后觉啊——上一轮你可是投手之一，现在回头说风向偏，那你当时干嘛不站出来拦？这锅甩给狼队，我不太认。4号说得对，咱们自己跟风得太狠，现在倒打回去怪剧本，有点说不过去。\n\n但5号这个点我越听越不对劲。你是村民没错，被救也实锤了，可你一活就跟着踩2号，节奏跟6号完全同步，像早就排练好的。你说你盘不通狼为啥要刀你再让2号跳预保6，那我现在反过来问你——**好人为什么要集体追着一个没查杀的预打？** 你不觉得这本身就很像狼坑在控场吗？\n\n6号被发金水不慌，等一圈人踩完才反打，确实有问题；但5号你也一样啊，你俩一个比一个稳，互动太默契。我现在怀疑是不是反向造神——刀5立威，2号跳预发金水，然后全票冲预，结果真预被刀了？1号昨晚被刀，是不是因为手里有查验要爆？\n\n我建议别再围着6号转了，先看8、9这些还没开口的有没有信息，不然咱们就是在帮狼清神。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我是8号玩家。3号刚才说“可能冲错真预”，这话我听着有点后知后觉了——你上一轮可是投手之一，现在回头说风向偏，那你当时干嘛不站出来拦？这锅甩给狼队，我不太认。4号说得对，咱们自己跟风得太狠，现在倒打回去怪剧本，有点说不过去。\n\n但5号这个点我越听越不对劲。你是村民没错，被救也实锤了，可你一活就跟着踩2号，节奏跟6号完全同步，像早就排练好的。你说你盘不通狼为啥要刀你再让2号跳预保6，那我现在反过来问你——**好人为什么要集体追着一个没查杀的预打？** 你不觉得这本身就很像狼坑在控场吗？\n\n6号被发金水不慌，等一圈人踩完才反打，确实有问题；但5号你也一样啊，你俩一个比一个稳，互动太默契。我现在怀疑是不是反向造神——刀5立威，2号跳预发金水，然后全票冲预，结果真预被刀了？1号昨晚被刀，是不是因为手里有查验要爆？\n\n我建议别再围着6号转了，先看8、9这些还没开口的有没有信息，不然咱们就是在帮狼清神。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我是9号玩家。3号说“可能冲错真预”这事儿，我听着他像在复盘，但你上一轮可也是投2号的主力之一，现在回头讲风向偏，那你当时干嘛不站出来拦？这锅甩给狼队有点虚了。4号说得对，咱们自己跟风得太狠，别现在倒打说是剧本。\n\n但我更在意的是5号这个反应。你是村民没错，被救也亮了身份，按理说该最有动力拆假预，可你一活就跟着踩2号，节奏跟6号完全同步，像排练好了一样。你说你盘不通狼为啥要刀你再让2号跳预保6，那我现在反过来问——**好人凭什么全票打一个没查杀的预？** 这本身就不正常。\n\n7号、8号都提到1号可能是有查验才被刀的，这线我觉得可以往下挖。现在关键是没人跳预，真预言家是不是已经被刀了？如果还活着，赶紧跳，别让5号这种太稳的继续带节奏。我怀疑5号才是那个最像执行剧本的人。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我是10号玩家。前面听了一圈，3、4、5、6、7都说2号跳预有问题，我其实也觉得怪，但我不太想跟着复读——你们一个个都在掰扯验人逻辑，可我现在更在意的是**5号这个反应太顺了**。\n\n他一活就立刻踩2号，节奏跟6号几乎同步，一个被发金水不慌，一个被刀了也不乱，俩人都稳得像在等剧本走完。你说2号是狼，那5号这么配合地跟着打，是不是也有问题？而且刀5这事我一直没想明白——真狼刀村民不毒，还让女巫救起来让他继续带节奏，图啥？\n\n我不是认2号是真预，但我盘不通的是：如果狼要造神6号，干嘛不直接让女巫毒了5号断信息？非要留着他出来反打？这操作成本太高了。现在1号被刀，可能是有查验要爆，但我看8、9都没跳，警徽也没着落，别急着归票5号，先看看后面有没有人补查验再说。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 11,
+            "content": "我是11号玩家。前面听了一圈，3、4、5、6、7、8、9、10全都在打2号那个预跳得太顺，节奏太整齐，我现在更确定我第一轮的判断——这根本不是正常预言家的起手式。你不验近位不查刀边，非得隔一个去验6，这动线太刻意了，就是在保人。\n\n而且5号被救活一开口就踩你，逻辑非常正——他是实打实的好人，没必要配合你演。结果6号呢？被发金水后一点不慌，等全场都踩完才跟着反打，这反应太冷静了，像在等剧本走完。现在2号被打了，狼队可能想用“反向造神”把6洗白，但你们别忘了，刀5留信息、2号立马跳预发金水，这一套是连招，明显是狼坑设计好的。\n\n现在问题是真预在哪？1号昨晚被刀，是不是因为手里有查验要爆？我怀疑真预言家已经被刀了。如果还活着，赶紧跳，别让5号这种全程跟节奏的人继续带风向。我现在看5号也越看越不对，他和6号一个比一个稳，互动太默契了。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 12,
+            "content": "我是12号玩家。前面3、4、5、6、7、8、9、10、11这几个兄弟轮着在打2号那个预跳得太顺，我听着其实挺有道理的，但我现在更在意的是——**这波集体视角踩2号，是不是反而被狼队算计了？**\n\n我不是说2号一定是真预，但你们想想：他一跳，全场上百人围上去打他，节奏整齐得像排练过一样。5号一活就跟着踩，6号等一圈人说完才反打，这两人一个比一个稳，互动太默契了。刀5留他出来带节奏，2号立马跳预发金水保6，然后全票冲走2号——这一整套下来，**像不像狼坑设计好的剧本？**\n\n而且现在1号被刀了，昨夜唯一可能有查验的人没了。如果1号是真预言家，查了个狼被刀，那我们现在等于瞎打了。5号虽然是村民，但他跟6号一唱一和的节奏太正了，我反而觉得有问题。\n\n我现在身份是猎人，我不怕亮，但我也不急着扛推谁。建议后面8、9、10这些还没开口的，有没有查验赶紧跳，别让5号这种太稳的继续带风向。归票先看5号，他反应太像执行任务了。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 12,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 5,
+            "content": "被投票淘汰（获得10.5票）",
+            "phase": "voting"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 3,
+            "content": {
+              "action_type": "werewolf_discussion",
+              "werewolf_ids": [
+                3,
+                7,
+                8,
+                10
+              ],
+              "discussions": [
+                {
+                  "werewolf_id": 3,
+                  "opinion": "我建议刀6号玩家，位置偏中间但白天发言有点跳，容易带节奏，先干掉防查杀。",
+                  "target_id": 6
+                },
+                {
+                  "werewolf_id": 7,
+                  "opinion": "我建议刀6号玩家，白天发言跳得有点高，容易带节奏，刀了能打乱好人信息，防止他坐实查杀。跟3号思路一致，优先处理发言不稳的可疑目标。",
+                  "target_id": 6
+                },
+                {
+                  "werewolf_id": 8,
+                  "opinion": "我建议刀6号玩家，白天发言跳得有点高，容易带节奏，跟3号、7号思路一致，刀了能打乱好人信息，防止他坐实查杀。",
+                  "target_id": 6
+                },
+                {
+                  "werewolf_id": 10,
+                  "opinion": "我建议刀6号玩家，白天发言跳得太高，容易带节奏，跟3、7、8号思路一致，刀了能打乱好人信息，防止他坐实查杀。",
+                  "target_id": 6
+                },
+                {
+                  "werewolf_id": 3,
+                  "opinion": "我建议刀4号玩家，6号已被三人集中归票，若再刀他易暴露狼队意图。转刀4号可伪装分裂，制造狼队内信息差假象，同时4号白天未跳身份，风险较低，适合打乱好人节奏。",
+                  "target_id": 4
+                },
+                {
+                  "werewolf_id": 7,
+                  "opinion": "我建议刀4号玩家，位置偏中间且前两晚都没出事，容易藏身份。6号虽然发言跳，但三狼同刀容易暴露集火意图，换一个分散好人视线，避免被反推查杀链。",
+                  "target_id": 4
+                },
+                {
+                  "werewolf_id": 8,
+                  "opinion": "我建议刀4号玩家，位置偏中间且前两晚没出过这种位置，能打乱好人节奏。3、7、10都推6号，若6号真是神职反而容易被女巫救，不如换目标避其锋芒，出其不意。",
+                  "target_id": 4
+                },
+                {
+                  "werewolf_id": 10,
+                  "opinion": "我建议刀11号玩家，位置偏后且前两晚都空刀，容易被怀疑自刀或划水，今晚刀他能转移焦点，避免6号被查杀坐实，打乱好人节奏。",
+                  "target_id": 10
+                }
+              ],
+              "suggestions": [
+                {
+                  "werewolf_id": 3,
+                  "target_id": 4
+                },
+                {
+                  "werewolf_id": 7,
+                  "target_id": 4
+                },
+                {
+                  "werewolf_id": 8,
+                  "target_id": 4
+                },
+                {
+                  "werewolf_id": 10,
+                  "target_id": 10
+                }
+              ],
+              "final_target_id": 4
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 3,
+            "content": {
+              "action_type": "attack",
+              "target_id": 4,
+              "werewolf_ids": [
+                3,
+                7,
+                8,
+                10
+              ]
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "death",
+            "player_id": 4,
+            "content": "被狼人攻击死亡",
+            "phase": "night"
+          }
+        ],
+        "day": [],
+        "voting": []
+      }
+    }
+  ],
+  "game_history": [
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 3,
+      "content": {
+        "action_type": "werewolf_discussion",
+        "werewolf_ids": [
+          3,
+          7,
+          8,
+          10
+        ],
+        "discussions": [
+          {
+            "werewolf_id": 3,
+            "opinion": "我建议刀5号玩家，首夜盲刀个中间偏前的位置，看看女巫和预言家的反应，容易打出信息差。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 7,
+            "opinion": "我建议刀5号玩家，首夜盲刀中间偏前位置，容易引发女巫或预言家反应，便于我们后续观察身份动向，配合3号的思路打信息差。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 8,
+            "opinion": "我建议刀5号玩家，首夜盲刀中间偏前位置，容易引发女巫或预言家反应，和3号、7号形成共识，便于后续观察身份动向，打信息差。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 10,
+            "opinion": "我建议刀5号玩家，首夜盲刀中间偏前位置，和3号、7号、8号形成统一思路，便于后续观察女巫或预言家的反应，打出信息差。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 3,
+            "opinion": "我建议刀5号玩家，和队友保持一致。首夜统一刀法能避免查杀暴露，且5号位置居中偏前，容易触发女巫或预言家救人/跳身份，便于我们后续搭班子做视野，打好人信息差。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 7,
+            "opinion": "我建议刀5号玩家，首夜集火中间偏前位能最大化信息压力，尤其容易逼女巫暴露解药使用倾向。3、8、10都统一在此目标，便于后续我们狼队统一视角，避免查杀错位，也方便我白天接话跟风带节奏。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 8,
+            "opinion": "我建议刀5号玩家，和队友保持一致。首夜集火中间偏前位置容易引发女巫交解药或预言家跳验，能快速打出身份信息，便于我们后续控节奏。统一行动也避免误伤，提高命中率。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 10,
+            "opinion": "我建议刀5号玩家，和队友们保持一致。首夜集火中间偏前位置容易打出信息差，这个号码在白天发言时可能显得关键，便于我们观察女巫或预言家是否会跳救，后续能更好地理清神职分布。统一刀法也避免内讧风险。",
+            "target_id": 5
+          }
+        ],
+        "suggestions": [
+          {
+            "werewolf_id": 3,
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 7,
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 8,
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 10,
+            "target_id": 5
+          }
+        ],
+        "final_target_id": 5
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 3,
+      "content": {
+        "action_type": "attack",
+        "target_id": 5,
+        "werewolf_ids": [
+          3,
+          7,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 2,
+      "content": {
+        "action_type": "check",
+        "target_id": 6,
+        "result": "村民"
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 11,
+      "content": {
+        "action_type": "save",
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 1,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 2,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 3,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 5,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 7,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 1,
+      "content": "我是1号玩家，我想竞个警长。昨晚是平安夜，说明女巫可能用了解药，场上信息不多，但我觉得现在需要有人站出来带队。我是村民，没身份，但正因为这样我更能客观看局面。警徽给我，我可以配合预言家，白天好好聊细节，抓狼坑。警徽我想拿一下，希望大家支持。"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 2,
+      "content": "我是2号玩家，我想争一下警徽。昨晚是平安夜，说明女巫可能用了药，场上信息不多，但我作为预言家，必须站出来带队。我查了3号玩家，他是我的查杀，绝对狼人，不能让他穿衣服。警徽给我，我白天带视野，晚上继续验人，好人一定要相信我。现在局势关键，警徽在手才能掌握节奏，我有信息，也愿意扛责任，希望大家投我一票。"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 3,
+      "content": "我是3号玩家，我想竞个警长。昨晚是平安夜，说明女巫可能用了药，场上现在信息不多，但我感觉局势对我们好人来说还能控得住。我不跳预言家，但我是标准的好人，愿意带队抗推。如果拿到警徽，我会优先听大家发言，尤其是早上跳身份的人，谁着急谁有问题。这局狼坑不会太深，我有信心带好人走对方向，警徽给我一个机会。"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 5,
+      "content": "我是5号玩家，我想竞选警长。昨晚是平安夜，说明狼人开始藏了，可能是想苟着打后期。我作为村民虽然没信息，但我觉得现在更需要有人站出来带节奏，别让狼队牵着鼻子走。我会支持明面上跳预言家的好人，警徽给我我也愿意当这个主心骨。警徽我想拿一下，给好人一个方向。"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 7,
+      "content": "我是7号玩家，我想竞个警长。昨晚平安夜，狼人没刀人，可能是想控轮次或者有别的打算。我不跳身份，但我态度很明确——站在我这边就是好人阵营。这局我感觉场上有点安静，得有人出来带节奏，警徽我想拿一下，带队查信息。如果没人跟我争，那我就当仁不让了；要是有对跳，咱们慢慢盘。总之，我相信自己能扛起这个责任。"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 12,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_elected",
+      "player_id": 1,
+      "content": "当选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "dead_players": []
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚是平安夜。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 1,
+      "content": {
+        "reason": "警长 1号玩家 决定从自己的右边 2号玩家 开始发言",
+        "first_speaker_id": 2,
+        "speech_order": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          1
+        ]
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 2,
+      "content": "我是2号玩家。我有点懵啊，毕竟第一个发言，信息量太少。但我还是得把昨晚的情况跟大家同步一下——昨晚我作为预言家查了6号玩家，结果是个村民，这个信息我可以直接报出来。\n\n5号昨晚被刀了，现在身份还没亮，我心里是有点打鼓的。6号是村民，那他那边暂时安全，但5号这事儿吧……我目前只能看谁跳身份跳得突兀、或者后面发言有问题。现在没人说话，我也不能乱指。\n\n不过我想提醒大家，尤其是后置位的兄弟们，注意一下自己的站边和逻辑链，别被人牵着鼻子走。我现在没查验到狼，心里也没底谁有问题，但5号这事儿肯定有蹊跷。如果后面有人跳预言家对跳，我会根据查杀来站边，但现在我只能先报出6号是村民，希望大家警觉一点，特别是靠近5号位置的几个玩家，多留意自己的视角。\n\n我暂时就这么多，等后面人发言我再补。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "我是3号玩家。2号跳预言家查6是村民？我先不急着信，也不急着踩，但你这跳得也太顺了——5号刚倒牌，你立马就报查验，节奏带得太快了吧？我现在反而更怀疑5号的死因了，你说你是预，那狼是不是可以故意让5号被刀来造神民视角？这盘水太深了。\n\n6号是村民没错，可问题是——你为什么查6？位置？直觉？还是说……你提前知道5号会出事？这时间点太巧了，我听着有点别扭。而且你现在不报查杀，也不说验过谁有疑点，光报个金水，让我觉得你在铺垫什么。\n\n我目前对2号是认不下的，不是直接打他狼，而是这个行为模式太像在引导投票风向了。5号还没翻牌，我们连他是好是坏都不知道，你就急着定调子，后面的人怎么活？等会儿要是有人对跳预言家，我反倒觉得正常，毕竟现在信息一面倒，太整齐反而假。\n\n我建议后面的人别被牵着走，尤其是4、7这些靠近5号的，多说说自己昨晚的视角。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "我是4号玩家。2号跳预查6是村民，这个信息我先记下了，但说实话我现在有点犯嘀咕。3号说得不无道理——5号刚倒牌，你立马就跳出来报查验，节奏确实太顺了，像是早就准备好了一样。我不是直接打你狼，但你这动作让我觉得有点赶场子的意思。\n\n我现在最在意的是5号的死。他被刀了，身份没亮，我们连他是好是坏都不知道，你就急着定调子，是不是有点操之过急？你说你验了6，那为什么不去验更关键的位置？比如挨着你的3、4、5这些号？你验6，位置上说不过去啊。\n\n而且你现在只报金水，不报查杀，等于一手信息都没给压力。狼队完全有可能让5号被刀来造神视角，你这么一跳，反而帮他们把风向带偏了。我现在对2号称预是认不下的，得看后面有没有人对跳，有没有补查验。等会儿7到12号里要是有人跳预，我反倒觉得正常。现在这盘面太整齐，越整齐我越怕。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我是5号玩家。我刚刚被狼人刀了，但女巫救了我，我现在还活着，能正常发言。首先我得澄清一下，我没死，别听错了。\n\n2号跳预说验了6是村民，这个信息我先收着，但我心里真有点打鼓。你一上来就报金水，还不带查杀的，位置也偏，验6？你跟6有仇还是有缘？隔那么远不验近的，这验人逻辑我不太盘得通。而且3号和4号都说了，节奏太顺了，5号刚倒你就跳，像提前排练过一样，这视角太整齐反而假。\n\n我不是直接打你狼坑，但你现在等于一手压力没给出去，光发金水，谁信你啊？真预言家不都应该先验对角或者关键位吗？你这操作更像是在保6。再加上你发言这么稳，一点犹豫没有，我更觉得有问题。\n\n我现在身份亮了，我是村民，好人这边可以放心踩我出局不用心疼。接下来我建议后面有人跳预赶紧对跳，不然这盘面真要被带歪了。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我是6号玩家。2号跳预说验我是村民，这信息我听着心里有点复杂——你说他是真预吧，这验人逻辑确实太怪了。你第一晚不验靠近5号的关键位置，不去看3、4、5这些紧挨着出事位的号码，反而隔着跳去验我？我在6号位，跟5号就挨着，狼刀5号你不查他周边，先报我这个远端金水，这视角太刻意了。\n\n而且你看他发言多稳，一点犹豫没有，5号刚倒他就立马定调，跟剧本写好一样。3号和4号都说了节奏太顺，我也觉得有问题，现在全场风向全被他带着走，后面的人根本不好说话。你要是真预，起码得有个查杀或者疑点牌吧？光一个金水撑不起 credibility 啊。\n\n我现在身份是明村民，可以当个参考锚点。但我得说，2号这个操作更像是在保我，而不是正常验人。我不认他这个预，等后面有没有对跳再说。如果有其他人跳预补查验，我可能更愿意信那个后出来的，毕竟现在这个太整齐了，不像真预言家的节奏。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我是7号玩家。2号跳预查6是村民，这个事儿我听着有点膈应。首先我不是直接打他狼，但你们想想啊——5号刚倒牌，他立马就报金水，而且验的是6？这位置关系太微妙了。5、6挨着，刀5不查4、5自己人，先跑去验6，你是真预还是在保谁？我现在反而觉得6号也有点问题，你被发金水第一反应不是怀疑，而是跟着节奏一起踩2号，是不是太配合了？\n\n再说了，3号、4号都提出质疑了，5号本人也被救活了出来说话，身份亮得明明白白是村民，按理说这时候风向该稳一稳吧？结果6号还在那儿强调“我不信2号”，你不早说？等一圈人都说完你才跟着附和，是不是在看局势下注？\n\n我现在对2号认不下，但对6号也存疑。你们俩一个跳得急，一个跟得巧，像串通好了一样。我建议后面有查验的赶紧跳，别让这盘面被带歪了。真预言家第一晚不该这么安逸地只发金水，起码得有个查杀或者疑点牌吧？光一个金水就想让我们全盘接受，没那么容易。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我是8号玩家。2号跳预查6是村民，这个事儿我听着确实有点别扭。3、4、5、6号都对这个验人逻辑提出质疑了，我也觉得踩得有道理——你第一晚不验靠近5号的位置，反而隔一个去验6，这动线不太自然。而且5号刚倒你就立马报金水，节奏太顺了，像提前排练好的剧本，一点犹豫没有，真预言家第一晚不该这么笃定。\n\n我现在更在意的是6号的反应。你被发金水后，不是先自证清白，而是跟着大家一起反打2号，这步调太整齐了。7号说得对，你有点跟得太巧了，像是在等风向稳了才下注。我不是直接打你们俩狼，但这一对互动让我起疑。\n\n5号亮明是村民，这是个好消息，至少少一个心眼。但我建议后面有查验的赶紧跳出来对跳，别让场上只有一种声音。现在信息一面倒，越整齐越危险。我暂时认不下2号这个预，得看后续有没有补查验或者查杀。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我是9号玩家。刚才8号说完，我这位置听着前面一圈下来，越听越觉得2号这个预跳得有点太顺了——不是说不能跳，但你这节奏跟踩着点似的，5号一倒立马就报6是村民，连个犹豫都没有，真预言家第一晚查验能这么笃定？我不盘这个逻辑。\n\n3、4、5、6、7、8号全都在质疑你验6的动机，我觉得不是没道理。你放着挨着5号的3、4不验，也不验自己边上的，非得隔一个去验6，这动线不像常规预的查人习惯。而且你现在光给金水，没查杀也没疑点牌，等于一手压力没给出去，狼队完全可以借你这波操作洗白6号。\n\n我特别注意一点：6号被发金水后，没第一时间自证，反而等一圈人都踩完才跟着附和，这步调太整齐了，像配合演出。我不是直接打2和6双狼，但这互动太默契，一个跳得急，一个跟得巧，听着别扭。\n\n我现在身份是村民，没信息，但我觉得场上不能让2号这么轻易立住预言家身份。后面有查验的赶紧跳，不然这盘好人要被带沟里。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我是10号玩家。前面听了一圈，我其实有点犯怵啊——2号跳预报6是村民，这事儿吧，我不是不能信，但你们一个个都揪着验人逻辑说事，我也跟着盘了盘，越盘越觉得不对劲。\n\n首先，2号你验6，位置确实偏了点。5号刚倒，你不查边上3、4、5这些近的，反而跳过去验6，这动线不像常规预的操作。而且你一上来就报金水，一点压力不给，查杀呢？疑点呢？第一晚就这么安逸，我不太认得下。\n\n6号这边我也留意了，被发金水后没急着自证，反而等一圈人都踩完才跟着应和，这反应节奏太巧了，像在等风向稳了再站边。我不是直接打你们双狼，但这互动太默契了，一个跳得准，一个跟得顺，听着别扭。\n\n我现在手里没信息，身份是狼但我不能说，只能装村民视角。5号亮明是村民，这是个锚点，但我更担心场上风向被带歪。后面有查验的赶紧跳，别让2号这么轻易立住身份。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 11,
+      "content": "我是11号玩家。前面听了一圈，我最在意的点是——2号你跳预言家报6是村民，这个动作太顺了，真的太顺了。我不是第一个质疑的人，但我想从另一个角度说：你有没有可能是想借着第一轮发言位置的优势，强行定调子？你一上来就报金水，把6号钉成明好人，结果现在全场都在讨论6号是不是跟你是串通的，这节奏是你带出来的，但你又不给查杀，等于场上只有你一个信息源，这太危险了。\n\n5号被刀救活了，亮身份是村民，这是实打实的好人牌。但他一说话就在踩你，而且踩得有理有据，验人逻辑确实说不通——你不验近的专验远的？我不信真预言家第一晚会这么操作。我现在对2号称预是认不下的，而且我怀疑他是在保6号。6号你自己呢？被发金水你不慌，反而等一圈人都踩完你才跟着应和，这反应太冷静了，不像正常村民。\n\n我建议12号或者后面有人手里有查验赶紧跳，别让2号这么轻易立住身份。现在风向太偏，再没人对跳，好人要被带沟里了。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 12,
+      "content": "我是12号玩家。前面听了一圈，从2号跳预开始，到5号被救活亮身份，再到6号跟着反打，这整个节奏我越盘越觉得不对劲。我不是直接打2和6双狼，但他们这个互动太丝滑了——一个急着发金水，一个等全场都踩完才顺势站边，像配合好了一样。\n\n3、4、5、7、8、9、10、11全都在质疑2号验6的逻辑，这不是一两个人灵光一闪，是集体视角都在打他。你第一晚不验近的专验远的，刀5号你不查3、4、5这些关键位，反而跑去验6？这动线不像真预，倒像是要保6号安全。\n\n而且我现在特别注意一点：6号你被发金水后，没第一时间自证清白，也没说“我和2号没关系”，而是等一圈人都踩完你才跟着应和，这反应太冷静了，不像正常村民被救的慌乱感。你俩一个跳得准，一个跟得巧，听着太默契。\n\n我现在身份是猎人，白天不跳怕被狼坑，但为了好人盘逻辑，我必须出来说一句：如果后面没人对跳预言家，我就默认2号是狼预，6号大概率是他的同伙。建议警徽流先盯这两人，别让这波节奏带歪了好人。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我是1号玩家。前面听了一圈，从2号跳预开始，到5号被救亮身份，再到6号跟着反打，这整个节奏我越盘越觉得不对劲。我不是直接打2和6双狼，但他们这个互动太丝滑了——一个急着发金水，一个等全场都踩完才顺势站边，像配合好了一样。\n\n3、4、5、7、8、9、10、11全都在质疑2号验6的逻辑，这不是一两个人灵光一闪，是集体视角都在打他。你第一晚不验近的专验远的，刀5号你不查3、4、5这些关键位，反而跑去验6？这动线不像真预，倒像是要保6号安全。\n\n而且我现在特别注意一点：6号你被发金水后，没第一时间自证清白，也没说“我和2号没关系”，而是等一圈人都踩完你才跟着应和，这反应太冷静了，不像正常村民被救的慌乱感。你俩一个跳得准，一个跟得巧，听着太默契。\n\n我现在身份是猎人，白天不跳怕被狼坑，但为了好人盘逻辑，我必须出来说一句：如果后面没人对跳预言家，我就默认2号是狼预，6号大概率是他的同伙。建议警徽流先盯这两人，别让这波节奏带歪了好人。"
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 12,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 2,
+      "content": "被投票淘汰（获得10.5票）"
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 3,
+      "content": {
+        "action_type": "werewolf_discussion",
+        "werewolf_ids": [
+          3,
+          7,
+          8,
+          10
+        ],
+        "discussions": [
+          {
+            "werewolf_id": 3,
+            "opinion": "我建议刀5号玩家，位置靠中间且白天发言偏划水，容易藏身份，刀他不容易暴露狼坑。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 7,
+            "opinion": "我建议刀5号玩家，跟3号思路一致，位置靠中间且白天发言偏划水，容易藏身份，刀他不容易暴露狼坑，也能试探女巫是否救人。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 8,
+            "opinion": "我建议刀5号玩家，跟3号、7号思路一致，位置靠中间且白天划水，容易藏身份，刀他能降低暴露狼坑风险，也能试探女巫是否救人。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 10,
+            "opinion": "我建议刀5号玩家，跟3、7、8号思路一致，位置靠中间且白天划水，容易藏身份，刀他既能降低暴露风险，也能试探女巫是否救人，推进轮次。",
+            "target_id": 5
+          },
+          {
+            "werewolf_id": 3,
+            "opinion": "我建议刀1号玩家，位置偏前且首夜未被波及，容易拿高身份，刀他能打乱好人节奏。相比5号已被集中讨论，改刀1号可避免暴露狼坑一致性，留后手。",
+            "target_id": 1
+          },
+          {
+            "werewolf_id": 7,
+            "opinion": "我建议刀1号玩家，位置靠前且首夜未被波及，容易拿高身份牌。若3、8、10坚持刀5，可能引起好人警觉狼坑集中，换刀1可分散焦点，降低共沉风险。",
+            "target_id": 1
+          },
+          {
+            "werewolf_id": 8,
+            "opinion": "我建议刀1号玩家，位置偏左且首轮无人提及，容易被忽略。刀5号虽稳但连续两轮刀中间可能引起怀疑，换目标可降低套路感，避免暴露狼队思路。",
+            "target_id": 1
+          },
+          {
+            "werewolf_id": 10,
+            "opinion": "我建议刀1号玩家，位置偏左且首轮无人提及，容易被忽略。刀5号虽然三票集中，但过于集火可能暴露狼坑，换目标可分散怀疑，同时避免女巫防备心下直接救人。",
+            "target_id": 1
+          }
+        ],
+        "suggestions": [
+          {
+            "werewolf_id": 3,
+            "target_id": 1
+          },
+          {
+            "werewolf_id": 7,
+            "target_id": 1
+          },
+          {
+            "werewolf_id": 8,
+            "target_id": 1
+          },
+          {
+            "werewolf_id": 10,
+            "target_id": 1
+          }
+        ],
+        "final_target_id": 1
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 3,
+      "content": {
+        "action_type": "attack",
+        "target_id": 1,
+        "werewolf_ids": [
+          3,
+          7,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "death",
+      "player_id": 1,
+      "content": "被狼人攻击死亡"
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "sheriff_badge_transferred",
+      "player_id": 6,
+      "content": "警长 1号玩家 死亡，警徽移交给 6号玩家"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "dead_players": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚发生以下情况：\n- 1号玩家被狼人攻击，死亡。\n\n共 1 人死亡。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "我是3号玩家。昨晚2号被投出去了，现在这盘面反而更乱了——我本来只是质疑他跳预的时机和验人逻辑，结果全场跟风把他打了，节奏有点失控啊。现在回过头看，2号是不是真狼其实还没实锤，更多是大家集体视角踩下去的，可问题是：**有没有可能狼队就是想借我们这波集体误判，把一个真预给冲了？**\n\n我不是要倒打回去说2号一定是真预，但你们想想，6号从头到尾都没自证过自己跟2号没关系，哪怕被发金水也没立刻划清界限，反而全程跟着踩，这反应太稳了。而且5号是村民我们都认了，但他一活就跟着踩2号，像早就商量好的剧本。\n\n我现在有点怀疑是不是反着来了——狼坑在故意带节奏洗6号？毕竟刀1号、留5号，这波操作也不像纯扛推。我建议后面有人手里有查验赶紧跳，别让好人继续盲打了。现在风向太偏，再没人补信息，咱们可能已经中套了。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "我是4号玩家。3号刚才说的我部分认同，但有一点我得掰扯清楚——你说现在风向太偏，可上一轮是谁带头把2号打下去的？咱们十个人里八个都投了2号，你现在回头说“可能冲错真预”，那当时你为啥跟着踩？这锅不能全甩狼队头上。\n\n我认2号那个预确实有问题，验6不验近位，节奏也太顺，但我更在意的是5号被刀这事怎么收场。5号是村民，被救活了，这信息咱们都认，可刀他的人到现在没跳，预言家也没出来说话。现在场上一片混沌，没人敢认预，是不是有点太反常了？\n\n6号全程跟着反打2号，听着像好人，但他反应太冷静了，一点不慌。你要真是被冤枉的金水，早该急着自证了，可你等一圈人都踩完才开口，这步调太巧。我现在怀疑是不是狼队一早就设计好——刀5造神，2号跳假预发金水保6，然后让全场集火自己，走间谍套路。\n\n如果真预还活着，赶紧跳，别等了。再不补查验，这局好人就断视野了。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我是5号玩家。3号刚才说“可能冲错真预”，这话听着像复盘，但咱现在是活着的人在打牌，不是事后诸葛亮。你上一轮投了2号，现在回头说风向偏，那你当时干嘛去了？这锅甩得有点远啊。\n\n4号说得对，我认——现在没人跳预才是最大问题。但你们盯6号盯得太死，反而被带沟里了。我被刀救回来的，身份明打明是村民，按理说我该最恨狼，可我现在看的是时间线：2号跳预的时候，场上根本没人带节奏，是他第一个站出来报信息，要是他要造神，为啥不验更近的？狼想保6，完全可以让女巫毒了我，而不是刀我再让他跳预洗6，这操作太绕了。\n\n我不是认2号是真预，但我盘不通的是——如果2是狼，那谁吃查杀？现在全票打了2，结果连个对跳都没有，预言家是不是早就被刀了？1号昨晚被刀，是不是因为手里有查验要爆？我建议别再围着6号转了，先看8、9这些还没开口的有没有信息，不然咱们就是在帮狼清神。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我是6号玩家。3号刚才说“可能冲错真预”，这话我听着有点后知后觉了——上一轮全票打了2号，你也是投手之一，现在回头复盘风向偏，那你当时干嘛不站出来拦？4号说得对，这锅不能甩给狼队，咱们自己跟风得太狠。\n\n但我更想说的是5号这个点。你是村民，被刀救回来的，身份明牌好人，按理说该最有动力拆解2号那个假预。可你一活就跟着踩，节奏跟我们完全一致，像早就串通好了一样。你俩一个发金水不带查杀，一个被救立刻反打，互动太默契了。7号质疑我跟2号配合，我现在反过来觉得——**5号才是那个最像在执行剧本的人**。\n\n刀5、保6、冲预，这一整套操作下来，5号就像个诱饵，把所有人注意力引到2号身上，好让真正的狼坑藏住。我现在怀疑1号是不是因为手里有查验要爆才被刀的。归票：这轮先打5号，他反应太反常。警徽流8、9，优先看有没有人跳预补查验。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我是7号玩家。3号刚才说“可能冲错真预”，我听着有点后知后觉啊——上一轮你可是投手之一，现在回头说风向偏，那你当时干嘛不站出来拦？这锅甩给狼队，我不太认。4号说得对，咱们自己跟风得太狠，现在倒打回去怪剧本，有点说不过去。\n\n但5号这个点我越听越不对劲。你是村民没错，被救也实锤了，可你一活就跟着踩2号，节奏跟6号完全同步，像早就排练好的。你说你盘不通狼为啥要刀你再让2号跳预保6，那我现在反过来问你——**好人为什么要集体追着一个没查杀的预打？** 你不觉得这本身就很像狼坑在控场吗？\n\n6号被发金水不慌，等一圈人踩完才反打，确实有问题；但5号你也一样啊，你俩一个比一个稳，互动太默契。我现在怀疑是不是反向造神——刀5立威，2号跳预发金水，然后全票冲预，结果真预被刀了？1号昨晚被刀，是不是因为手里有查验要爆？\n\n我建议别再围着6号转了，先看8、9这些还没开口的有没有信息，不然咱们就是在帮狼清神。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我是8号玩家。3号刚才说“可能冲错真预”，这话我听着有点后知后觉了——你上一轮可是投手之一，现在回头说风向偏，那你当时干嘛不站出来拦？这锅甩给狼队，我不太认。4号说得对，咱们自己跟风得太狠，现在倒打回去怪剧本，有点说不过去。\n\n但5号这个点我越听越不对劲。你是村民没错，被救也实锤了，可你一活就跟着踩2号，节奏跟6号完全同步，像早就排练好的。你说你盘不通狼为啥要刀你再让2号跳预保6，那我现在反过来问你——**好人为什么要集体追着一个没查杀的预打？** 你不觉得这本身就很像狼坑在控场吗？\n\n6号被发金水不慌，等一圈人踩完才反打，确实有问题；但5号你也一样啊，你俩一个比一个稳，互动太默契。我现在怀疑是不是反向造神——刀5立威，2号跳预发金水，然后全票冲预，结果真预被刀了？1号昨晚被刀，是不是因为手里有查验要爆？\n\n我建议别再围着6号转了，先看8、9这些还没开口的有没有信息，不然咱们就是在帮狼清神。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我是9号玩家。3号说“可能冲错真预”这事儿，我听着他像在复盘，但你上一轮可也是投2号的主力之一，现在回头讲风向偏，那你当时干嘛不站出来拦？这锅甩给狼队有点虚了。4号说得对，咱们自己跟风得太狠，别现在倒打说是剧本。\n\n但我更在意的是5号这个反应。你是村民没错，被救也亮了身份，按理说该最有动力拆假预，可你一活就跟着踩2号，节奏跟6号完全同步，像排练好了一样。你说你盘不通狼为啥要刀你再让2号跳预保6，那我现在反过来问——**好人凭什么全票打一个没查杀的预？** 这本身就不正常。\n\n7号、8号都提到1号可能是有查验才被刀的，这线我觉得可以往下挖。现在关键是没人跳预，真预言家是不是已经被刀了？如果还活着，赶紧跳，别让5号这种太稳的继续带节奏。我怀疑5号才是那个最像执行剧本的人。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我是10号玩家。前面听了一圈，3、4、5、6、7都说2号跳预有问题，我其实也觉得怪，但我不太想跟着复读——你们一个个都在掰扯验人逻辑，可我现在更在意的是**5号这个反应太顺了**。\n\n他一活就立刻踩2号，节奏跟6号几乎同步，一个被发金水不慌，一个被刀了也不乱，俩人都稳得像在等剧本走完。你说2号是狼，那5号这么配合地跟着打，是不是也有问题？而且刀5这事我一直没想明白——真狼刀村民不毒，还让女巫救起来让他继续带节奏，图啥？\n\n我不是认2号是真预，但我盘不通的是：如果狼要造神6号，干嘛不直接让女巫毒了5号断信息？非要留着他出来反打？这操作成本太高了。现在1号被刀，可能是有查验要爆，但我看8、9都没跳，警徽也没着落，别急着归票5号，先看看后面有没有人补查验再说。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 11,
+      "content": "我是11号玩家。前面听了一圈，3、4、5、6、7、8、9、10全都在打2号那个预跳得太顺，节奏太整齐，我现在更确定我第一轮的判断——这根本不是正常预言家的起手式。你不验近位不查刀边，非得隔一个去验6，这动线太刻意了，就是在保人。\n\n而且5号被救活一开口就踩你，逻辑非常正——他是实打实的好人，没必要配合你演。结果6号呢？被发金水后一点不慌，等全场都踩完才跟着反打，这反应太冷静了，像在等剧本走完。现在2号被打了，狼队可能想用“反向造神”把6洗白，但你们别忘了，刀5留信息、2号立马跳预发金水，这一套是连招，明显是狼坑设计好的。\n\n现在问题是真预在哪？1号昨晚被刀，是不是因为手里有查验要爆？我怀疑真预言家已经被刀了。如果还活着，赶紧跳，别让5号这种全程跟节奏的人继续带风向。我现在看5号也越看越不对，他和6号一个比一个稳，互动太默契了。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 12,
+      "content": "我是12号玩家。前面3、4、5、6、7、8、9、10、11这几个兄弟轮着在打2号那个预跳得太顺，我听着其实挺有道理的，但我现在更在意的是——**这波集体视角踩2号，是不是反而被狼队算计了？**\n\n我不是说2号一定是真预，但你们想想：他一跳，全场上百人围上去打他，节奏整齐得像排练过一样。5号一活就跟着踩，6号等一圈人说完才反打，这两人一个比一个稳，互动太默契了。刀5留他出来带节奏，2号立马跳预发金水保6，然后全票冲走2号——这一整套下来，**像不像狼坑设计好的剧本？**\n\n而且现在1号被刀了，昨夜唯一可能有查验的人没了。如果1号是真预言家，查了个狼被刀，那我们现在等于瞎打了。5号虽然是村民，但他跟6号一唱一和的节奏太正了，我反而觉得有问题。\n\n我现在身份是猎人，我不怕亮，但我也不急着扛推谁。建议后面8、9、10这些还没开口的，有没有查验赶紧跳，别让5号这种太稳的继续带风向。归票先看5号，他反应太像执行任务了。"
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 12,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 5,
+      "content": "被投票淘汰（获得10.5票）"
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 3,
+      "content": {
+        "action_type": "werewolf_discussion",
+        "werewolf_ids": [
+          3,
+          7,
+          8,
+          10
+        ],
+        "discussions": [
+          {
+            "werewolf_id": 3,
+            "opinion": "我建议刀6号玩家，位置偏中间但白天发言有点跳，容易带节奏，先干掉防查杀。",
+            "target_id": 6
+          },
+          {
+            "werewolf_id": 7,
+            "opinion": "我建议刀6号玩家，白天发言跳得有点高，容易带节奏，刀了能打乱好人信息，防止他坐实查杀。跟3号思路一致，优先处理发言不稳的可疑目标。",
+            "target_id": 6
+          },
+          {
+            "werewolf_id": 8,
+            "opinion": "我建议刀6号玩家，白天发言跳得有点高，容易带节奏，跟3号、7号思路一致，刀了能打乱好人信息，防止他坐实查杀。",
+            "target_id": 6
+          },
+          {
+            "werewolf_id": 10,
+            "opinion": "我建议刀6号玩家，白天发言跳得太高，容易带节奏，跟3、7、8号思路一致，刀了能打乱好人信息，防止他坐实查杀。",
+            "target_id": 6
+          },
+          {
+            "werewolf_id": 3,
+            "opinion": "我建议刀4号玩家，6号已被三人集中归票，若再刀他易暴露狼队意图。转刀4号可伪装分裂，制造狼队内信息差假象，同时4号白天未跳身份，风险较低，适合打乱好人节奏。",
+            "target_id": 4
+          },
+          {
+            "werewolf_id": 7,
+            "opinion": "我建议刀4号玩家，位置偏中间且前两晚都没出事，容易藏身份。6号虽然发言跳，但三狼同刀容易暴露集火意图，换一个分散好人视线，避免被反推查杀链。",
+            "target_id": 4
+          },
+          {
+            "werewolf_id": 8,
+            "opinion": "我建议刀4号玩家，位置偏中间且前两晚没出过这种位置，能打乱好人节奏。3、7、10都推6号，若6号真是神职反而容易被女巫救，不如换目标避其锋芒，出其不意。",
+            "target_id": 4
+          },
+          {
+            "werewolf_id": 10,
+            "opinion": "我建议刀11号玩家，位置偏后且前两晚都空刀，容易被怀疑自刀或划水，今晚刀他能转移焦点，避免6号被查杀坐实，打乱好人节奏。",
+            "target_id": 10
+          }
+        ],
+        "suggestions": [
+          {
+            "werewolf_id": 3,
+            "target_id": 4
+          },
+          {
+            "werewolf_id": 7,
+            "target_id": 4
+          },
+          {
+            "werewolf_id": 8,
+            "target_id": 4
+          },
+          {
+            "werewolf_id": 10,
+            "target_id": 10
+          }
+        ],
+        "final_target_id": 4
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 3,
+      "content": {
+        "action_type": "attack",
+        "target_id": 4,
+        "werewolf_ids": [
+          3,
+          7,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "death",
+      "player_id": 4,
+      "content": "被狼人攻击死亡"
+    }
+  ]
+}

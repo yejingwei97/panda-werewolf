@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+# .vscode/settings.json 和 .vscode/launch.json 应该被提交（项目配置）
+.vscode/*.code-workspace
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/archive/
+game_output.log
+game_run.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives
+docs_archive/
+logs/archive/
+
+# Test files with sensitive info
+test_*.py
+*_test_qianwen.py
+
