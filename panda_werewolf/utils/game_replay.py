@@ -372,36 +372,18 @@ class GameReplaySaver:
                                     break
                     
                     if discussion_records and werewolf_ids_for_display:
-                        num_werewolves = len(werewolf_ids_for_display)
-                        # 按轮次分组讨论（第一轮、第二轮）
-                        first_round = discussion_records[:num_werewolves] if len(discussion_records) >= num_werewolves else discussion_records
-                        second_round = discussion_records[num_werewolves:] if len(discussion_records) > num_werewolves else []
-                        
                         f.write(f"  - 狼人团队讨论（参与狼人：{', '.join([format_player_id(w) for w in werewolf_ids_for_display])}）\n")
                         
-                        # 显示第一轮讨论
-                        if first_round:
-                            f.write(f"    第一轮讨论：\n")
-                            for disc in first_round:
+                        # 显示讨论（现在只有一轮，按发言顺序显示）
+                        if discussion_records:
+                            for disc in discussion_records:
                                 werewolf_id = disc.get("werewolf_id")
                                 opinion = disc.get("opinion", "")
                                 target_id = disc.get("target_id")
                                 target_display = format_player_id(target_id) if target_id else "未确定"
-                                f.write(f"      {format_player_id(werewolf_id)}: {opinion}\n")
+                                f.write(f"    • {format_player_id(werewolf_id)}：{opinion}\n")
                                 if target_id:
-                                    f.write(f"        → 建议攻击：{target_display}\n")
-                        
-                        # 显示第二轮讨论
-                        if second_round:
-                            f.write(f"    第二轮讨论：\n")
-                            for disc in second_round:
-                                werewolf_id = disc.get("werewolf_id")
-                                opinion = disc.get("opinion", "")
-                                target_id = disc.get("target_id")
-                                target_display = format_player_id(target_id) if target_id else "未确定"
-                                f.write(f"      {format_player_id(werewolf_id)}: {opinion}\n")
-                                if target_id:
-                                    f.write(f"        → 建议攻击：{target_display}\n")
+                                    f.write(f"      → 建议攻击：{target_display}\n")
                     
                     # 显示最终攻击决定
                     for event in discussion_events:
@@ -508,7 +490,7 @@ class GameReplaySaver:
                                 sheriff = next((p for p in players if p.player_id == event.player_id), None)
                                 sheriff_name = sheriff.name if sheriff else format_player_id(event.player_id)
                                 f.write(f"  → {format_player_id(event.player_id)} ({sheriff_name}) 当选警长\n")
-                        f.write("\n")
+                    f.write("\n")
                 
                 # 白天阶段
                 day_events = [e for e in game_state.game_history 

@@ -125,21 +125,21 @@ class VotingPhase:
                 # 正常死亡
                 # 检查是否是警长死亡
                 was_sheriff = eliminated.is_sheriff
-                eliminated.kill()
-                
-                max_votes_display = f"{max_votes}" if isinstance(max_votes, int) else f"{max_votes:.1f}"
-                event = GameEvent(
-                    event_type="death",
-                    round_number=self.game_state.round_number,
-                    phase="voting",
-                    player_id=eliminated_id,
-                    content=f"被投票淘汰（获得{max_votes_display}票）"
-                )
-                self.game_state.add_event(event)
-                
-                # 如果警长死亡，移交警徽
-                if was_sheriff:
-                    await self._transfer_sheriff_badge(eliminated, "voting")
+            eliminated.kill()
+            
+            max_votes_display = f"{max_votes}" if isinstance(max_votes, int) else f"{max_votes:.1f}"
+            event = GameEvent(
+                event_type="death",
+                round_number=self.game_state.round_number,
+                phase="voting",
+                player_id=eliminated_id,
+                content=f"被投票淘汰（获得{max_votes_display}票）"
+            )
+            self.game_state.add_event(event)
+            
+            # 如果警长死亡，移交警徽
+            if was_sheriff:
+                await self._transfer_sheriff_badge(eliminated, "voting")
             
             # 如果是猎人，检查是否可以开枪（白痴已经处理过，不会到这里）
             hunter_shot_target = None

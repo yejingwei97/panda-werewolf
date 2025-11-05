@@ -111,9 +111,10 @@ class DayPhase:
         
         # 确定发言顺序
         # 规则：
-        # 1. 如果有死者，从死者的下一位开始（优先于警长决定）
-        # 2. 如果没有死者且有警长，警长决定从自己的左边或右边开始（不能从自己开始）
-        # 3. 如果没有死者也没有警长，从Player 1开始
+        # 1. 如果有警长且警长存活，警长必须最后一个发言（无论是否有死者）
+        # 2. 如果有死者，从死者的下一位开始（但不能是警长）
+        # 3. 如果没有死者且有警长，警长决定从自己的左边或右边开始（不能从自己开始）
+        # 4. 如果没有死者也没有警长，从Player 1开始
         # 注意：白痴被投票后失去发言权，但仍存活，需要过滤
         # 确保按玩家ID排序，保证发言顺序的一致性
         alive_players = sorted(
@@ -126,20 +127,28 @@ class DayPhase:
         
         # 检查是否有警长且警长存活
         sheriff = None
+        sheriff_index = None
         speech_order_reason = ""
         if self.game_state.sheriff_id:
             sheriff = next((p for p in alive_players if p.player_id == self.game_state.sheriff_id), None)
+            if sheriff:
+                for i, p in enumerate(alive_players):
+                    if p.player_id == sheriff.player_id:
+                        sheriff_index = i
+                        break
         
-        # 如果有死者，从第一个死者的下一位开始（优先于警长决定）
+        # 确定第一个发言者
         start_index = 0
         first_speaker_id = None
+        direction = "clockwise"  # 默认顺时针
+        
         if deaths:
-            # 从死亡信息中提取第一个死亡的玩家ID
+            # 如果有死者，从第一个死者的下一位开始（但不能是警长）
             first_dead_id = None
-            # deaths现在是字符串列表，格式如 "Player X（被狼人攻击）"
+            # deaths现在是字符串列表，格式如 "X号玩家（被狼人攻击）"
             import re
             for death_info in deaths:
-                match = re.search(r'Player (\d+)', death_info)
+                match = re.search(r'(\d+)号玩家', death_info)
                 if match:
                     first_dead_id = int(match.group(1))
                     break
@@ -147,51 +156,152 @@ class DayPhase:
             if first_dead_id:
                 for i, p in enumerate(self.game_state.players):
                     if p.player_id == first_dead_id:
-                        # 找到下一个存活的玩家
+                        # 找到下一个存活的玩家（但不能是警长，因为警长要最后发言）
                         for j in range(i + 1, len(self.game_state.players)):
                             if self.game_state.players[j].alive:
+                                next_player_id = self.game_state.players[j].player_id
+                                # 如果下一个玩家是警长，跳过继续往后找
+                                if sheriff and next_player_id == sheriff.player_id:
+                                    continue
+                                # 找到在alive_players中的位置
                                 for k, alive_p in enumerate(alive_players):
-                                    if alive_p.player_id == self.game_state.players[j].player_id:
+                                    if alive_p.player_id == next_player_id:
                                         start_index = k
                                         first_speaker_id = alive_p.player_id
                                         break
-                                if start_index > 0:
+                                if first_speaker_id:
                                     break
+                        # 如果从死者后面开始循环，没找到非警长玩家，则从第一个开始找
+                        if not first_speaker_id:
+                            for j in range(0, len(self.game_state.players)):
+                                if self.game_state.players[j].alive:
+                                    next_player_id = self.game_state.players[j].player_id
+                                    # 跳过警长
+                                    if sheriff and next_player_id == sheriff.player_id:
+                                        continue
+                                    # 找到在alive_players中的位置
+                                    for k, alive_p in enumerate(alive_players):
+                                        if alive_p.player_id == next_player_id:
+                                            start_index = k
+                                            first_speaker_id = alive_p.player_id
+                                            break
+                                    if first_speaker_id:
+                                        break
                         break
-            
-            if sheriff and first_speaker_id:
-                speech_order_reason = f"警长 {format_player_id(sheriff.player_id)} 决定从死者下一位 {format_player_id(first_speaker_id)} 开始发言"
-            elif first_speaker_id:
-                speech_order_reason = f"从死者下一位 {format_player_id(first_speaker_id)} 开始发言"
-        elif sheriff:
-            # 无人死亡且有警长，警长决定从自己的左边或右边开始（不能从自己开始）
-            # 找到警长在alive_players中的位置
-            sheriff_index = None
-            for i, p in enumerate(alive_players):
-                if p.player_id == sheriff.player_id:
-                    sheriff_index = i
-                    break
-            
-            if sheriff_index is not None:
-                # 从警长的右边（下一位）开始，让警长最后发言归票
-                # 如果警长是最后一个，则从第一个开始
-                if sheriff_index < len(alive_players) - 1:
-                    start_index = sheriff_index + 1
+        
+            # 如果没有找到合适的第一个发言者（可能所有死者后面都是警长），则从第一个非警长玩家开始
+            if not first_speaker_id:
+                if sheriff_index is not None:
+                    # 从第一个非警长玩家开始
+                    if sheriff_index == 0:
+                        start_index = 1
+                    else:
+                        start_index = 0
                     first_speaker_id = alive_players[start_index].player_id
                 else:
                     start_index = 0
                     first_speaker_id = alive_players[0].player_id
+            
+            # 如果有警长，也让警长决定方向（但起始位置是死者下一位）
+            if sheriff:
+                ai_sheriff = self.ai_players[sheriff.player_id]
+                order_decision = await ai_sheriff.decide_speech_order(
+                    self.game_state, alive_players, deaths
+                )
+                direction = order_decision.get("direction", "clockwise")
+                direction_text = "顺时针" if direction == "clockwise" else "逆时针"
+                reason = order_decision.get("reason", "")
                 
-                direction = "右边" if sheriff_index < len(alive_players) - 1 else "开始"
-                speech_order_reason = f"警长 {format_player_id(sheriff.player_id)} 决定从自己的{direction} {format_player_id(first_speaker_id)} 开始发言"
+                speech_order_reason = f"从死者下一位 {format_player_id(first_speaker_id)} 开始，{direction_text}发言，警长 {format_player_id(sheriff.player_id)} 最后发言归票"
+                if reason:
+                    speech_order_reason += f"（警长决定：{reason}）"
+            elif first_speaker_id:
+                speech_order_reason = f"从死者下一位 {format_player_id(first_speaker_id)} 开始发言"
+        elif sheriff:
+            # 无人死亡且有警长，让警长决定发言顺序（警左/警右，顺时针/逆时针）
+            ai_sheriff = self.ai_players[sheriff.player_id]
+            order_decision = await ai_sheriff.decide_speech_order(
+                self.game_state, alive_players, deaths
+            )
+            
+            start_from = order_decision.get("start_from", "right")
+            direction = order_decision.get("direction", "clockwise")
+            reason = order_decision.get("reason", "")
+            
+            # 确定起始玩家（警左或警右）
+            if start_from == "left":
+                # 从警左（前一个）开始
+                if sheriff_index > 0:
+                    start_index = sheriff_index - 1
+                else:
+                    start_index = len(alive_players) - 1  # 循环到最后一个
+                first_speaker_id = alive_players[start_index].player_id
+                start_from_text = "警左"
+            else:
+                # 从警右（后一个）开始
+                if sheriff_index < len(alive_players) - 1:
+                    start_index = sheriff_index + 1
+                else:
+                    start_index = 0
+                first_speaker_id = alive_players[start_index].player_id
+                start_from_text = "警右"
+            
+            direction_text = "顺时针" if direction == "clockwise" else "逆时针"
+            speech_order_reason = f"警长 {format_player_id(sheriff.player_id)} 决定从{start_from_text} {format_player_id(first_speaker_id)} 开始，{direction_text}发言，警长最后发言归票"
+            if reason:
+                speech_order_reason += f"（理由：{reason}）"
         else:
             # 无人死亡且无警长，从第一个存活玩家开始
             if alive_players:
                 first_speaker_id = alive_players[0].player_id
                 speech_order_reason = f"从 {format_player_id(first_speaker_id)} 开始发言"
         
-        # 发言顺序
-        speech_order = list(range(start_index, len(alive_players))) + list(range(0, start_index))
+        # 构建发言顺序：根据警长的决定（警左/警右，顺时针/逆时针），确保警长在最后
+        # direction 已经在上面根据是否有警长和是否有死者的情况设置了
+        
+        if sheriff_index is not None:
+            # 如果有警长，确保警长在最后
+            # 根据方向（顺时针/逆时针）和起始位置构建发言顺序
+            speech_order = []
+            n = len(alive_players)
+            
+            if direction == "clockwise":
+                # 顺时针：按编号从小到大（玩家ID从小到大）
+                # 从 start_index 开始，按顺序遍历，跳过警长，最后是警长
+                current = start_index
+                visited = set()
+                
+                # 遍历所有非警长玩家
+                while len(visited) < n - 1:
+                    if current != sheriff_index:
+                        speech_order.append(current)
+                        visited.add(current)
+                    current = (current + 1) % n
+                
+                # 最后是警长
+                speech_order.append(sheriff_index)
+            else:
+                # 逆时针：按编号从大到小（玩家ID从大到小）
+                # 从 start_index 开始，逆序遍历，跳过警长，最后是警长
+                current = start_index
+                visited = set()
+                
+                # 遍历所有非警长玩家
+                while len(visited) < n - 1:
+                    if current != sheriff_index:
+                        speech_order.append(current)
+                        visited.add(current)
+                    current = (current - 1) % n
+                
+                # 最后是警长
+                speech_order.append(sheriff_index)
+        else:
+            # 没有警长，根据方向正常循环顺序
+            if direction == "clockwise":
+                speech_order = list(range(start_index, len(alive_players))) + list(range(0, start_index))
+            else:
+                # 逆时针
+                speech_order = list(range(start_index, -1, -1)) + list(range(len(alive_players) - 1, start_index, -1))
         
         # 记录发言顺序信息到游戏历史（供复盘使用）
         if speech_order_reason and first_speaker_id is not None:

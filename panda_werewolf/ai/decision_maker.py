@@ -104,3 +104,52 @@ class DecisionMaker:
         
         return None
 
+    @staticmethod
+    def parse_speech_order_decision(response: str) -> Dict[str, str]:
+        """
+        解析警长发言顺序决策响应
+        
+        Args:
+            response: LLM响应
+            
+        Returns:
+            包含 start_from 和 direction 的字典，如果解析失败返回默认值
+        """
+        decision = DecisionMaker.parse_json_response(response)
+        if decision:
+            start_from = decision.get("start_from", "right")
+            direction = decision.get("direction", "clockwise")
+            # 验证值是否有效
+            if start_from not in ["left", "right"]:
+                start_from = "right"
+            if direction not in ["clockwise", "counterclockwise"]:
+                direction = "clockwise"
+            return {
+                "start_from": start_from,
+                "direction": direction,
+                "reason": decision.get("reason", "")
+            }
+        
+        # 如果JSON解析失败，尝试从文本中提取
+        response_lower = response.lower()
+        start_from = "right"  # 默认从右边开始
+        direction = "clockwise"  # 默认顺时针
+        
+        # 检测 start_from
+        if "left" in response_lower or "左边" in response_lower or "警左" in response_lower:
+            start_from = "left"
+        elif "right" in response_lower or "右边" in response_lower or "警右" in response_lower:
+            start_from = "right"
+        
+        # 检测 direction
+        if "counterclockwise" in response_lower or "逆时针" in response_lower or "逆" in response_lower:
+            direction = "counterclockwise"
+        elif "clockwise" in response_lower or "顺时针" in response_lower or "顺" in response_lower:
+            direction = "clockwise"
+        
+        return {
+            "start_from": start_from,
+            "direction": direction,
+            "reason": ""
+        }
+

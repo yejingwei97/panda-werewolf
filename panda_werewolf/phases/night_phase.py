@@ -44,19 +44,32 @@ class NightPhase:
             # 初始化讨论记录（每轮开始时清空，只保留当前轮次的讨论）
             self.game_state.night_actions["werewolf_discussion"] = []
             
-            # 第一轮讨论：每个狼人提出初始建议
-            logger.info("========== 狼人团队第一轮讨论 ==========")
-            first_round_discussions = []
-            for werewolf in werewolves:
+            # 一轮讨论：每个狼人依次发言，后发言的可以看到前面狼人的发言，可以进行归纳总结或质疑反驳
+            logger.info("========== 狼人团队讨论 ==========")
+            all_discussions = []
+            
+            # 按玩家ID排序，确保讨论顺序一致
+            sorted_werewolves = sorted(werewolves, key=lambda w: w.player_id)
+            
+            for idx, werewolf in enumerate(sorted_werewolves):
                 ai_player = self.ai_players[werewolf.player_id]
-                target_id, discussion = await ai_player.make_werewolf_discussion(self.game_state)
+                # 前面的狼人已经发言，可以传递给后面的狼人
+                previous_discussions = all_discussions.copy() if all_discussions else None
+                
+                target_id, discussion = await ai_player.make_werewolf_discussion(
+                    self.game_state,
+                    discussion_round=1,
+                    previous_discussions=previous_discussions,
+                    discussion_order=idx + 1,
+                    total_werewolves=len(sorted_werewolves)
+                )
                 
                 discussion_record = {
                     "werewolf_id": werewolf.player_id,
                     "opinion": discussion,
                     "target_id": target_id
                 }
-                first_round_discussions.append(discussion_record)
+                all_discussions.append(discussion_record)
                 self.game_state.night_actions["werewolf_discussion"].append(discussion_record)
                 
                 target_display = format_player_id(target_id) if target_id else "未确定"
@@ -64,41 +77,11 @@ class NightPhase:
                 if target_id:
                     logger.info(f"  → 建议攻击目标：{target_display}")
             
-            # 第二轮讨论：基于第一轮的讨论结果，每个狼人进行回应和进一步讨论
-            second_round_discussions = []  # 初始化为空列表，确保变量存在
-            if len(werewolves) > 1:
-                logger.info("========== 狼人团队第二轮讨论 ==========")
-                for werewolf in werewolves:
-                    ai_player = self.ai_players[werewolf.player_id]
-                    # 传入第一轮的讨论结果，让AI基于此进行差异化分析
-                    target_id, discussion = await ai_player.make_werewolf_discussion(
-                        self.game_state,
-                        discussion_round=2,
-                        previous_discussions=first_round_discussions
-                    )
-                    
-                    discussion_record = {
-                        "werewolf_id": werewolf.player_id,
-                        "opinion": discussion,
-                        "target_id": target_id
-                    }
-                    second_round_discussions.append(discussion_record)
-                    self.game_state.night_actions["werewolf_discussion"].append(discussion_record)
-                    
-                    target_display = format_player_id(target_id) if target_id else "未确定"
-                    logger.info(f"狼人 {format_player_id(werewolf.player_id)} 发言：{discussion}")
-                    if target_id:
-                        logger.info(f"  → 建议攻击目标：{target_display}")
-            
             # 最终投票：基于讨论结果，每个狼人做出最终投票
             logger.info("========== 狼人团队最终投票 ==========")
             
             # 先统计讨论中的建议分布（优先考虑讨论共识）
             discussion_suggestions = {}
-            all_discussions = first_round_discussions.copy()
-            # 合并第二轮讨论（如果有）
-            if second_round_discussions:
-                all_discussions.extend(second_round_discussions)
             
             for disc in all_discussions:
                 target_id = disc.get("target_id")
@@ -123,16 +106,16 @@ class NightPhase:
                 target_id = await ai_player.make_werewolf_final_vote(
                     self.game_state, all_discussions, discussion_suggestions
                 )
-                
-                if target_id:
-                    target = next((p for p in self.game_state.players 
-                                 if p.player_id == target_id), None)
-                    if target and target.alive:
+            
+            if target_id:
+                target = next((p for p in self.game_state.players 
+                             if p.player_id == target_id), None)
+                if target and target.alive:
                         werewolf_votes[target_id] = werewolf_votes.get(target_id, 0) + 1
                         werewolf_suggestions.append({
                             "werewolf_id": werewolf.player_id,
-                            "target_id": target_id
-                        })
+                        "target_id": target_id
+                    })
                         logger.info(f"狼人 {format_player_id(werewolf.player_id)} 最终投票：攻击 {format_player_id(target_id)}")
             
             # 统计投票，优先考虑讨论共识

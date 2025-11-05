@@ -126,26 +126,14 @@ def format_night_action(event: dict) -> str:
                     round_discussions[round_num] = []
                 round_discussions[round_num].append(disc)
             
-            # 如果没有轮次信息，尝试根据位置判断（前一半为第一轮，后一半为第二轮）
-            if not has_round_info and len(discussions) > len(werewolf_ids):
-                # 如果讨论数量大于狼人数量，说明有多轮讨论
-                round_discussions = {}
-                mid_point = len(discussions) // 2
-                for i, disc in enumerate(discussions):
-                    round_num = 1 if i < mid_point else 2
-                    if round_num not in round_discussions:
-                        round_discussions[round_num] = []
-                    round_discussions[round_num].append(disc)
+            # 现在只有一轮讨论，不需要分轮次
+            # 将所有讨论合并到第一轮（如果没有轮次信息）
+            if not has_round_info:
+                round_discussions = {1: discussions}
             
-            # 显示每一轮讨论
+            # 显示讨论（按发言顺序）
             for round_num in sorted(round_discussions.keys()):
-                # 轮次标题
-                if len(round_discussions) > 1:
-                    html_parts.append('<div style="margin-top: 20px; margin-bottom: 10px;">')
-                    html_parts.append(f'<h4 style="color: #8B0000; border-bottom: 2px solid #DC143C; padding-bottom: 5px;">📋 第{round_num}轮讨论</h4>')
-                    html_parts.append('</div>')
-                
-                # 每个狼人的发言
+                # 每个狼人的发言（按顺序显示）
                 for disc in round_discussions[round_num]:
                     w_id = disc.get("werewolf_id", "?")
                     opinion = disc.get("opinion", "")

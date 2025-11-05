@@ -11,6 +11,153 @@ def format_player_id(player_id: int) -> str:
     return f"{player_id}号玩家"
 
 
+# 角色基础/进阶策略模板（口语化，供提示词注入）
+ROLE_STRATEGY_TEMPLATES: Dict[str, str] = {
+    "预言家": (
+        "\n💡 预言家基础玩法：\n"
+        "- 夜晚查验，白天基于查验信息带队\n"
+        "- 有明确查杀时，适时跳身份带节奏；验到好人可报金水稳阵脚\n"
+        "\n🔧 进阶思路：\n"
+        "- 根据发言顺序与存活风险决定跳不跳：前置位可适度保守，后置位更容易完整表达\n"
+        "- 被刀风险高时可暂时隐身，观察场上再跳；遇到对跳要给出清晰时间线与票型依据\n"
+        "- 发查杀要可执行：明确当轮推进对象与备选方案\n"
+    ),
+    "女巫": (
+        "\n💡 女巫基础玩法：\n"
+        "- 一瓶解药一瓶毒药，一晚只能用一瓶\n"
+        "- 解药优先救强神与关键身位，毒药用于解决深水或关键狼人\n"
+        "\n🔧 进阶思路：\n"
+        "- 若预感自己会被刀，可考虑解药留存，但需权衡胜负线\n"
+        "- 平安夜刀口信息不要轻易外露；必要时通过话术暗示而非直给\n"
+        "- 毒前先过白天票型与信息闭环，避免误毒强神\n"
+    ),
+    "猎人": (
+        "\n💡 猎人基础玩法：\n"
+        "- 死亡可开枪（被女巫毒死不可开枪）\n"
+        "- 平时稳住身份，避免被误投\n"
+        "\n🔧 进阶思路：\n"
+        "- 站位与视角要自然，避免暴露“带枪语气”\n"
+        "- 临死前的信息价值最大：若被公投上升，提前给出枪口备选与理由\n"
+        "- 枪口以团队胜率为先，不做情绪枪\n"
+    ),
+    "白痴": (
+        "\n💡 白痴基础玩法：\n"
+        "- 被公投淘汰时翻牌存活，但失去发言与投票权\n"
+        "- 平时尽量不成为推土机焦点\n"
+        "\n🔧 进阶思路：\n"
+        "- 以好人视角稳推进，避免为了显白而做夸张演技\n"
+        "- 临翻前留好票流与视角清单，帮助队友后续推进\n"
+    ),
+    "村民": (
+        "\n💡 村民基础玩法：\n"
+        "- 以发言与票型贡献价值，避免空洞情绪\n"
+        "- 跟随可信的信息源与结构化推理\n"
+        "\n🔧 进阶思路：\n"
+        "- 关注时间线、互验链与自洽性，构建可执行票流\n"
+        "- 前置位给框架，后置位做归纳，减少重复信息\n"
+    ),
+    "狼人": (
+        "\n💡 狼人基础玩法：\n"
+        "- 夜晚协同讨论与投票，白天隐藏阵营\n"
+        "- 常见风格：倒钩、冲锋、划水、搅混水，队内差异化配合\n"
+        "\n🔧 进阶思路：\n"
+        "- 刀口与发言分离，避免信息泄露；必要时用战术话术包装\n"
+        "- 利用票型制造伪共识或拆穿假共识\n"
+        "- 关键夜晚围绕胜负线做“最短路径”选择，不贪心\n"
+    ),
+}
+
+
+def build_role_strategy_text(player: Player, game_state: GameState) -> str:
+    """生成角色与警长的基础/进阶策略文本。"""
+    role_name = player.role.name
+    parts: List[str] = []
+    if role_name in ROLE_STRATEGY_TEMPLATES:
+        parts.append(ROLE_STRATEGY_TEMPLATES[role_name])
+    # 警长附加策略
+    if getattr(player, "is_sheriff", False) or game_state.sheriff_id == player.player_id:
+        parts.append(
+            "\n⭐ 警长职责与进阶：\n"
+            "- 基本：归票、报警徽流、合理使用1.5票、必要时移交警徽\n"
+            "- 进阶：\n"
+            "  * 归票要可执行：给出主票与备选，并说明放逐/保全的胜负线逻辑\n"
+            "  * 报警徽流时明确优先级与原因，避免空泛指令\n"
+            "  * 若你阵亡，提前声明警徽去向与下一天发言队列\n"
+        )
+    return "".join(parts)
+
+
+# 角色常见误区与反例模板
+ROLE_PITFALLS_TEMPLATES: Dict[str, str] = {
+    "预言家": (
+        "\n🚫 预言家常见误区与反例：\n"
+        "- 误区：有查杀却迟迟不报 → 反例：‘我今晚有明确查杀，白天直接报并推进票流’\n"
+        "- 误区：只报结论不报依据 → 反例：‘我查杀11号，依据是昨天票型+他的站位’\n"
+    ),
+    "女巫": (
+        "\n🚫 女巫常见误区与反例：\n"
+        "- 误区：无依据乱毒 → 反例：‘昨晚不毒，等白天票型闭环再决定’\n"
+        "- 误区：平安夜显性外露刀口 → 反例：‘仅提示平安夜，不直给具体刀口信息’\n"
+    ),
+    "猎人": (
+        "\n🚫 猎人常见误区与反例：\n"
+        "- 误区：情绪枪 → 反例：‘带走逻辑最像狼的人，理由是…’\n"
+        "- 误区：白天以枪压人暴露过度 → 反例：‘稳态发言，不靠枪权建立身份’\n"
+    ),
+    "白痴": (
+        "\n🚫 白痴常见误区与反例：\n"
+        "- 误区：为了显白过度演技 → 反例：‘用正常好人视角推进，不强行作秀’\n"
+        "- 误区：翻前不留信息 → 反例：‘翻前给出票流建议和优先序’\n"
+    ),
+    "村民": (
+        "\n🚫 村民常见误区与反例：\n"
+        "- 误区：只给态度不讲结构 → 反例：‘基于时间线和互验链给出可执行票流’\n"
+        "- 误区：重复他人内容 → 反例：‘承接A的观点，补充新的维度：站位/票型…’\n"
+    ),
+    "狼人": (
+        "\n🚫 狼人常见误区与反例：\n"
+        "- 误区：平安夜泄露刀口 → 反例：‘只说平安夜，不提具体被刀人’\n"
+        "- 误区：队内发言同质化 → 反例：‘与队友风格差异化：我走倒钩/他走冲锋’\n"
+    ),
+}
+
+
+def build_role_pitfalls_text(player: Player) -> str:
+    """生成角色常见误区与反例文本。"""
+    return ROLE_PITFALLS_TEMPLATES.get(player.role.name, "")
+
+
+def build_speech_style_by_order(speech_order: int) -> str:
+    """根据发言顺序动态调整风格与长度要求。"""
+    if speech_order == 1:
+        return (
+            "\n🎙️ 发言顺序提示（首置位）：\n"
+            "- 信息最少，保守建模：‘可能/大概/倾向于’\n"
+            "- 不给过硬结论，多留讨论空间\n"
+            "- 长度 180-240 字，口语化、直给观点\n"
+        )
+    if speech_order <= 3:
+        return (
+            "\n🎙️ 发言顺序提示（前置位）：\n"
+            "- 基于已有信息给轻度判断\n"
+            "- 避免大段复述，突出新增视角\n"
+            "- 长度 200-260 字\n"
+        )
+    if speech_order >= 9:
+        return (
+            "\n🎙️ 发言顺序提示（末置位）：\n"
+            "- 做归纳与收束，给可执行票流\n"
+            "- 回应关键矛盾点，避免泛泛总结\n"
+            "- 长度 240-320 字，直达执行\n"
+        )
+    return (
+        "\n🎙️ 发言顺序提示（中置位）：\n"
+        "- 连接前后信息，不抢结论\n"
+        "- 补充关键遗漏点\n"
+        "- 长度 200-280 字\n"
+    )
+
+
 class PromptBuilder:
     """提示词构建器"""
     
@@ -153,8 +300,9 @@ class PromptBuilder:
                         elif action_type == "poison":
                             round_info.append(f"【女巫特权】你使用毒药毒了 {format_player_id(target_id)} ({target_name})")
             
-            # 4.3 狼人队友信息（只有狼人自己知道）
+            # 4.3 狼人特权信息（只有狼人自己知道）
             if player.role.team.value == "evil":
+                # 4.3.1 狼人队友信息
                 werewolf_teammates = [p for p in game_state.players 
                                     if p.role.team.value == "evil" and 
                                     p.player_id != player.player_id and
@@ -171,6 +319,32 @@ class PromptBuilder:
                     if dead_teammates:
                         teammates_str = ", ".join([f"{format_player_id(p.player_id)} ({p.name}) - 已死亡" for p in dead_teammates])
                         round_info.append(f"【狼人特权】你的狼人队友（已死亡）：{teammates_str}")
+                
+                # 4.3.2 狼人攻击信息（狼人知道所有历史攻击目标）
+                werewolf_attacks = [e for e in game_state.game_history 
+                                  if e.round_number == round_num and 
+                                  e.event_type == "night_action" and
+                                  isinstance(e.content, dict) and
+                                  e.content.get("action_type") == "attack"]
+                if werewolf_attacks:
+                    for attack_event in werewolf_attacks:
+                        target_id = attack_event.content.get("target_id")
+                        if target_id:
+                            # 检查该目标是否被救了（通过检查是否有save事件）
+                            was_saved = any(
+                                e.event_type == "night_action" and
+                                isinstance(e.content, dict) and
+                                e.content.get("action_type") == "save" and
+                                e.content.get("target_id") == target_id and
+                                e.round_number == round_num
+                                for e in game_state.game_history
+                            )
+                            target = next((p for p in game_state.players if p.player_id == target_id), None)
+                            target_name = target.name if target else format_player_id(target_id)
+                            if was_saved:
+                                round_info.append(f"【狼人特权】你们那一晚攻击了 {format_player_id(target_id)} ({target_name})，但被女巫使用解药救了（平安夜）。")
+                            else:
+                                round_info.append(f"【狼人特权】你们那一晚攻击了 {format_player_id(target_id)} ({target_name})，该玩家死亡。")
             
             # 如果该轮次有任何信息，添加到历史信息中
             if round_info:
@@ -190,36 +364,51 @@ class PromptBuilder:
         night_info_text = ""
         if game_state.round_number > 0 and game_state.night_actions.get("actions"):
             # 检查是否有死亡（攻击未救、被毒）
-            has_deaths = False
+            # ⚠️ 重要：必须先收集所有 save 事件，再检查 attack，避免顺序问题导致错误判断
             saved_ids = set()
             for action in game_state.night_actions["actions"]:
                 if action["action_type"] == "save":
                     saved_ids.add(action["target_id"])
-                elif action["action_type"] == "attack":
+            
+            # 现在检查是否有攻击导致死亡
+            has_deaths = False
+            for action in game_state.night_actions["actions"]:
+                if action["action_type"] == "attack":
                     if action["target_id"] not in saved_ids:
                         has_deaths = True
                         break
+                elif action["action_type"] == "poison":
+                    # 被毒死也算死亡
+                    has_deaths = True
+                    break
             
             # 构建夜晚信息
             night_info_parts = []
             
             # 对于狼人攻击：
             # - 如果有人死亡，所有人都知道谁被攻击了（因为看到死亡）
-            # - 如果是平安夜（被救），只有女巫知道被攻击的是谁，其他玩家不应该知道
-            # - 但是如果玩家自己是被攻击的对象且被救了，应该告知玩家这个情况（虽然通常玩家不知道，但为了游戏逻辑正确性，需要明确）
+            # - 如果是平安夜（被救），只有女巫和狼人知道被攻击的是谁
+            # - 游戏规则：玩家不应该知道自己被攻击了（除非是女巫自己救自己），因为攻击发生在夜晚，玩家不知道
             for action in game_state.night_actions["actions"]:
                 if action["action_type"] == "attack":
                     target_id = action["target_id"]
                     # 检查是否是当前玩家自己被攻击
                     is_self_attacked = target_id == player.player_id
                     
-                    # 如果玩家自己曾被攻击但被救，需要明确告知
-                    if is_self_attacked and target_id in saved_ids:
-                        night_info_parts.append(f"- 【重要】你昨晚曾被狼人攻击，但被女巫使用解药救了，所以你现在还活着。")
-                    # 只有在有人死亡的情况下，才显示攻击信息给所有玩家
+                    # 游戏规则：玩家不应该知道自己被攻击了，即使被救了
+                    # 只有女巫救自己时，女巫才知道自己被攻击了
+                    # 对于其他玩家，即使自己被攻击但被救了，也不应该知道
+                    
+                    # 狼人特权：狼人知道所有攻击信息（包括被救的情况）
+                    if player.role.team.value == "evil":
+                        if target_id in saved_ids:
+                            night_info_parts.append(f"- 【狼人特权】你们昨晚攻击了 {format_player_id(target_id)}，但被女巫使用解药救了（平安夜）。")
+                        else:
+                            night_info_parts.append(f"- 【狼人特权】你们昨晚攻击了 {format_player_id(target_id)}，该玩家死亡。")
+                    # 只有在有人死亡的情况下，才显示攻击信息给所有玩家（非狼人）
                     elif has_deaths and target_id not in saved_ids:
                         night_info_parts.append(f"- 狼人攻击了 {format_player_id(target_id)}，该玩家死亡。")
-                    # 如果是平安夜（被救），不显示攻击信息给非女巫玩家
+                    # 如果是平安夜（被救），只有女巫知道被攻击的是谁
                     elif player.role.name == "女巫":
                         # 游戏规则：女巫只有在还有解药的情况下，才能知道夜晚的刀口信息
                         # 检查女巫在那一轮开始时是否还有解药：
@@ -255,11 +444,12 @@ class PromptBuilder:
             if not night_info_parts:
                 # 检查是否有死亡
                 if not has_deaths:
-                    # 平安夜 - 非女巫玩家不应该知道任何具体信息
-                    if player.role.name != "女巫":
+                    # 平安夜 - 非女巫、非狼人玩家不应该知道任何具体信息
+                    if player.role.name != "女巫" and player.role.team.value != "evil":
                         night_info_text = "昨晚是平安夜。"
                     else:
-                        # 女巫的信息已经在上面添加了，但如果为空说明女巫没有解药（不知道刀口）
+                        # 女巫或狼人的信息已经在上面添加了，但如果为空说明女巫没有解药（不知道刀口）
+                        # 对于狼人，如果没有攻击信息（不应该发生），也显示平安夜
                         night_info_text = "昨晚是平安夜。"
                 else:
                     night_info_text = "昨晚的行动：\n" + "\n".join(night_info_parts)
@@ -269,8 +459,8 @@ class PromptBuilder:
                 if non_privilege_parts:
                     night_info_text = "昨晚的行动：\n" + "\n".join(night_info_parts)
                 else:
-                    # 只有特权信息（预言家/女巫），对于其他玩家只显示"平安夜"
-                    if player.role.name == "预言家" or player.role.name == "女巫":
+                    # 只有特权信息（预言家/女巫/狼人），对于其他玩家只显示"平安夜"
+                    if player.role.name == "预言家" or player.role.name == "女巫" or player.role.team.value == "evil":
                         night_info_text = "昨晚的行动：\n" + "\n".join(night_info_parts)
                     else:
                         # 非特权玩家：如果只有特权信息，且没有死亡，则只显示"平安夜"
@@ -321,6 +511,17 @@ class PromptBuilder:
             
             # 确保每个狼人的风格都不同，避免复制粘贴
             werewolf_strategy_hint += "\n⚠️ 重要：你的发言风格必须与其他狼人队友有明显差异，不要使用类似的逻辑和表达方式！"
+            
+            # 狼人刀口信息泄露警告
+            werewolf_strategy_hint += "\n\n⚠️⚠️⚠️ **【重要】关于刀口信息的规则** ⚠️⚠️⚠️：\n"
+            werewolf_strategy_hint += "- **你作为狼人，知道所有攻击信息**（包括被攻击的玩家是谁，是否被救等）\n"
+            werewolf_strategy_hint += "- **但你不能轻易泄露这些信息**！如果你在发言中提到刀口信息（如\"X号被攻击\"、\"X号被刀\"、\"我们刀了X号\"等），会暴露你的狼人身份！\n"
+            werewolf_strategy_hint += "- **只有在特殊战术目的时，才可以考虑透露刀口信息**，例如：\n"
+            werewolf_strategy_hint += "  * 自刀后跳预言家，需要通过\"被刀\"来建立身份\n"
+            werewolf_strategy_hint += "  * 倒钩战术，通过\"分析\"刀口来获取好人信任\n"
+            werewolf_strategy_hint += "  * 其他高风险的战术操作\n"
+            werewolf_strategy_hint += "- **正常情况下，你应该表现得像好人一样，不知道刀口信息**，只能说\"昨晚是平安夜\"或\"昨晚有人死亡\"这种所有玩家都能知道的信息\n"
+            werewolf_strategy_hint += "- **⚠️ 特别警告**：在平安夜情况下，如果你提到\"X号被攻击\"或\"X号被救\"，会直接暴露你是狼人！因为只有狼人和女巫知道平安夜的具体刀口，而女巫通常会公开救人信息！"
         
         # 获取本局游戏的角色配置
         role_counts = {}
@@ -349,7 +550,7 @@ class PromptBuilder:
     "- **1.5票投票权**：你拥有1.5票投票权，在投票阶段你的投票将算作1.5票\n"
     "- **移交警徽**：如果你死亡（无论是被刀还是被投票），需要选择将警徽移交给谁（好人）\n"
 ) if player.is_sheriff else ""}
-{prophet_strategy_hint}{werewolf_strategy_hint}
+{prophet_strategy_hint}{werewolf_strategy_hint}{build_role_strategy_text(player, game_state)}
 
 === 游戏当前状态 ===
 轮次：第 {game_state.round_number} 轮
@@ -369,13 +570,20 @@ class PromptBuilder:
 ⚠️ **重要：你的存活状态**：
 - **你现在还活着**，你正在发言，这说明你是存活的玩家
 - 如果你在存活玩家列表中，说明你还活着
-- 如果你被女巫救过，说明你虽然曾被攻击，但现在还活着
 - **不要说"我已经死了"、"我现在人已经死了"等错误表述**，因为你还活着才能发言
 - 只有被投票淘汰或夜晚被攻击且未救的玩家才会死亡
-- 被女巫救过的玩家还活着，应该正常发言
+- **⚠️ 注意：即使你曾被女巫救过（如果有相关信息），你也不能在发言中假设或推断自己被攻击了**，因为根据游戏规则，玩家不应该知道自己被攻击了（除非是女巫自己救自己）
 
 === 夜晚信息 ===
 {night_info_text if night_info_text else "暂无夜晚信息"}
+
+⚠️ **重要：平安夜信息规则**：
+- 如果夜晚信息显示"昨晚是平安夜"，这意味着：无人死亡（可能是女巫救人，也可能是狼人空刀）
+- **⚠️ 你只能知道"昨晚是平安夜"这个事实，不能知道具体谁被攻击了**
+- **⚠️ 如果是平安夜，你不能推断、猜测或假设谁被攻击了**
+- **⚠️ 只有女巫（如果她有解药）才知道具体谁被攻击了**
+- 如果你不是女巫，或者女巫没有解药，你只能知道"昨晚是平安夜"，不能知道任何关于攻击目标的信息
+- **⚠️ 不要在你的发言中提到任何关于"X号被攻击"、"X号被刀"的信息，除非你亲眼看到了死亡（即不是平安夜）**
 
 === 本轮前置位玩家的发言 ===
 {current_round_speeches_text if current_round_speeches_text else "还没有其他玩家发言（你是第一个发言的）"}
@@ -431,14 +639,20 @@ class PromptBuilder:
     def build_night_action_prompt(player: Player, game_state: GameState, 
                                   action_type: str,
                                   discussion_round: int = 1,
-                                  previous_discussions: List[Dict] = None) -> str:
+                                  previous_discussions: List[Dict] = None,
+                                  discussion_order: int = 1,
+                                  total_werewolves: int = 1) -> str:
         """
         构建夜晚行动的提示词
         
         Args:
             player: 执行行动的玩家
             game_state: 游戏状态
-            action_type: 行动类型（attack/check）
+            action_type: 行动类型（attack/check/werewolf_discussion）
+            discussion_round: 讨论轮次（已废弃，现在只有一轮）
+            previous_discussions: 前面狼人的讨论结果
+            discussion_order: 当前狼人的发言顺序（1表示第一个，2表示第二个）
+            total_werewolves: 狼人总数
         
         Returns:
             完整的提示词
@@ -450,6 +664,8 @@ class PromptBuilder:
             teammates_info = ", ".join([format_player_id(p.player_id) for p in werewolf_teammates])
             
             prompt = f"""你是狼人，现在是夜晚阶段，你需要选择攻击目标。
+
+{build_role_strategy_text(player, game_state)}
 
 === 当前状态 ===
 轮次：第 {game_state.round_number} 轮
@@ -472,10 +688,11 @@ class PromptBuilder:
             # 构建讨论历史
             discussion_text = ""
             
-            # 如果是第二轮讨论，使用传入的previous_discussions；否则使用game_state中的记录
-            if discussion_round == 2 and previous_discussions:
-                # 第二轮讨论：显示第一轮的完整讨论
-                discussion_text = "\n=== 第一轮讨论结果 ===\n"
+            # 如果前面有狼人已经发言，显示他们的发言
+            if previous_discussions:
+                discussion_text = "\n=== 前面狼人已发言 ===\n"
+                # 统计建议分布
+                suggestion_counts = {}
                 for discussion in previous_discussions:
                     werewolf_id = discussion.get("werewolf_id")
                     if werewolf_id != player.player_id:  # 不显示自己的发言
@@ -486,32 +703,16 @@ class PromptBuilder:
                             discussion_text += f"{werewolf_name}: {opinion}\n"
                             if target_id:
                                 discussion_text += f"  → 建议攻击：{format_player_id(target_id)}\n"
+                                suggestion_counts[target_id] = suggestion_counts.get(target_id, 0) + 1
                 
-                # 统计第一轮的建议分布
-                first_round_targets = {}
-                for disc in previous_discussions:
-                    target_id = disc.get("target_id")
-                    if target_id:
-                        first_round_targets[target_id] = first_round_targets.get(target_id, 0) + 1
-                
-                if first_round_targets:
-                    discussion_text += f"\n第一轮建议统计："
-                    for target_id, count in sorted(first_round_targets.items(), key=lambda x: x[1], reverse=True):
-                        discussion_text += f"\n- {format_player_id(target_id)}: {count}票"
+                # 如果有多个建议，显示统计
+                if suggestion_counts:
+                    discussion_text += f"\n目前建议统计："
+                    for target_id, count in sorted(suggestion_counts.items(), key=lambda x: x[1], reverse=True):
+                        discussion_text += f"\n- {format_player_id(target_id)}: {count}人建议"
                     discussion_text += "\n"
-            else:
-                # 第一轮讨论或使用game_state的记录
-                discussion_history = game_state.night_actions.get("werewolf_discussion", [])
-                if discussion_history:
-                    discussion_text = "\n=== 队友已发言 ===\n"
-                    for discussion in discussion_history:
-                        werewolf_id = discussion.get("werewolf_id")
-                        if werewolf_id != player.player_id:  # 不显示自己的发言
-                            werewolf_name = format_player_id(werewolf_id)
-                            opinion = discussion.get("opinion", "")
-                            if opinion:
-                                short_opinion = opinion[:50] + "..." if len(opinion) > 50 else opinion
-                                discussion_text += f"{werewolf_name}: {short_opinion}\n"
+                
+                discussion_text += f"\n💡 你是第 {discussion_order} 个发言的（共 {total_werewolves} 个狼人）。\n"
             
             # 根据轮次调整信息量
             is_first_night = game_state.round_number == 1
@@ -556,26 +757,37 @@ class PromptBuilder:
                 good_targets_str = "、".join(good_targets) if good_targets else "无"
                 
                 win_condition_hint = f"""
-🎯🎯🎯 **【最高优先级】胜利条件已满足！直接获胜！** 🎯🎯🎯
+
+🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+
+🎯🎯🎯 **【立即获胜！停止所有战术讨论！】🎯🎯🎯
 
 当前存活情况：
 - 存活总人数：{total_alive}人
-- 狼人数量：{alive_werewolves}人
+- 狼人数量：{alive_werewolves}人  
 - 好人数量：{alive_good}人
 
-**游戏规则**：当狼人数量 >= 好人数量时，狼人阵营立即获胜！
+⚠️⚠️⚠️ **游戏规则**：当狼人数量 >= 好人数量时，狼人阵营立即获胜！⚠️⚠️⚠️
 
-**当前情况**：你们已经满足胜利条件！只要今晚刀掉任何一个好人，游戏立即结束，狼人获胜！
+🔥 **当前情况**：你们已经满足胜利条件！只要今晚刀掉任何一个好人，游戏立即结束，狼人获胜！🔥
 
 **可攻击的好人目标**：{good_targets_str}
 
-**行动要求**：
-1. **立即停止战术讨论**：不需要再考虑"分散视线"、"打乱节奏"等战术细节
-2. **直接选择目标**：从上述好人列表中任意选择一个即可
-3. **简短发言**：可以直接说"刀X号，直接获胜"，不需要长篇战术分析
-4. **统一行动**：这是你们获胜的唯一机会，不要犹豫，直接刀掉一个好人！
+🚫🚫🚫 **【立即停止战术分析】🚫🚫🚫
+- **不要**再分析"位置"、"发言"、"可疑"等战术细节
+- **不要**再考虑"分散视线"、"打乱节奏"、"试探反应"等战术
+- **不要**再分析哪个目标更好，因为随便刀一个好人就能赢！
 
-⚠️ **重要**：如果你们还在讨论战术细节而不是直接选择目标，那说明你们没有理解当前的胜利条件！
+✅✅✅ **【立即行动】✅✅✅
+- **直接选择**：从上述好人列表中任意选择一个目标
+- **简短发言**：直接说"刀{good_targets[0] if good_targets else 'X'}号，直接获胜"或类似的话
+- **不要长篇分析**：不需要任何战术理由，只说"刀X号，直接获胜"即可
+- **统一目标**：尽快达成共识，选择一个好人目标，立即投票
+
+⚠️⚠️⚠️ **如果你还在说"位置偏后"、"无明确强神迹象"、"推进轮次"、"打草惊蛇"等战术分析，说明你没有理解当前情况！直接说"刀X号，直接获胜"即可！** ⚠️⚠️⚠️
+
+🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+
 """
             elif alive_werewolves == alive_good - 1:
                 win_condition_hint = f"""
@@ -601,6 +813,10 @@ class PromptBuilder:
             
             prompt = f"""你是狼人，现在是夜晚阶段的团队讨论环节。你们需要在黑暗中密谋，决定攻击目标。
 
+{build_role_strategy_text(player, game_state)}
+
+{win_condition_hint if "立即获胜" in win_condition_hint else ""}
+
 {role_config_text}
 
 === 当前状态 ===
@@ -609,7 +825,7 @@ class PromptBuilder:
 你的队友：{teammates_info if teammates_info else "无（只剩你一个狼人）"}
 存活玩家（可攻击目标）：{", ".join([format_player_id(p.player_id) for p in game_state.alive_players if p.player_id != player.player_id])}，或者你自己（{format_player_id(player.player_id)}，如果选择自刀战术）
 
-{win_condition_hint}
+{win_condition_hint if "立即获胜" not in win_condition_hint else ""}
 
 === 重要说明 ===
 ⚠️ 攻击目标说明：
@@ -649,7 +865,34 @@ class PromptBuilder:
 - 可以根据场上局势灵活调整思路
 
 === 讨论要求 ===
-请简短、直接地表达你的想法（30-100字）：
+你是第 {discussion_order} 个发言的狼人（共 {total_werewolves} 个狼人）。
+
+{f"""**⚠️ 重要：前面已经有狼人发言，你需要基于他们的发言做出回应：**
+
+**你的发言应该：**
+- **可以归纳总结**前面狼人的观点，提炼共识或分歧
+- **可以质疑反驳**前面狼人的建议，指出问题或风险
+- **可以补充观点**，从不同角度分析前面提出的目标
+- **可以提出新目标**，如果觉得前面的建议不合适
+- **尽快形成共识**：如果前面已经有共识（比如多个狼人都建议同一个目标），你可以：
+  * 表示同意并补充理由，帮助团队快速达成一致
+  * 或者提出质疑和不同意见
+  * 或者提出备选方案
+
+**发言风格：**
+- **简洁高效**（30-100字）：重点突出，不要啰嗦
+- **促进共识**：如果前面已经有明显倾向，你可以帮助团队快速达成一致
+- **提出异议**：如果认为前面的建议有问题，要敢于质疑
+
+请基于前面的讨论情况，做出你的发言：""" if discussion_order > 1 else """**你是第一个发言的狼人，请：**
+- 提出你的初步建议和目标
+- 简要说明理由
+- 为后续狼人提供参考方向
+
+{f"**⚠️⚠️⚠️ 注意：如果胜利条件已满足（狼人数量 >= 好人数量），直接说'刀X号，直接获胜'即可，不需要战术分析！**" if alive_werewolves >= alive_good else ""}
+
+请简短、直接地表达你的想法（30-100字）："""}
+
 - 提出想攻击的目标号码（可以是其他好人玩家，也可以是自己如果选择自刀战术）
 - **简单说明理由：**
   * 如果刀别人：理由如"中间位置"、"首夜盲刀"、"白天发言可疑"等
@@ -660,21 +903,6 @@ class PromptBuilder:
 - 用口语化、简洁的方式表达
 - **灵活思考**：没有固定的最佳选择，要根据当前局势、轮次、场上存活情况等综合判断
 {f"- ⚠️ 特别注意：这是第一夜！不要提到'昨晚'、'第一轮发言'、'前两晚'等不存在的过去！只能说'我建议刀X号'、'首夜盲刀'等当前决策。" if is_first_night else ""}
-{f"""
-
-⚠️⚠️⚠️ 这是第二轮讨论！重要要求：⚠️⚠️⚠️
-- 你已经看到了队友第一轮的发言和建议
-- **你必须基于队友的观点提出不同角度的分析**
-- **不要简单重复队友已经说过的观点和理由**
-- 你可以：
-  * 同意某个队友的建议并补充新的理由（从你的视角）
-  * 提出不同目标并说明为什么
-  * 分析队友建议的利弊，提出权衡考虑
-- **每个狼人应该有独特的分析角度，不要复制粘贴！**
-- 如果大家都建议同一个目标，你可以：
-  * 从不同角度补充理由
-  * 或者提出备选方案
-  * 或者指出潜在风险""" if discussion_round == 2 else ""}
 
 直接开始发言，例如："我建议刀{format_player_id(game_state.alive_players[0].player_id) if game_state.alive_players else 'X'}，首夜盲刀个中间的看看"："""
             return prompt
@@ -693,6 +921,8 @@ class PromptBuilder:
             speeches_context = "\n".join(recent_speeches[-5:]) if recent_speeches else "暂无发言信息"
             
             prompt = f"""你是预言家，现在是夜晚阶段，你可以查验一名玩家的身份。
+
+{build_role_strategy_text(player, game_state)}
 
 === 当前状态 ===
 轮次：第 {game_state.round_number} 轮
@@ -801,26 +1031,37 @@ class PromptBuilder:
             good_targets_str = "、".join(good_targets) if good_targets else "无"
             
             win_condition_hint = f"""
-🎯🎯🎯 **【最高优先级】胜利条件已满足！直接获胜！** 🎯🎯🎯
+
+🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+
+🎯🎯🎯 **【立即获胜！忽略所有战术讨论！】🎯🎯🎯
 
 当前存活情况：
 - 存活总人数：{total_alive}人
 - 狼人数量：{alive_werewolves}人
 - 好人数量：{alive_good}人
 
-**游戏规则**：当狼人数量 >= 好人数量时，狼人阵营立即获胜！
+⚠️⚠️⚠️ **游戏规则**：当狼人数量 >= 好人数量时，狼人阵营立即获胜！⚠️⚠️⚠️
 
-**当前情况**：你们已经满足胜利条件！只要今晚刀掉任何一个好人，游戏立即结束，狼人获胜！
+🔥 **当前情况**：你们已经满足胜利条件！只要今晚刀掉任何一个好人，游戏立即结束，狼人获胜！🔥
 
 **可攻击的好人目标**：{good_targets_str}
 
-**最终投票要求**：
-1. **必须从上述好人列表中选择一个目标**：不要选择自刀（因为刀好人就能直接获胜）
-2. **不需要考虑讨论中的建议**：即使讨论中有不同的建议，现在最重要的是直接获胜
-3. **直接投票**：从好人列表中任意选择一个，理由可以是"直接获胜"
-4. **统一行动**：这是你们获胜的唯一机会，不要犹豫！
+🚫🚫🚫 **【立即停止战术分析】🚫🚫🚫
+- **不要**再考虑讨论中的任何战术建议（如"位置"、"发言"、"可疑"、"试探"等）
+- **不要**再分析哪个目标更好，因为随便刀一个好人就能赢！
+- **即使讨论中建议了自刀或其他非好人目标，也要完全忽略！**
 
-⚠️ **重要**：如果讨论中建议了自刀或其他非好人目标，忽略它！现在只需要刀掉一个好人就能获胜！
+✅✅✅ **【立即投票】✅✅✅
+1. **必须从上述好人列表中选择一个目标**：不要选择自刀（因为刀好人就能直接获胜）
+2. **完全忽略讨论中的战术建议**：即使讨论中说"建议刀X号"、"分析位置"等，现在只需要直接获胜
+3. **直接投票**：从好人列表中任意选择一个，理由直接说"直接获胜"或"满足胜利条件"
+4. **统一行动**：这是你们获胜的唯一机会，不要犹豫，立即投票！
+
+⚠️⚠️⚠️ **如果你还在考虑讨论中的战术分析或建议，说明你没有理解当前情况！直接投票给一个好人即可！** ⚠️⚠️⚠️
+
+🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+
 """
         elif alive_werewolves == alive_good - 1:
             win_condition_hint = f"""
@@ -846,6 +1087,8 @@ class PromptBuilder:
         
         prompt = f"""你是狼人，现在是最终投票阶段。经过团队讨论，你需要做出最终的攻击决策。
 
+{win_condition_hint if "立即获胜" in win_condition_hint else ""}
+
 === 当前状态 ===
 轮次：第 {game_state.round_number} 轮
 你是：{format_player_id(player.player_id)}
@@ -863,27 +1106,37 @@ class PromptBuilder:
 {suggestions_summary}
 {my_suggestion_text}
 
-💡 狼人投票战术灵活性：
-虽然经过讨论，但你仍然可以根据自己的判断灵活投票：
+⚠️⚠️⚠️ **【重要】最终投票必须与讨论逻辑一致！** ⚠️⚠️⚠️：
 
-**投票策略：**
-- **跟讨论建议**：如果讨论中有明确共识，可以跟从
-- **独立判断**：如果你有自己的战术考量，也可以选择不同目标（但要说明理由）
-- **自刀战术**：如果讨论中建议了自刀，或者你认为是好战术，可以选择自刀
-- **改变目标**：如果讨论后你觉得有更好的选择，可以改变（但要说明理由）
+**投票一致性要求：**
+1. **优先考虑讨论共识**：
+   - 如果讨论中大多数狼人（≥50%）都建议攻击同一个目标，你应该投票给这个目标
+   - 例如：如果3个狼人中有2个建议攻击11号，你应该投票给11号
 
-**战术考量：**
-- 考虑轮次和场上局势
-- 考虑是否能骗到女巫解药（自刀）
-- 考虑是否能打乱好人节奏
-- 考虑队友的策略配合
+2. **考虑自己的讨论建议**：
+   - 如果你在讨论中明确建议了某个目标（如"我建议刀11号"），**最终投票应该投票给自己建议的目标**
+   - **不要投票给自己在讨论中明确反对的目标**
+   - **不要投票给与讨论内容矛盾的目标**
+
+3. **确保逻辑一致**：
+   - **如果讨论中说"我建议刀X号"，最终投票也应该是X号**
+   - **不要出现在讨论中说"建议刀11号"但投票给自己或其他目标的情况**
+   - 只有在你明确表达了自刀意图（如"我建议自刀"、"我建议刀自己"），且理由与自刀相关时，才能投票给自己
+
+4. **自刀的特殊情况**：
+   - 只有在讨论中明确表达了自刀意图时，才能投票给自己
+   - 如果在讨论中说"我建议刀11号"但投票给自己，这是**自相矛盾**的，不应该发生
+
+💡 **投票策略灵活性**：
+- **优先跟随讨论共识**：如果有明确共识，应该跟随
+- **保持一致性**：投票应该与自己在讨论中的建议保持一致
+- **允许改变，但需理由**：只有在有充分理由的情况下才改变目标（但这种情况应该很少）
 
 === 投票要求 ===
 基于刚才的团队讨论，做出你的最终投票决策：
-1. **优先考虑**：你在讨论中建议的目标（包括自刀，如果讨论中建议了自刀）
-2. **次选**：队友们建议较多的目标（如果有共识）
-3. **灵活调整**：如果你有充分的战术理由，也可以选择不同的目标
-4. **保持逻辑一致**：你的投票应该与你的战术思路一致
+1. **优先考虑**：你在讨论中建议的目标（如果讨论中说"我建议刀X号"，就投票给X号）
+2. **次选**：队友们建议较多的目标（如果有明确共识）
+3. **保持逻辑一致**：你的投票必须与你在讨论中的发言逻辑一致
 
 请以JSON格式返回：{{"target_id": <玩家编号（可以是自己，如果选择自刀战术）>, "reason": "<选择理由，说明为什么选择这个目标（如果是自刀，必须说明自刀的战术目的）>"}}"""
         
@@ -917,6 +1170,8 @@ class PromptBuilder:
             attacked_info = "\n⚠️ 注意：你已经没有解药，无法得知今晚的刀口信息。"
         
         prompt = f"""你是女巫，现在是夜晚阶段。
+
+{build_role_strategy_text(player, game_state)}
 
 === 当前状态 ===
 轮次：第 {game_state.round_number} 轮
@@ -975,6 +1230,8 @@ class PromptBuilder:
         """
         prompt = f"""你是猎人，你刚刚死亡。
 
+{build_role_strategy_text(player, game_state)}
+
 === 重要规则 ===
 {"⚠️  你被女巫毒死，无法开枪" if player.was_poisoned else "你可以开枪带走一名玩家"}
 
@@ -1023,23 +1280,81 @@ class PromptBuilder:
             if speaker:
                 speeches_text += f"{format_player_id(event.player_id)} ({speaker.name}): {event.content}\n"
         
+        # 检查是否有警长，并提取警长的归票目标
+        sheriff_nomination = None
+        sheriff_id = None
+        if game_state.sheriff_id:
+            sheriff = next((p for p in game_state.players 
+                          if p.player_id == game_state.sheriff_id and p.alive), None)
+            if sheriff:
+                sheriff_id = sheriff.player_id
+                # 查找警长在本轮的发言
+                sheriff_speech = None
+                for event in round_speeches:
+                    if event.player_id == sheriff_id:
+                        sheriff_speech = event.content
+                        break
+                
+                # 从警长发言中提取归票目标
+                if sheriff_speech:
+                    import re
+                    # 匹配"归票X号"、"我归票X号"、"归票X号玩家"等
+                    patterns = [
+                        r'归票\s*(\d+)号',
+                        r'归票\s*(\d+)号玩家',
+                        r'我归票\s*(\d+)号',
+                        r'我归票\s*(\d+)号玩家',
+                        r'今天出\s*(\d+)号',
+                        r'今天出\s*(\d+)号玩家',
+                        r'这轮出\s*(\d+)号',
+                        r'这轮出\s*(\d+)号玩家',
+                    ]
+                    for pattern in patterns:
+                        match = re.search(pattern, str(sheriff_speech))
+                        if match:
+                            nominee_id = int(match.group(1))
+                            # 验证是否存活
+                            if any(p.player_id == nominee_id and p.alive 
+                                  for p in game_state.alive_players):
+                                sheriff_nomination = nominee_id
+                                break
+        
+        # 构建警长归票信息
+        sheriff_info = ""
+        if sheriff_nomination:
+            sheriff_info = f"\n⚠️⚠️⚠️ **【重要】警长归票信息** ⚠️⚠️⚠️：\n"
+            sheriff_info += f"- 警长 {format_player_id(sheriff_id)} 在发言中明确归票：**{format_player_id(sheriff_nomination)}**\n"
+            if player.player_id == sheriff_id:
+                sheriff_info += f"- **你是警长！你必须投票给你归票的目标（{format_player_id(sheriff_nomination)}），否则会自相矛盾！**\n"
+                sheriff_info += f"- ⚠️ 重要：你在发言中说\"我归票{format_player_id(sheriff_nomination)}\"，投票时必须投票给{format_player_id(sheriff_nomination)}，不能投给别人！\n"
+            else:
+                sheriff_info += f"- **作为其他玩家，你通常应该跟警长的归票**\n"
+                sheriff_info += f"- **如果你不跟警长归票，必须有非常充分的理由**，否则会被质疑（因为警长有1.5票，且归票通常是经过深思熟虑的）\n"
+                sheriff_info += f"- **不跟归票的合理理由**可能包括：\n"
+                sheriff_info += f"  * 你有明确的证据证明警长归票目标是好人（如你是预言家，知道归票目标是金水）\n"
+                sheriff_info += f"  * 你有更可疑的目标（但必须有充分理由）\n"
+                sheriff_info += f"  * 你怀疑警长本身是狼人（需要明确说明理由）\n"
+                sheriff_info += f"- **⚠️ 警告**：如果你投票给其他目标而不是{format_player_id(sheriff_nomination)}，必须在reason中详细说明为什么，否则你的投票会被视为可疑行为\n"
+        
         prompt = f"""现在是投票阶段，你需要投票淘汰一名玩家。
 
 === 当前状态 ===
 轮次：第 {game_state.round_number} 轮
 存活玩家：{", ".join([f"{format_player_id(p.player_id)} ({p.name})" for p in game_state.alive_players if p.player_id != player.player_id])}
-
+{sheriff_info if sheriff_info else ""}
 === 本轮发言摘要 ===
 {speeches_text if speeches_text else "暂无发言"}
 
 === 你的角色 ===
 {player.role.name}（{"好人阵营" if player.role.team.value == "good" else "狼人阵营"}）
+{"\n⚠️ **你是警长**：你拥有1.5票投票权，你的投票将算作1.5票。" if player.is_sheriff else ""}
 
 💡 投票战术灵活性：
 投票是决定性的行动，可以根据局势灵活选择：
 
 **投票策略：**
 - **跟查杀**：如果预言家发了查杀，可以跟票
+- **跟警长归票**：如果有警长且警长明确归票，通常应该跟票（除非有充分理由不跟）
 - **投可疑玩家**：如果发言逻辑有问题，可以投他
 - **投边缘玩家**：如果场上没有明显目标，可以投发言少的
 - **战术性投票**：可以根据轮次、场上局势灵活调整
@@ -1051,6 +1366,11 @@ class PromptBuilder:
 - **猎人**：可以有自己的判断，不一定完全跟预言家
 - **村民**：可以根据逻辑分析投票
 - **狼人**：可以根据团队策略投票（倒钩、冲锋等）
+
+{"⚠️⚠️⚠️ **【警长必须遵守的规则】** ⚠️⚠️⚠️：\n" if player.is_sheriff and sheriff_nomination else ""}
+{"- **你在发言中明确归票了 " + format_player_id(sheriff_nomination) + "，投票时必须投票给 " + format_player_id(sheriff_nomination) + "**\n" if player.is_sheriff and sheriff_nomination else ""}
+{"- **不能投票给其他目标**，否则会自相矛盾，暴露你的真实意图或逻辑错误\n" if player.is_sheriff and sheriff_nomination else ""}
+{"- 如果你的归票目标是" + format_player_id(sheriff_nomination) + "，投票时也必须投" + format_player_id(sheriff_nomination) + "\n" if player.is_sheriff and sheriff_nomination else ""}
 
 请基于游戏局势、所有玩家的发言和你的角色身份，灵活选择投票目标。
 请以JSON格式返回：{{"target_id": <玩家编号>, "reason": "<投票理由>"}}"""
@@ -1070,19 +1390,11 @@ class PromptBuilder:
         Returns:
             完整的提示词
         """
-        # 第一轮警长竞选时，需要判断是否是平安夜
+        # ⚠️ 重要：警长竞选阶段（上警阶段），上帝还没有播报夜晚结果！
+        # 根据游戏规则，夜晚结果（死亡信息或平安夜）的播报是在白天阶段开始时进行的
+        # 所以在警上竞选阶段，普通玩家不应该知道昨晚发生了什么
+        # 只有有特权信息的玩家（女巫、预言家、狼人）才能通过特权知道夜晚信息
         night_info = ""
-        if game_state.round_number == 1:
-            # 如果是第一轮，检查是否有死亡
-            if not game_state.dead_players:
-                # 平安夜：只说"昨晚是平安夜"，不透露是否有人被刀
-                # 根据标准规则，平安夜时不公布是否有人被刀，只说平安夜
-                night_info = "\n昨晚是平安夜。"
-            else:
-                # 有人死亡，公布死亡信息
-                dead_info = ", ".join([f"{format_player_id(p.player_id)} ({p.name})" 
-                                      for p in game_state.dead_players])
-                night_info = f"\n昨晚死亡：{dead_info}"
         
         # 特权信息（只有角色自己知道）
         privilege_info = ""
@@ -1128,7 +1440,15 @@ class PromptBuilder:
                             target_name = target.name if target else format_player_id(target_id)
                             privilege_info = f"\n【预言家特权】你昨晚查验了 {format_player_id(target_id)} ({target_name})，身份是：{result}"
         
-        prompt = f"""现在是警长竞选阶段。警长拥有1.5票的投票权（在投票时算1.5票），这可能在关键投票中起到决定性作用。
+        prompt = f"""现在是警长竞选阶段（上警阶段）。
+
+{build_role_strategy_text(player, game_state)}
+
+⚠️⚠️⚠️ **【上警的重要意义】** ⚠️⚠️⚠️：
+1. **多一轮发言机会**：上警意味着你可以额外多一轮发言，在警上发言环节表达你的观点和信息
+2. **信息传播**：所有上警玩家的发言所有人（包括未上警的玩家）都能听到，这是一个重要的信息传播和策略表达机会
+3. **警长权力**：如果当选警长，你将拥有1.5票投票权（在投票时算1.5票），这可能在关键投票中起到决定性作用
+4. **成为焦点**：但上警也会让你成为焦点，增加被狼人关注的风险
 
 === 你的角色信息 ===
 你是：{format_player_id(player.player_id)}
@@ -1141,21 +1461,149 @@ class PromptBuilder:
 存活玩家：{", ".join([f"{format_player_id(p.player_id)} ({p.name})" for p in game_state.alive_players])}{night_info}{privilege_info}
 已有 {existing_candidates} 名玩家参与竞选
 
-作为{player.role.name}，你需要决定是否竞选警长。警长拥有1.5票投票权，但也会成为焦点。
+=== 你需要考虑的因素 ===
+作为{player.role.name}，你需要基于以下因素决定是否上警：
 
-💡 警长竞选战术建议：
-- **预言家**：通常建议竞选，可以用警徽流控场，但也可以选择不竞选隐藏身份（如果担心被刀）
-- **女巫**：可以竞选建立好身份，也可以不竞选避免暴露
-- **猎人**：可以竞选发挥带队作用，也可以不竞选保留身份
-- **村民**：可以根据局势选择，如果场上信息少可以竞选带队，如果已经有强身份竞选可以退让
-- **狼人**：可以竞选控场，也可以不竞选避免暴露（如果场上已经有很多好人竞选）
+**你的身份和目标：**
+- 你是什么角色？你的胜利条件是什么？
+- 上警是否符合你的战略目标？
 
-{f"- ⚠️ 注意：已经有{existing_candidates}人上警，如果人数过多（5人以上），警上竞争会非常激烈。你可以选择：\n  * 如果竞争太激烈，可以不竞选，避免暴露\n  * 或者如果觉得自己能获得支持，可以继续竞选" if existing_candidates >= 3 else ""}
+**你掌握的信息：**
+{privilege_info if privilege_info else "- 当前你没有掌握特权信息"}
+- 如果你有特权信息（如预言家查验结果、女巫救人信息），上警可以让你在警上发言时传播这些信息，引导好人阵营
+- 如果你没有特权信息，上警可能是为了观察其他上警玩家的发言，或者建立好身份
 
-💡 **灵活决策**：没有固定的最佳选择，要根据你的角色、当前局势、已有候选人情况等综合判断。
+**当前局势：**
+- 已有{existing_candidates}人上警
+{f"- 如果人数过多（5人以上），警上竞争会非常激烈，你需要判断：\n  * 是否值得冒着暴露的风险上警\n  * 如果上警，你是否有足够的理由和策略" if existing_candidates >= 3 else ""}
+{f"- 如果人数较少（少于3人），上警的机会更大，但你也需要考虑是否真的需要上警" if existing_candidates < 3 else ""}
 
-请回答：你是否要竞选警长？
-请直接回答"是"或"否"，不需要其他解释。"""
+💡 **基于角色的战略考虑：**
+
+**预言家**：
+- **强烈建议上警**：你有查验信息，需要在警上发言时报告查验结果，引导好人阵营
+- 警上发言是预言家报查验的最佳时机，因为所有人都会听到
+- 如果不上警，你的查验信息可能无法有效传播
+
+**女巫**：
+- **可以考虑上警**：如果你救过人，可以在警上说明（但要谨慎，避免暴露身份）
+- 如果你有明确的怀疑目标或信息，上警可以传播这些信息
+- 如果场上信息已经足够，也可以选择不上警，避免成为焦点
+
+**猎人**：
+- **可以考虑上警**：如果你有信心带领好人阵营，上警可以发挥带队作用
+- 如果场上已经有强身份（如预言家）上警，可以退让
+- 上警可以建立好身份，但也会暴露身份，需要权衡
+
+**村民**：
+- **谨慎考虑**：如果场上信息少、需要有人带队，可以考虑上警
+- 如果已经有强身份（预言家、女巫等）上警，通常应该退让
+- 如果人数过多（5人以上），不建议上警，避免混乱
+
+**狼人**：
+- **战术性决策**：可以上警控场、抢警徽，但需要承担暴露风险
+- 如果场上已经有很多好人上警，可以考虑不上警，避免在警上被识破
+- 如果好人上警人数少，可以上警尝试抢警徽
+- 上警的发言必须谨慎，不能暴露身份
+
+**⚠️ 重要决策原则：**
+- **上警不是随机的**，必须基于你的身份、掌握的信息、战略目标做出理性决策
+- **如果你有特权信息需要传播**（如预言家查验），通常应该上警
+- **如果你没有明确上警的理由**，不要盲目上警
+- **考虑竞争激烈程度**：如果已经有5人以上上警，竞争会很激烈，需要判断是否值得
+
+请基于以上因素，理性分析并决定是否上警。
+
+请回答：你是否要竞选警长（上警）？
+请直接回答"是"或"否"，并在回答后简要说明你的决策理由（1-2句话）。"""
+        return prompt
+    
+    @staticmethod
+    def build_speech_order_decision_prompt(player: Player, game_state: GameState, 
+                                          alive_players: List[Player], 
+                                          deaths: List[str]) -> str:
+        """
+        构建警长决定发言顺序的提示词
+        
+        Args:
+            player: 警长玩家
+            game_state: 游戏状态
+            alive_players: 存活玩家列表（已排序）
+            deaths: 死亡玩家列表（字符串格式）
+        
+        Returns:
+            完整的提示词
+        """
+        # 构建存活玩家信息（不包括警长自己，因为警长要最后发言）
+        alive_others = [p for p in alive_players if p.player_id != player.player_id]
+        alive_others_info = ", ".join([f"{format_player_id(p.player_id)} ({p.name})" 
+                                      for p in alive_others])
+        
+        # 构建死亡信息
+        deaths_info = ""
+        if deaths:
+            deaths_info = f"\n昨晚死亡：{', '.join(deaths)}"
+        else:
+            deaths_info = "\n昨晚是平安夜。"
+        
+        # 确定警长的左右玩家
+        sheriff_index = None
+        left_player = None
+        right_player = None
+        for i, p in enumerate(alive_players):
+            if p.player_id == player.player_id:
+                sheriff_index = i
+                # 左（前一个）
+                if i > 0:
+                    left_player = alive_players[i - 1]
+                else:
+                    left_player = alive_players[-1]  # 循环到最后一个
+                # 右（后一个）
+                if i < len(alive_players) - 1:
+                    right_player = alive_players[i + 1]
+                else:
+                    right_player = alive_players[0]  # 循环到第一个
+                break
+        
+        left_info = f"{format_player_id(left_player.player_id)} ({left_player.name})" if left_player else "无"
+        right_info = f"{format_player_id(right_player.player_id)} ({right_player.name})" if right_player else "无"
+        
+        prompt = f"""你是警长，现在需要决定本轮白天阶段的发言顺序。你将最后一个发言进行归票。
+
+{build_role_strategy_text(player, game_state)}
+
+=== 当前状态 ===
+你是：{format_player_id(player.player_id)} (警长)
+存活玩家（除你外）：{alive_others_info}{deaths_info}
+
+=== 发言顺序规则 ===
+1. **你必须最后一个发言**（用于归票）
+2. **你决定从警左还是警右开始发言**
+   - **警左（你的左边）**：{left_info}
+   - **警右（你的右边）**：{right_info}
+3. **你决定发言方向**
+   - **顺时针**：按玩家编号从小到大（如1→2→3...→12→1）
+   - **逆时针**：按玩家编号从大到小（如12→11→10...→1→12）
+
+=== 决策说明 ===
+- **警左/警右**：决定从你的左边还是右边的玩家开始发言
+- **顺时针/逆时针**：决定发言的遍历方向
+- 例如：
+  - 如果选择"警右 + 顺时针"：从你右边的玩家开始，按编号从小到大发言，最后到你
+  - 如果选择"警左 + 逆时针"：从你左边的玩家开始，按编号从大到小发言，最后到你
+
+💡 **战术考量**：
+- 你可能想让某个特定位置的玩家先发言或后发言
+- 你可能想通过发言顺序影响局势走向
+- 考虑场上存活玩家的分布和位置
+
+请以JSON格式返回你的决定：
+{{"start_from": "left" 或 "right", "direction": "clockwise" 或 "counterclockwise", "reason": "<简要说明选择理由>"}}
+
+说明：
+- "start_from": "left" 表示从警左开始，"right" 表示从警右开始
+- "direction": "clockwise" 表示顺时针，"counterclockwise" 表示逆时针"""
+        
         return prompt
     
     @staticmethod
@@ -1199,19 +1647,11 @@ class PromptBuilder:
         Returns:
             完整的提示词
         """
-        # 第一轮警长竞选时，需要判断是否是平安夜
+        # ⚠️ 重要：警长竞选阶段（上警阶段），上帝还没有播报夜晚结果！
+        # 根据游戏规则，夜晚结果（死亡信息或平安夜）的播报是在白天阶段开始时进行的
+        # 所以在警上竞选阶段，普通玩家不应该知道昨晚发生了什么
+        # 只有有特权信息的玩家（女巫、预言家、狼人）才能通过特权知道夜晚信息
         night_info = ""
-        if game_state.round_number == 1:
-            # 如果是第一轮，检查是否有死亡
-            if not game_state.dead_players:
-                # 平安夜：只说"昨晚是平安夜"，不透露是否有人被刀
-                # 根据标准规则，平安夜时不公布是否有人被刀，只说平安夜
-                night_info = "\n昨晚是平安夜。"
-            else:
-                # 有人死亡，公布死亡信息
-                dead_info = ", ".join([f"{format_player_id(p.player_id)} ({p.name})" 
-                                      for p in game_state.dead_players])
-                night_info = f"\n昨晚死亡：{dead_info}"
         
         # 特权信息（只有角色自己知道）
         privilege_info = ""
