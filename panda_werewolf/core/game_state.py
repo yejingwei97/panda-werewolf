@@ -109,15 +109,37 @@ class GameState:
     def check_game_end(self) -> Optional[str]:
         """
         检查游戏是否结束
+        
+        规则：
+        - 好人胜：所有狼人（包括狼王）出局
+        - 狼人胜：所有神职出局 OR 所有平民出局 OR 屠边（狼人数量>=好人数量）
+        
         返回: None表示继续，否则返回游戏结果描述
         """
         alive_werewolves = len(self.werewolves)
         alive_good = len(self.good_players)
         
+        # 统计存活神职和平民
+        alive_gods = [p for p in self.alive_players 
+                     if p.role.name in ["预言家", "女巫", "猎人", "白痴"]]
+        alive_villagers = [p for p in self.alive_players 
+                          if p.role.name == "村民"]
+        
+        # 好人胜利：所有狼人出局
         if alive_werewolves == 0:
-            return "好人阵营胜利！所有狼人已被淘汰。"
-        elif alive_werewolves >= alive_good:
-            return "狼人阵营胜利！狼人数量已达到或超过好人数量。"
+            return "好人阵营胜利！所有狼人（包括狼王）已被淘汰。"
+        
+        # 狼人胜利条件1：所有神职出局
+        if len(alive_gods) == 0 and alive_werewolves > 0:
+            return "狼人阵营胜利！所有神职已被淘汰。"
+        
+        # 狼人胜利条件2：所有平民出局
+        if len(alive_villagers) == 0 and alive_werewolves > 0:
+            return "狼人阵营胜利！所有平民已被淘汰。"
+        
+        # 狼人胜利条件3：屠边（狼人数量>=好人数量）
+        if alive_werewolves >= alive_good:
+            return "狼人阵营胜利！狼人数量已达到或超过好人数量（屠边）。"
         
         return None
     

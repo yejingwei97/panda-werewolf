@@ -74,8 +74,15 @@ ROLES = {
         name="白痴",
         team=Team.GOOD,
         night_action=False,
-        description="被投票淘汰时不会死亡，但失去投票权和发言权（只能发表遗言），目标是帮助好人阵营",
+        description="被投票淘汰时不会死亡，但失去投票权（保留发言权），目标是帮助好人阵营",
         win_condition="所有狼人被淘汰"
+    ),
+    "wolf_king": Role(
+        name="狼王",
+        team=Team.EVIL,
+        night_action=True,
+        description="拥有狼人所有能力，被投票放逐或被猎人开枪时可以开枪带走一名玩家（被女巫毒杀不能开枪），目标是消灭所有好人",
+        win_condition="狼人数量 >= 好人数量"
     )
 }
 

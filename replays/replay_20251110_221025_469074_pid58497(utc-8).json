@@ -1,0 +1,4377 @@
+{
+  "game_info": {
+    "total_players": 12,
+    "game_start_time": "20251110_221025_469074_pid58497",
+    "sheriff_id": 1,
+    "total_rounds": 3,
+    "game_result": "狼人阵营胜利！狼人数量已达到或超过好人数量（屠边）。",
+    "game_end_time": "20251110_224851"
+  },
+  "players": [
+    {
+      "player_id": 1,
+      "name": "Player 1",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": true,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 2,
+      "name": "Player 2",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 3,
+      "name": "Player 3",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 4,
+      "name": "Player 4",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 5,
+      "name": "Player 5",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 6,
+      "name": "Player 6",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 7,
+      "name": "Player 7",
+      "role": "预言家",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
+      "night_actions_count": 1
+    },
+    {
+      "player_id": 8,
+      "name": "Player 8",
+      "role": "猎人",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 9,
+      "name": "Player 9",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 10,
+      "name": "Player 10",
+      "role": "女巫",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "dead",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 1
+    },
+    {
+      "player_id": 11,
+      "name": "Player 11",
+      "role": "狼王",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 3
+    },
+    {
+      "player_id": 12,
+      "name": "Player 12",
+      "role": "白痴",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 2,
+      "votes_count": 2,
+      "night_actions_count": 0
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 1,
+            "content": {
+              "action_type": "werewolf_discussion",
+              "werewolf_ids": [
+                1,
+                2,
+                4,
+                11
+              ],
+              "discussions": [
+                {
+                  "werewolf_id": 1,
+                  "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"首夜盲刀中间位置，7号牌位居中，容易被好人忽略，适合制造混乱。避免刀边角引起怀疑，也防止自刀暴露团队意图。\"\n}",
+                  "target_id": 7
+                },
+                {
+                  "werewolf_id": 2,
+                  "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"我同意1号的建议，7号位置居中，首夜盲刀不易引起针对性怀疑，适合制造混乱，也避免边角位过早暴露狼队意图。\"\n}",
+                  "target_id": 7
+                },
+                {
+                  "werewolf_id": 4,
+                  "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"我同意1号和2号的建议，7号位置居中，首夜盲刀不易引起针对性怀疑，适合测试女巫反应并制造混乱，避免刀边角位暴露团队模式。\"\n}",
+                  "target_id": 7
+                },
+                {
+                  "werewolf_id": 11,
+                  "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"我同意1号、2号和4号的建议，首夜盲刀7号位置居中，不易暴露狼队模式，有利于制造混乱并试探女巫反应，是个稳妥的起手刀法。\"\n}",
+                  "target_id": 7
+                }
+              ],
+              "suggestions": [
+                {
+                  "werewolf_id": 11,
+                  "target_id": 7
+                }
+              ],
+              "final_target_id": 7
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 1,
+            "content": {
+              "action_type": "attack",
+              "target_id": 7,
+              "werewolf_ids": [
+                1,
+                2,
+                4,
+                11
+              ]
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 7,
+            "content": {
+              "action_type": "check",
+              "target_id": 5,
+              "result": "好人"
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 10,
+            "content": {
+              "action_type": "save",
+              "target_id": 7
+            },
+            "phase": "night"
+          }
+        ],
+        "day": [
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨夜是平安夜。",
+            "phase": "day"
+          },
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "dead_players": []
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 1,
+            "content": {
+              "reason": "警长 1号玩家 决定从警右 2号玩家 开始，顺时针发言，警长最后发言归票（理由：选择从警右（2号）开始并顺时针发言，可以让靠近警长的位置优先发言，便于观察紧邻玩家的态度和逻辑连贯性。作为警长，我需要在最后归票时综合全场信息，尤其是前几位发言者的立场是否清晰、是否存在抱团或引导投票的迹象。顺时针顺序按编号排列，结构清晰，不易混乱，有利于梳理发言逻辑。此外，若存在狼队试图控场或夹杀，从右侧开始可更早暴露激进行为，为归票提供关键依据。）",
+              "first_speaker_id": 2,
+              "speech_order": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                1
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 2,
+            "content": "我是2号，警上我表水认1号真预，当时是为了稳住局势。现在回头看，7号跳出来对跳还验10号金水，10号立马跳女巫接银水，这联动太默契了，反而像狼坑做身份。我重新理一下：1号发3号金水，3号质疑合理；但7号说自己验10号，10号直接认银水，信息闭环太快，不像自然局。这轮我倾向出7号，先拆对跳压力。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "我是3号。2号分析得挺有道理，7号和10号这波联动确实太顺了，像狼队做身份。1号给我发金水，我自知是好人，他验得准，我倾向认1号真预。7号悍跳嫌疑大，但这轮出7号前，还得听听后置位发言，特别是10号女巫的银水逻辑是否站得住。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "我是4号。前置位2号和3号分析得挺在理，7号和10号这波联动确实太顺了，像狼队做身份。1号警上给3号发金水，逻辑我认，但7号悍跳嫌疑大。这轮出人我倾向跟风出7号，不过还得听听后置位发言，别急着定票。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我是5号。前置位都在打7号和10号联动，我同意这波配合太默契了，像狼队做身份。1号给3号金水，但3号警上反而质疑，这点我也有点困惑。不过7号悍跳嫌疑更大，信息闭环太快不自然。这轮我倾向出7号，但后置位还有8人没发言，先别锁死票型，多听听再定。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我是6号，警上我竞选是想做身份，但逻辑被12号点破了。现在看，1号给3号发金水，3号反质疑确实反常；7号跳预验10号金水，10号立马跳女巫救7号认银水，联动太顺，像狼坑做身份。我倾向信1号，这轮出7号，先拆对跳压力。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我是7号，真预言家，昨晚验10号金水。警上12号质疑我自救逻辑，但女巫救人后会告知被救者，我知道自己被救完全合理。1号悍跳坐实，3号作为金水反质疑太假，这轮必须出1号！",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我是8号。前置位分析7号和10号联动太默契，我认同，这像狼队做身份。7号悍跳验10号金水，10号直接跳女巫接银水，信息闭环太快，不自然。1号给3号金水，3号质疑虽有点怪，但可能好人多疑。这轮我倾向出7号拆对跳，但后置位还没发言，先不锁票，多听听。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我是9号。前置位都点出了7号和10号联动太默契，像狼队做身份。1号给3号金水，3号质疑虽怪，但可能好人多疑；7号悍跳验10号，10号直接银水，信息闭环太快，不自然。我倾向信1号，这轮出7号拆对跳，但后置位还没发言，多听听再定。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我是10号，女巫。我昨晚救了7号，他是银水，所以我信他真预。前置位说我们联动太默契，但女巫救人只是职责，不是狼队配合。1号给3号金水，3号反而质疑，这才反常。我坚持站边7号，这轮出1号拆悍跳。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 11,
+            "content": "我是11号。7号和10号联动确实太顺，像狼队做身份，银水接得毫无延迟，不像自然局。1号给3号金水，虽有争议但逻辑可接受。我倾向信1号，出7号拆对跳。后置位还有人没发，但我这票先给7号。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 12,
+            "content": "我是12号。警上我就质疑过7号逻辑漏洞——他验我金水，但女巫救了他，他怎么知道自己活下来？这验人时间线对不上，7号悍跳坐实。1号给3号金水，虽有争议但更合理。我站边1号，这轮出7号拆对跳，后面再看10号银水怎么圆。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我是1号，真预言家。7号说验我金水？我可是狼人，他验错了！这局还敢对跳，纯属送身份。女巫救他确实形成银水联动，但时间线没问题——我警上就说了验3号金水，逻辑闭环。7号悍跳坐实，这轮必须出他！我归票7号，狼坑不能留。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 12,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 7,
+            "content": "被投票淘汰（获得12.5票）",
+            "phase": "voting"
+          },
+          {
+            "event_type": "last_words",
+            "player_id": 7,
+            "content": "我是预言家，7号玩家。首夜查验8号为狼人，请好人团结起来，白天出8号。信任逻辑，别让狼队掌控发言。我虽倒下，但真相必须被听见。",
+            "phase": "voting"
+          }
+        ],
+        "special": [
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 1,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 2,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 3,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 4,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 5,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 6,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 7,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 8,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 9,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 10,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 12,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 1,
+            "content": "我是1号玩家，我想争一下警徽。昨晚我验了3号，是金水，他是好人。我打算白天带队出人，今晚验4号或者6号。警徽在预言家手里才安全，我不希望被狼人抢走。我相信自己能带好人走对方向，请大家信任我，把票投给我！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 2,
+            "content": "我是2号玩家，我不跳预言家，1号兄弟我认他是真预，昨晚验3号金水这逻辑没问题。我支持他拿警徽带队，狼人肯定会上来对跳或者搅局，大家别乱投。我是猎人，白天跟着预言家走准没错，出查杀我开枪带人！信我一句，警徽给1号，咱们稳着赢！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 3,
+            "content": "我是3号玩家，我想来争一下警徽。前置位1号给我发金水，我感谢他的信任，但作为好人，我不能盲目相信一个跳预言家的牌。警徽对好人太重要了，必须确保在真预言家手里。如果1号是真预，我会支持他带队；但如果他是狼悍跳，警徽流会害了我们。我竞选警长，是因为我能冷静分析发言，带领好人稳扎稳打找出狼人。大家别急着投票，多听后续发言，警徽应该给最可信的人！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 4,
+            "content": "我是4号玩家，我也来争一下警徽。前置位1号跳预言家给3号发金水，逻辑上挺合理的，2号猎人兄弟也支持他，这让我更相信1号是真预。3号虽然竞选，但发言有点犹豫，没跳身份，可能是在搅混水。警徽给预言家最安全，我支持1号拿警徽。如果大家投我，我会带队跟着1号走，但为了稳，我建议直接投1号，别让狼人钻空子！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 5,
+            "content": "我是5号玩家，我想来争一下警徽。前置位1号跳预言家给3号发金水，但3号反而在质疑，这让我有点怀疑1号的身份；如果1号是真预，3号作为金水不该这么犹豫。2号猎人支持1号，但猎人也可能被骗。作为好人，我能冷静分析发言，帮大家找出狼人。警徽不该盲目给跳预言家的人，多听后续发言再决定。相信我，我会带队稳扎稳打，投我5号！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 6,
+            "content": "我是6号玩家，我也来争一下警徽。前面1号跳预给3号发金水，但3号作为金水却上来质疑，这反常理；5号也看出问题了。我不跳身份，但我能盘逻辑、带节奏。警徽不能随便给，得落在清醒的人手里。我相信自己有这个判断力，投我6号，出错我扛，好人跟我走！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 7,
+            "content": "我是7号玩家，我跳预言家！昨晚我验了10号，是金水，好人。1号跳预给3号发金水，但3号反质疑，这很反常；4号立刻跟风认预，节奏被带得太快。我作为真预，警徽必须抢下来，今晚验12号追查。警徽在手才能带队清狼，信我，投我7号！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 8,
+            "content": "我是8号玩家，我也来争一下警徽。前置位1号和7号都跳预言家，但我觉得局面有点乱，1号给3号发金水，3号反而质疑，这不太对劲；7号验10号金水，发言更干净。我是猎人，有强身份，能带队出狼。警徽该给清醒的人，投我8号，我会仔细盘逻辑，保好人赢！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 9,
+            "content": "我是9号玩家，我也想争一下警徽。前置位1号和7号都跳预言家，但1号给3号发金水，3号作为金水反而质疑，这逻辑有点矛盾；7号验10号金水，发言更直接，我觉得可能更可信。我是村民，没身份，但我会冷静分析每个人的发言，带队稳扎稳打找狼。警徽得给清醒的人，投我9号，我保证带好人走对方向！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 10,
+            "content": "我是10号玩家，我来争一下警徽。我是女巫，昨晚救了7号，他是银水。7号给我发金水，这符合逻辑，因为我是好人。前置位1号跳预给3号金水，但3号反质疑，这很可疑；我觉得7号是真预，1号可能是悍跳狼。投我10号，我会带队支持真预，稳扎稳打找狼！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 12,
+            "content": "我是12号玩家，我也来争一下警徽。前面7号跳预验我金水，我感谢他发我金水，但有点奇怪——他昨晚救了自己？女巫救人要花解药，7号能活下来说明被救了，可10号说是她救的7号，那7号怎么知道自己验的是我？这逻辑对不上！7号可能是狼悍跳！我不跳身份，但我能盘逻辑，警徽该给清醒的人，投我12号，我带队稳扎稳打出人！",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_elected",
+            "player_id": 1,
+            "content": "当选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_election_announcement",
+            "player_id": 1,
+            "content": "[上帝播报] 1号玩家 (Player 1) 当选警长",
+            "phase": "sheriff_election"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 1,
+            "content": {
+              "action_type": "werewolf_discussion",
+              "werewolf_ids": [
+                1,
+                2,
+                4,
+                11
+              ],
+              "discussions": [
+                {
+                  "werewolf_id": 1,
+                  "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"中间位置，白天发言偏逻辑流，容易带节奏，先刀掉减少分析压力\"\n}",
+                  "target_id": null
+                },
+                {
+                  "werewolf_id": 2,
+                  "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"1号已经统一意见，6号位置偏逻辑流容易带节奏，刀掉减轻后续压力，保持团队一致\"\n}",
+                  "target_id": 6
+                },
+                {
+                  "werewolf_id": 4,
+                  "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"同意1号和2号，6号发言逻辑强容易带节奏，刀掉能削弱好人分析能力，促进团队共识\"\n}",
+                  "target_id": 6
+                },
+                {
+                  "werewolf_id": 11,
+                  "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"前面三位队友都统一建议刀6号，发言逻辑强容易带节奏，我同意这个判断，刀掉能有效削弱好人信息链，保持团队一致推进。\"\n}",
+                  "target_id": 6
+                }
+              ],
+              "suggestions": [
+                {
+                  "werewolf_id": 11,
+                  "target_id": 6
+                }
+              ],
+              "final_target_id": 6
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 1,
+            "content": {
+              "action_type": "attack",
+              "target_id": 6,
+              "werewolf_ids": [
+                1,
+                2,
+                4,
+                11
+              ]
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "death",
+            "player_id": 6,
+            "content": "被狼人攻击死亡",
+            "phase": "night"
+          }
+        ],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "dead_players": [
+                6,
+                7
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚发生以下情况：\n- 6号玩家被狼人攻击，死亡。\n\n共 1 人死亡。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 1,
+            "content": {
+              "reason": "从死者下一位 8号玩家 开始，顺时针发言，警长 1号玩家 最后发言归票（警长决定：选择从警右（2号）开始并顺时针进行发言，可以让编号靠前的玩家优先发言，便于观察核心位置的反应，尤其是2、3、4号位这类可能参与前期站边或悍跳的玩家。作为警长，我希望尽早捕捉到异常发言节奏或逻辑矛盾点，为归票提供依据。同时，将12号（警左）安排在接近末尾的位置，可避免其过早引导舆论，有利于我最后总结归票时掌握主动权。）",
+              "first_speaker_id": 8,
+              "speech_order": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                2,
+                3,
+                4,
+                5,
+                1
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我是8号。昨晚6号倒牌，狼刀落在这里，可能6号是好人挡刀。上轮7号出局，但10号女巫还在，如果10号是真女巫，7号可能是真预？这需要后置位验证。我建议多听发言，别急着站边。我是好人，会理性分析。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我是9号。听了8号发言，我觉得有道理——如果10号是真女巫，7号是银水，那7号很可能真是预言家被误投了。1号给3号金水，但3号警上反而质疑，这逻辑确实矛盾。我现在对1号身份很怀疑，但后置位还没发言，先别锁边，多听听再定票。好人得冷静分析。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我是10号，女巫。我昨晚救7号，他是银水，所以我坚持信他真预。前置位8号9号分析得对，1号给3号金水但3号警上反质疑，这逻辑矛盾太大。狼刀落6号，可能是在清好人。这轮我归票1号，拆悍跳稳局势。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 11,
+            "content": "我是11号。8、9、10号都在推1号，但别忘了7号悍跳时全场跟风出1号，结果刀落6号，狼队明显在控节奏。我重新理一遍：1号验3号金水逻辑成立，3号质疑也合理，不能因此定性。现在风向被带偏了，反而让真预躺坑。这轮我反向站边1号，票4号——他警上无脑跟风认预，像在做身份，大概率是狼坑。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 12,
+            "content": "我是12号。7号悍跳逻辑硬伤：验我金水但女巫救他，他怎么知道自己活下来？时间线对不上。10号银水接太快，像做身份。我站边1号预言家，这轮出10号断联动，别让狼队控节奏。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 2,
+            "content": "我是2号。之前认1号是真预，但现在看7号对跳被全票出，女巫救他形成银水，这联动确实太顺，像狼队做身份。10号接银水太快，逻辑闭环过急，我有点吃不准。目前更倾向信1号，但这轮先听后置位，暂不出1号，我票4号——他警上无脑跟风认预，像在冲锋做身份。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "我是3号。前置位发言我听了，10号女巫坚持信7号银水，但7号是悍跳狼已被票出，这逻辑根本站不住——如果7号真预，为什么狼刀落6号而不是他？10号这波坚持像在保狼队友。我作为1号金水，自知好人，认1号真预。这轮我归票10号，拆狼队联动。后置位再听听，但风向不能乱。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "我是4号。前置位11号和2号点我警上跟风认预，但我当时是基于1号发3号金水的逻辑支持他，不是无脑跟。现在7号银水被票出，10号女巫还坚持信7号，这确实矛盾。我倾向信1号预言家，但后置位1号和5号还没发言，我需要多听听再定票。我是好人，会冷静分析。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我是5号。前置位发言我仔细听了，10号女巫坚持信7号银水，但7号是悍跳狼已被票出，狼刀落6号而不是7号，这逻辑根本站不住——如果7号真预，狼队为什么不刀他？10号这波坚持太像在保狼队友做身份。我作为好人，认1号真预，这轮我归票10号，拆狼队联动。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我是1号，真预言家。7号悍跳被全票出，女巫救他形成银水联动，但狼刀落6号不打我，说明我查杀准。3号是我金水，逻辑自洽。10号强行站边7号，像保狼队友，这轮我归票10号，拆狼坑！",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 12,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 10,
+            "content": "被投票淘汰（获得9.5票）",
+            "phase": "voting"
+          },
+          {
+            "event_type": "last_words",
+            "player_id": 10,
+            "content": "我是女巫，首夜被杀。狼人刀我，可能想削弱好人。大家仔细听发言，注意4、5、8号玩家，行为可疑。保护好预言家，推进游戏。好人加油！",
+            "phase": "voting"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "phases": {
+        "night": [
+          {
+            "event_type": "night_action",
+            "player_id": 1,
+            "content": {
+              "action_type": "werewolf_discussion",
+              "werewolf_ids": [
+                1,
+                2,
+                4,
+                11
+              ],
+              "discussions": [
+                {
+                  "werewolf_id": 1,
+                  "opinion": "{\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"9号白天发言偏帮预言家方向，位置较正，刀掉能快速缩小好人阵营\"\n}",
+                  "target_id": 9
+                },
+                {
+                  "werewolf_id": 2,
+                  "opinion": "{\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"1号已经分析到位，9号位置偏正，发言站边明确，大概率是好人关键牌，刀掉直接缩小好人阵营，今晚必须推进建议一致\"\n}",
+                  "target_id": 9
+                },
+                {
+                  "werewolf_id": 4,
+                  "opinion": "{\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"同意队友，9号白天站边明显，刀掉直接缩小好人阵营，今晚必刀推进胜利\"\n}",
+                  "target_id": 9
+                },
+                {
+                  "werewolf_id": 11,
+                  "opinion": "{\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"三位队友都建议刀9号，场上共识明确。9号白天站边清晰，位置偏正，很可能是关键好人，刀掉直接缩小好人阵营，今晚推进胜利节奏最稳。\"\n}",
+                  "target_id": 9
+                }
+              ],
+              "suggestions": [
+                {
+                  "werewolf_id": 11,
+                  "target_id": 9
+                }
+              ],
+              "final_target_id": 9
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "night_action",
+            "player_id": 1,
+            "content": {
+              "action_type": "attack",
+              "target_id": 9,
+              "werewolf_ids": [
+                1,
+                2,
+                4,
+                11
+              ]
+            },
+            "phase": "night"
+          },
+          {
+            "event_type": "death",
+            "player_id": 9,
+            "content": "被狼人攻击死亡",
+            "phase": "night"
+          }
+        ],
+        "day": [],
+        "voting": []
+      }
+    }
+  ],
+  "game_history": [
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 1,
+      "content": {
+        "action_type": "werewolf_discussion",
+        "werewolf_ids": [
+          1,
+          2,
+          4,
+          11
+        ],
+        "discussions": [
+          {
+            "werewolf_id": 1,
+            "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"首夜盲刀中间位置，7号牌位居中，容易被好人忽略，适合制造混乱。避免刀边角引起怀疑，也防止自刀暴露团队意图。\"\n}",
+            "target_id": 7
+          },
+          {
+            "werewolf_id": 2,
+            "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"我同意1号的建议，7号位置居中，首夜盲刀不易引起针对性怀疑，适合制造混乱，也避免边角位过早暴露狼队意图。\"\n}",
+            "target_id": 7
+          },
+          {
+            "werewolf_id": 4,
+            "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"我同意1号和2号的建议，7号位置居中，首夜盲刀不易引起针对性怀疑，适合测试女巫反应并制造混乱，避免刀边角位暴露团队模式。\"\n}",
+            "target_id": 7
+          },
+          {
+            "werewolf_id": 11,
+            "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"我同意1号、2号和4号的建议，首夜盲刀7号位置居中，不易暴露狼队模式，有利于制造混乱并试探女巫反应，是个稳妥的起手刀法。\"\n}",
+            "target_id": 7
+          }
+        ],
+        "suggestions": [
+          {
+            "werewolf_id": 11,
+            "target_id": 7
+          }
+        ],
+        "final_target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 1,
+      "content": {
+        "action_type": "attack",
+        "target_id": 7,
+        "werewolf_ids": [
+          1,
+          2,
+          4,
+          11
+        ]
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 7,
+      "content": {
+        "action_type": "check",
+        "target_id": 5,
+        "result": "好人"
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 10,
+      "content": {
+        "action_type": "save",
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 1,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 2,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 3,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 4,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 5,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 6,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 7,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 8,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 9,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 10,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 12,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 1,
+      "content": "我是1号玩家，我想争一下警徽。昨晚我验了3号，是金水，他是好人。我打算白天带队出人，今晚验4号或者6号。警徽在预言家手里才安全，我不希望被狼人抢走。我相信自己能带好人走对方向，请大家信任我，把票投给我！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 2,
+      "content": "我是2号玩家，我不跳预言家，1号兄弟我认他是真预，昨晚验3号金水这逻辑没问题。我支持他拿警徽带队，狼人肯定会上来对跳或者搅局，大家别乱投。我是猎人，白天跟着预言家走准没错，出查杀我开枪带人！信我一句，警徽给1号，咱们稳着赢！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 3,
+      "content": "我是3号玩家，我想来争一下警徽。前置位1号给我发金水，我感谢他的信任，但作为好人，我不能盲目相信一个跳预言家的牌。警徽对好人太重要了，必须确保在真预言家手里。如果1号是真预，我会支持他带队；但如果他是狼悍跳，警徽流会害了我们。我竞选警长，是因为我能冷静分析发言，带领好人稳扎稳打找出狼人。大家别急着投票，多听后续发言，警徽应该给最可信的人！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 4,
+      "content": "我是4号玩家，我也来争一下警徽。前置位1号跳预言家给3号发金水，逻辑上挺合理的，2号猎人兄弟也支持他，这让我更相信1号是真预。3号虽然竞选，但发言有点犹豫，没跳身份，可能是在搅混水。警徽给预言家最安全，我支持1号拿警徽。如果大家投我，我会带队跟着1号走，但为了稳，我建议直接投1号，别让狼人钻空子！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 5,
+      "content": "我是5号玩家，我想来争一下警徽。前置位1号跳预言家给3号发金水，但3号反而在质疑，这让我有点怀疑1号的身份；如果1号是真预，3号作为金水不该这么犹豫。2号猎人支持1号，但猎人也可能被骗。作为好人，我能冷静分析发言，帮大家找出狼人。警徽不该盲目给跳预言家的人，多听后续发言再决定。相信我，我会带队稳扎稳打，投我5号！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 6,
+      "content": "我是6号玩家，我也来争一下警徽。前面1号跳预给3号发金水，但3号作为金水却上来质疑，这反常理；5号也看出问题了。我不跳身份，但我能盘逻辑、带节奏。警徽不能随便给，得落在清醒的人手里。我相信自己有这个判断力，投我6号，出错我扛，好人跟我走！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 7,
+      "content": "我是7号玩家，我跳预言家！昨晚我验了10号，是金水，好人。1号跳预给3号发金水，但3号反质疑，这很反常；4号立刻跟风认预，节奏被带得太快。我作为真预，警徽必须抢下来，今晚验12号追查。警徽在手才能带队清狼，信我，投我7号！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 8,
+      "content": "我是8号玩家，我也来争一下警徽。前置位1号和7号都跳预言家，但我觉得局面有点乱，1号给3号发金水，3号反而质疑，这不太对劲；7号验10号金水，发言更干净。我是猎人，有强身份，能带队出狼。警徽该给清醒的人，投我8号，我会仔细盘逻辑，保好人赢！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 9,
+      "content": "我是9号玩家，我也想争一下警徽。前置位1号和7号都跳预言家，但1号给3号发金水，3号作为金水反而质疑，这逻辑有点矛盾；7号验10号金水，发言更直接，我觉得可能更可信。我是村民，没身份，但我会冷静分析每个人的发言，带队稳扎稳打找狼。警徽得给清醒的人，投我9号，我保证带好人走对方向！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 10,
+      "content": "我是10号玩家，我来争一下警徽。我是女巫，昨晚救了7号，他是银水。7号给我发金水，这符合逻辑，因为我是好人。前置位1号跳预给3号金水，但3号反质疑，这很可疑；我觉得7号是真预，1号可能是悍跳狼。投我10号，我会带队支持真预，稳扎稳打找狼！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 12,
+      "content": "我是12号玩家，我也来争一下警徽。前面7号跳预验我金水，我感谢他发我金水，但有点奇怪——他昨晚救了自己？女巫救人要花解药，7号能活下来说明被救了，可10号说是她救的7号，那7号怎么知道自己验的是我？这逻辑对不上！7号可能是狼悍跳！我不跳身份，但我能盘逻辑，警徽该给清醒的人，投我12号，我带队稳扎稳打出人！"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_elected",
+      "player_id": 1,
+      "content": "当选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_election_announcement",
+      "player_id": 1,
+      "content": "[上帝播报] 1号玩家 (Player 1) 当选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨夜是平安夜。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "dead_players": []
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 1,
+      "content": {
+        "reason": "警长 1号玩家 决定从警右 2号玩家 开始，顺时针发言，警长最后发言归票（理由：选择从警右（2号）开始并顺时针发言，可以让靠近警长的位置优先发言，便于观察紧邻玩家的态度和逻辑连贯性。作为警长，我需要在最后归票时综合全场信息，尤其是前几位发言者的立场是否清晰、是否存在抱团或引导投票的迹象。顺时针顺序按编号排列，结构清晰，不易混乱，有利于梳理发言逻辑。此外，若存在狼队试图控场或夹杀，从右侧开始可更早暴露激进行为，为归票提供关键依据。）",
+        "first_speaker_id": 2,
+        "speech_order": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          1
+        ]
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 2,
+      "content": "我是2号，警上我表水认1号真预，当时是为了稳住局势。现在回头看，7号跳出来对跳还验10号金水，10号立马跳女巫接银水，这联动太默契了，反而像狼坑做身份。我重新理一下：1号发3号金水，3号质疑合理；但7号说自己验10号，10号直接认银水，信息闭环太快，不像自然局。这轮我倾向出7号，先拆对跳压力。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "我是3号。2号分析得挺有道理，7号和10号这波联动确实太顺了，像狼队做身份。1号给我发金水，我自知是好人，他验得准，我倾向认1号真预。7号悍跳嫌疑大，但这轮出7号前，还得听听后置位发言，特别是10号女巫的银水逻辑是否站得住。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "我是4号。前置位2号和3号分析得挺在理，7号和10号这波联动确实太顺了，像狼队做身份。1号警上给3号发金水，逻辑我认，但7号悍跳嫌疑大。这轮出人我倾向跟风出7号，不过还得听听后置位发言，别急着定票。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我是5号。前置位都在打7号和10号联动，我同意这波配合太默契了，像狼队做身份。1号给3号金水，但3号警上反而质疑，这点我也有点困惑。不过7号悍跳嫌疑更大，信息闭环太快不自然。这轮我倾向出7号，但后置位还有8人没发言，先别锁死票型，多听听再定。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我是6号，警上我竞选是想做身份，但逻辑被12号点破了。现在看，1号给3号发金水，3号反质疑确实反常；7号跳预验10号金水，10号立马跳女巫救7号认银水，联动太顺，像狼坑做身份。我倾向信1号，这轮出7号，先拆对跳压力。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我是7号，真预言家，昨晚验10号金水。警上12号质疑我自救逻辑，但女巫救人后会告知被救者，我知道自己被救完全合理。1号悍跳坐实，3号作为金水反质疑太假，这轮必须出1号！"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我是8号。前置位分析7号和10号联动太默契，我认同，这像狼队做身份。7号悍跳验10号金水，10号直接跳女巫接银水，信息闭环太快，不自然。1号给3号金水，3号质疑虽有点怪，但可能好人多疑。这轮我倾向出7号拆对跳，但后置位还没发言，先不锁票，多听听。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我是9号。前置位都点出了7号和10号联动太默契，像狼队做身份。1号给3号金水，3号质疑虽怪，但可能好人多疑；7号悍跳验10号，10号直接银水，信息闭环太快，不自然。我倾向信1号，这轮出7号拆对跳，但后置位还没发言，多听听再定。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我是10号，女巫。我昨晚救了7号，他是银水，所以我信他真预。前置位说我们联动太默契，但女巫救人只是职责，不是狼队配合。1号给3号金水，3号反而质疑，这才反常。我坚持站边7号，这轮出1号拆悍跳。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 11,
+      "content": "我是11号。7号和10号联动确实太顺，像狼队做身份，银水接得毫无延迟，不像自然局。1号给3号金水，虽有争议但逻辑可接受。我倾向信1号，出7号拆对跳。后置位还有人没发，但我这票先给7号。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 12,
+      "content": "我是12号。警上我就质疑过7号逻辑漏洞——他验我金水，但女巫救了他，他怎么知道自己活下来？这验人时间线对不上，7号悍跳坐实。1号给3号金水，虽有争议但更合理。我站边1号，这轮出7号拆对跳，后面再看10号银水怎么圆。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我是1号，真预言家。7号说验我金水？我可是狼人，他验错了！这局还敢对跳，纯属送身份。女巫救他确实形成银水联动，但时间线没问题——我警上就说了验3号金水，逻辑闭环。7号悍跳坐实，这轮必须出他！我归票7号，狼坑不能留。"
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 12,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 7,
+      "content": "被投票淘汰（获得12.5票）"
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "last_words",
+      "player_id": 7,
+      "content": "我是预言家，7号玩家。首夜查验8号为狼人，请好人团结起来，白天出8号。信任逻辑，别让狼队掌控发言。我虽倒下，但真相必须被听见。"
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 1,
+      "content": {
+        "action_type": "werewolf_discussion",
+        "werewolf_ids": [
+          1,
+          2,
+          4,
+          11
+        ],
+        "discussions": [
+          {
+            "werewolf_id": 1,
+            "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"中间位置，白天发言偏逻辑流，容易带节奏，先刀掉减少分析压力\"\n}",
+            "target_id": null
+          },
+          {
+            "werewolf_id": 2,
+            "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"1号已经统一意见，6号位置偏逻辑流容易带节奏，刀掉减轻后续压力，保持团队一致\"\n}",
+            "target_id": 6
+          },
+          {
+            "werewolf_id": 4,
+            "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"同意1号和2号，6号发言逻辑强容易带节奏，刀掉能削弱好人分析能力，促进团队共识\"\n}",
+            "target_id": 6
+          },
+          {
+            "werewolf_id": 11,
+            "opinion": "{\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"前面三位队友都统一建议刀6号，发言逻辑强容易带节奏，我同意这个判断，刀掉能有效削弱好人信息链，保持团队一致推进。\"\n}",
+            "target_id": 6
+          }
+        ],
+        "suggestions": [
+          {
+            "werewolf_id": 11,
+            "target_id": 6
+          }
+        ],
+        "final_target_id": 6
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 1,
+      "content": {
+        "action_type": "attack",
+        "target_id": 6,
+        "werewolf_ids": [
+          1,
+          2,
+          4,
+          11
+        ]
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "night",
+      "event_type": "death",
+      "player_id": 6,
+      "content": "被狼人攻击死亡"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "dead_players": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚发生以下情况：\n- 6号玩家被狼人攻击，死亡。\n\n共 1 人死亡。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 1,
+      "content": {
+        "reason": "从死者下一位 8号玩家 开始，顺时针发言，警长 1号玩家 最后发言归票（警长决定：选择从警右（2号）开始并顺时针进行发言，可以让编号靠前的玩家优先发言，便于观察核心位置的反应，尤其是2、3、4号位这类可能参与前期站边或悍跳的玩家。作为警长，我希望尽早捕捉到异常发言节奏或逻辑矛盾点，为归票提供依据。同时，将12号（警左）安排在接近末尾的位置，可避免其过早引导舆论，有利于我最后总结归票时掌握主动权。）",
+        "first_speaker_id": 8,
+        "speech_order": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          2,
+          3,
+          4,
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我是8号。昨晚6号倒牌，狼刀落在这里，可能6号是好人挡刀。上轮7号出局，但10号女巫还在，如果10号是真女巫，7号可能是真预？这需要后置位验证。我建议多听发言，别急着站边。我是好人，会理性分析。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我是9号。听了8号发言，我觉得有道理——如果10号是真女巫，7号是银水，那7号很可能真是预言家被误投了。1号给3号金水，但3号警上反而质疑，这逻辑确实矛盾。我现在对1号身份很怀疑，但后置位还没发言，先别锁边，多听听再定票。好人得冷静分析。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我是10号，女巫。我昨晚救7号，他是银水，所以我坚持信他真预。前置位8号9号分析得对，1号给3号金水但3号警上反质疑，这逻辑矛盾太大。狼刀落6号，可能是在清好人。这轮我归票1号，拆悍跳稳局势。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 11,
+      "content": "我是11号。8、9、10号都在推1号，但别忘了7号悍跳时全场跟风出1号，结果刀落6号，狼队明显在控节奏。我重新理一遍：1号验3号金水逻辑成立，3号质疑也合理，不能因此定性。现在风向被带偏了，反而让真预躺坑。这轮我反向站边1号，票4号——他警上无脑跟风认预，像在做身份，大概率是狼坑。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 12,
+      "content": "我是12号。7号悍跳逻辑硬伤：验我金水但女巫救他，他怎么知道自己活下来？时间线对不上。10号银水接太快，像做身份。我站边1号预言家，这轮出10号断联动，别让狼队控节奏。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 2,
+      "content": "我是2号。之前认1号是真预，但现在看7号对跳被全票出，女巫救他形成银水，这联动确实太顺，像狼队做身份。10号接银水太快，逻辑闭环过急，我有点吃不准。目前更倾向信1号，但这轮先听后置位，暂不出1号，我票4号——他警上无脑跟风认预，像在冲锋做身份。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "我是3号。前置位发言我听了，10号女巫坚持信7号银水，但7号是悍跳狼已被票出，这逻辑根本站不住——如果7号真预，为什么狼刀落6号而不是他？10号这波坚持像在保狼队友。我作为1号金水，自知好人，认1号真预。这轮我归票10号，拆狼队联动。后置位再听听，但风向不能乱。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "我是4号。前置位11号和2号点我警上跟风认预，但我当时是基于1号发3号金水的逻辑支持他，不是无脑跟。现在7号银水被票出，10号女巫还坚持信7号，这确实矛盾。我倾向信1号预言家，但后置位1号和5号还没发言，我需要多听听再定票。我是好人，会冷静分析。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我是5号。前置位发言我仔细听了，10号女巫坚持信7号银水，但7号是悍跳狼已被票出，狼刀落6号而不是7号，这逻辑根本站不住——如果7号真预，狼队为什么不刀他？10号这波坚持太像在保狼队友做身份。我作为好人，认1号真预，这轮我归票10号，拆狼队联动。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我是1号，真预言家。7号悍跳被全票出，女巫救他形成银水联动，但狼刀落6号不打我，说明我查杀准。3号是我金水，逻辑自洽。10号强行站边7号，像保狼队友，这轮我归票10号，拆狼坑！"
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 12,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 10,
+      "content": "被投票淘汰（获得9.5票）"
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "last_words",
+      "player_id": 10,
+      "content": "我是女巫，首夜被杀。狼人刀我，可能想削弱好人。大家仔细听发言，注意4、5、8号玩家，行为可疑。保护好预言家，推进游戏。好人加油！"
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 1,
+      "content": {
+        "action_type": "werewolf_discussion",
+        "werewolf_ids": [
+          1,
+          2,
+          4,
+          11
+        ],
+        "discussions": [
+          {
+            "werewolf_id": 1,
+            "opinion": "{\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"9号白天发言偏帮预言家方向，位置较正，刀掉能快速缩小好人阵营\"\n}",
+            "target_id": 9
+          },
+          {
+            "werewolf_id": 2,
+            "opinion": "{\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"1号已经分析到位，9号位置偏正，发言站边明确，大概率是好人关键牌，刀掉直接缩小好人阵营，今晚必须推进建议一致\"\n}",
+            "target_id": 9
+          },
+          {
+            "werewolf_id": 4,
+            "opinion": "{\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"同意队友，9号白天站边明显，刀掉直接缩小好人阵营，今晚必刀推进胜利\"\n}",
+            "target_id": 9
+          },
+          {
+            "werewolf_id": 11,
+            "opinion": "{\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"三位队友都建议刀9号，场上共识明确。9号白天站边清晰，位置偏正，很可能是关键好人，刀掉直接缩小好人阵营，今晚推进胜利节奏最稳。\"\n}",
+            "target_id": 9
+          }
+        ],
+        "suggestions": [
+          {
+            "werewolf_id": 11,
+            "target_id": 9
+          }
+        ],
+        "final_target_id": 9
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "night_action",
+      "player_id": 1,
+      "content": {
+        "action_type": "attack",
+        "target_id": 9,
+        "werewolf_ids": [
+          1,
+          2,
+          4,
+          11
+        ]
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "night",
+      "event_type": "death",
+      "player_id": 9,
+      "content": "被狼人攻击死亡"
+    }
+  ],
+  "info_flow": {
+    "info_storage": {
+      "public": [
+        {
+          "info_id": "3aaa1b4c-e9fc-49a9-a4d1-65650a5e91b8",
+          "info_type": "game_start",
+          "round_number": 0,
+          "phase": "init",
+          "visibility": "public",
+          "content": {
+            "total_players": 12,
+            "message": "游戏开始！"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762783825.469661
+        },
+        {
+          "info_id": "46abfce4-b872-4a91-912a-d7d10f72ca18",
+          "info_type": "round_start",
+          "round_number": 1,
+          "phase": "round_start",
+          "visibility": "public",
+          "content": {
+            "message": "第 1 轮开始"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762783825.46994
+        },
+        {
+          "info_id": "a0496bd9-6c01-4e29-960a-7ebf0eab1f4c",
+          "info_type": "death_announcement",
+          "round_number": 1,
+          "phase": "night",
+          "visibility": "public",
+          "content": {
+            "player_ids": [],
+            "message": "昨夜是平安夜"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762783924.128839
+        },
+        {
+          "info_id": "6be2f3df-6b12-4892-bc0e-a00a98a9c7b8",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 1,
+            "speech": "我是1号玩家，我想争一下警徽。昨晚我验了3号，是金水，他是好人。我打算白天带队出人，今晚验4号或者6号。警徽在预言家手里才安全，我不希望被狼人抢走。我相信自己能带好人走对方向，请大家信任我，把票投给我！",
+            "speech_order": 1
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784039.6912398
+        },
+        {
+          "info_id": "e2e0e58c-084a-4449-be75-264a64ac03fd",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 2,
+            "speech": "我是2号玩家，我不跳预言家，1号兄弟我认他是真预，昨晚验3号金水这逻辑没问题。我支持他拿警徽带队，狼人肯定会上来对跳或者搅局，大家别乱投。我是猎人，白天跟着预言家走准没错，出查杀我开枪带人！信我一句，警徽给1号，咱们稳着赢！",
+            "speech_order": 2
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784044.024859
+        },
+        {
+          "info_id": "02018888-b729-4724-8f53-14bbf771b679",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 3,
+            "speech": "我是3号玩家，我想来争一下警徽。前置位1号给我发金水，我感谢他的信任，但作为好人，我不能盲目相信一个跳预言家的牌。警徽对好人太重要了，必须确保在真预言家手里。如果1号是真预，我会支持他带队；但如果他是狼悍跳，警徽流会害了我们。我竞选警长，是因为我能冷静分析发言，带领好人稳扎稳打找出狼人。大家别急着投票，多听后续发言，警徽应该给最可信的人！",
+            "speech_order": 3
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784081.9980211
+        },
+        {
+          "info_id": "3cd9ae89-0d8f-4852-bb32-0ad22193c12e",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 4,
+            "speech": "我是4号玩家，我也来争一下警徽。前置位1号跳预言家给3号发金水，逻辑上挺合理的，2号猎人兄弟也支持他，这让我更相信1号是真预。3号虽然竞选，但发言有点犹豫，没跳身份，可能是在搅混水。警徽给预言家最安全，我支持1号拿警徽。如果大家投我，我会带队跟着1号走，但为了稳，我建议直接投1号，别让狼人钻空子！",
+            "speech_order": 4
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784133.045855
+        },
+        {
+          "info_id": "e1d5799a-54c5-4e83-a9c8-c4fd65dca3dc",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 5,
+            "speech": "我是5号玩家，我想来争一下警徽。前置位1号跳预言家给3号发金水，但3号反而在质疑，这让我有点怀疑1号的身份；如果1号是真预，3号作为金水不该这么犹豫。2号猎人支持1号，但猎人也可能被骗。作为好人，我能冷静分析发言，帮大家找出狼人。警徽不该盲目给跳预言家的人，多听后续发言再决定。相信我，我会带队稳扎稳打，投我5号！",
+            "speech_order": 5
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784159.181631
+        },
+        {
+          "info_id": "3bc3d2e7-f499-48d1-bea6-aed5a549933f",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 6,
+            "speech": "我是6号玩家，我也来争一下警徽。前面1号跳预给3号发金水，但3号作为金水却上来质疑，这反常理；5号也看出问题了。我不跳身份，但我能盘逻辑、带节奏。警徽不能随便给，得落在清醒的人手里。我相信自己有这个判断力，投我6号，出错我扛，好人跟我走！",
+            "speech_order": 6
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784165.26145
+        },
+        {
+          "info_id": "c3bbc92e-a431-41db-a3f0-63179dca6dfb",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 7,
+            "speech": "我是7号玩家，我跳预言家！昨晚我验了10号，是金水，好人。1号跳预给3号发金水，但3号反质疑，这很反常；4号立刻跟风认预，节奏被带得太快。我作为真预，警徽必须抢下来，今晚验12号追查。警徽在手才能带队清狼，信我，投我7号！",
+            "speech_order": 7
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784168.666708
+        },
+        {
+          "info_id": "0d76e6fe-d652-4d29-b836-b907b836eef0",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 8,
+            "speech": "我是8号玩家，我也来争一下警徽。前置位1号和7号都跳预言家，但我觉得局面有点乱，1号给3号发金水，3号反而质疑，这不太对劲；7号验10号金水，发言更干净。我是猎人，有强身份，能带队出狼。警徽该给清醒的人，投我8号，我会仔细盘逻辑，保好人赢！",
+            "speech_order": 8
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784210.432547
+        },
+        {
+          "info_id": "b09ffb42-7c78-48a7-b18e-4016739b7ee9",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 9,
+            "speech": "我是9号玩家，我也想争一下警徽。前置位1号和7号都跳预言家，但1号给3号发金水，3号作为金水反而质疑，这逻辑有点矛盾；7号验10号金水，发言更直接，我觉得可能更可信。我是村民，没身份，但我会冷静分析每个人的发言，带队稳扎稳打找狼。警徽得给清醒的人，投我9号，我保证带好人走对方向！",
+            "speech_order": 9
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784242.070106
+        },
+        {
+          "info_id": "ea682b9d-7ee3-483d-9f13-48e191afb397",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 10,
+            "speech": "我是10号玩家，我来争一下警徽。我是女巫，昨晚救了7号，他是银水。7号给我发金水，这符合逻辑，因为我是好人。前置位1号跳预给3号金水，但3号反质疑，这很可疑；我觉得7号是真预，1号可能是悍跳狼。投我10号，我会带队支持真预，稳扎稳打找狼！",
+            "speech_order": 10
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784300.470019
+        },
+        {
+          "info_id": "79789e88-ce85-4632-98aa-1e652190fe46",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 12,
+            "speech": "我是12号玩家，我也来争一下警徽。前面7号跳预验我金水，我感谢他发我金水，但有点奇怪——他昨晚救了自己？女巫救人要花解药，7号能活下来说明被救了，可10号说是她救的7号，那7号怎么知道自己验的是我？这逻辑对不上！7号可能是狼悍跳！我不跳身份，但我能盘逻辑，警徽该给清醒的人，投我12号，我带队稳扎稳打出人！",
+            "speech_order": 11
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784305.895513
+        },
+        {
+          "info_id": "e26a49a2-0b3b-4b43-aa13-0b821c8da72b",
+          "info_type": "sheriff_election",
+          "round_number": 1,
+          "phase": "sheriff",
+          "visibility": "public",
+          "content": {
+            "sheriff_id": 1,
+            "candidates": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              12
+            ],
+            "message": "1号玩家当选警长"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784540.834621
+        },
+        {
+          "info_id": "4a7eee25-36c5-4b79-8300-0b7cf24b2829",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 2,
+            "speech": "我是2号，警上我表水认1号真预，当时是为了稳住局势。现在回头看，7号跳出来对跳还验10号金水，10号立马跳女巫接银水，这联动太默契了，反而像狼坑做身份。我重新理一下：1号发3号金水，3号质疑合理；但7号说自己验10号，10号直接认银水，信息闭环太快，不像自然局。这轮我倾向出7号，先拆对跳压力。",
+            "speech_order": 1
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784553.7063339
+        },
+        {
+          "info_id": "c0e1a988-3626-45ce-875e-79ef0e97055d",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 3,
+            "speech": "我是3号。2号分析得挺有道理，7号和10号这波联动确实太顺了，像狼队做身份。1号给我发金水，我自知是好人，他验得准，我倾向认1号真预。7号悍跳嫌疑大，但这轮出7号前，还得听听后置位发言，特别是10号女巫的银水逻辑是否站得住。",
+            "speech_order": 2
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784622.406129
+        },
+        {
+          "info_id": "56f2d341-104f-4c8d-9a2a-7c30aac61c24",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 4,
+            "speech": "我是4号。前置位2号和3号分析得挺在理，7号和10号这波联动确实太顺了，像狼队做身份。1号警上给3号发金水，逻辑我认，但7号悍跳嫌疑大。这轮出人我倾向跟风出7号，不过还得听听后置位发言，别急着定票。",
+            "speech_order": 3
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784664.6611059
+        },
+        {
+          "info_id": "b6731783-2cd1-4518-aa83-f13cd7ca55e4",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 5,
+            "speech": "我是5号。前置位都在打7号和10号联动，我同意这波配合太默契了，像狼队做身份。1号给3号金水，但3号警上反而质疑，这点我也有点困惑。不过7号悍跳嫌疑更大，信息闭环太快不自然。这轮我倾向出7号，但后置位还有8人没发言，先别锁死票型，多听听再定。",
+            "speech_order": 4
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784706.546462
+        },
+        {
+          "info_id": "5ca4772f-9a87-4cd4-bfa8-d8ee016de64c",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 6,
+            "speech": "我是6号，警上我竞选是想做身份，但逻辑被12号点破了。现在看，1号给3号发金水，3号反质疑确实反常；7号跳预验10号金水，10号立马跳女巫救7号认银水，联动太顺，像狼坑做身份。我倾向信1号，这轮出7号，先拆对跳压力。",
+            "speech_order": 5
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784711.580468
+        },
+        {
+          "info_id": "e2b7d8a2-dd68-4f8d-99c0-e474e96b6568",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 7,
+            "speech": "我是7号，真预言家，昨晚验10号金水。警上12号质疑我自救逻辑，但女巫救人后会告知被救者，我知道自己被救完全合理。1号悍跳坐实，3号作为金水反质疑太假，这轮必须出1号！",
+            "speech_order": 6
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784716.058509
+        },
+        {
+          "info_id": "dd956192-e52c-4998-938b-f0e1a6839587",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 8,
+            "speech": "我是8号。前置位分析7号和10号联动太默契，我认同，这像狼队做身份。7号悍跳验10号金水，10号直接跳女巫接银水，信息闭环太快，不自然。1号给3号金水，3号质疑虽有点怪，但可能好人多疑。这轮我倾向出7号拆对跳，但后置位还没发言，先不锁票，多听听。",
+            "speech_order": 7
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784765.369844
+        },
+        {
+          "info_id": "c17d1b3e-4628-4cd6-b4a9-62287c879b02",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 9,
+            "speech": "我是9号。前置位都点出了7号和10号联动太默契，像狼队做身份。1号给3号金水，3号质疑虽怪，但可能好人多疑；7号悍跳验10号，10号直接银水，信息闭环太快，不自然。我倾向信1号，这轮出7号拆对跳，但后置位还没发言，多听听再定。",
+            "speech_order": 8
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784814.363969
+        },
+        {
+          "info_id": "9c32df59-2f55-48dc-a3b0-47f0f82000b8",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 10,
+            "speech": "我是10号，女巫。我昨晚救了7号，他是银水，所以我信他真预。前置位说我们联动太默契，但女巫救人只是职责，不是狼队配合。1号给3号金水，3号反而质疑，这才反常。我坚持站边7号，这轮出1号拆悍跳。",
+            "speech_order": 9
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784882.641728
+        },
+        {
+          "info_id": "c4d01a9a-391c-499a-b038-c3204f709018",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 11,
+            "speech": "我是11号。7号和10号联动确实太顺，像狼队做身份，银水接得毫无延迟，不像自然局。1号给3号金水，虽有争议但逻辑可接受。我倾向信1号，出7号拆对跳。后置位还有人没发，但我这票先给7号。",
+            "speech_order": 10
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784887.608077
+        },
+        {
+          "info_id": "71dd940c-8abd-44fe-9750-d6e8df0057c0",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 12,
+            "speech": "我是12号。警上我就质疑过7号逻辑漏洞——他验我金水，但女巫救了他，他怎么知道自己活下来？这验人时间线对不上，7号悍跳坐实。1号给3号金水，虽有争议但更合理。我站边1号，这轮出7号拆对跳，后面再看10号银水怎么圆。",
+            "speech_order": 11
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784893.241632
+        },
+        {
+          "info_id": "8e21234e-4473-4d18-b9f6-89c43aba4339",
+          "info_type": "speech",
+          "round_number": 1,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 1,
+            "speech": "我是1号，真预言家。7号说验我金水？我可是狼人，他验错了！这局还敢对跳，纯属送身份。女巫救他确实形成银水联动，但时间线没问题——我警上就说了验3号金水，逻辑闭环。7号悍跳坐实，这轮必须出他！我归票7号，狼坑不能留。",
+            "speech_order": 12
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762784901.2279801
+        },
+        {
+          "info_id": "b359f1c7-5198-4c04-89d9-ad22ef9b7b05",
+          "info_type": "death_info",
+          "round_number": 1,
+          "phase": "voting",
+          "visibility": "public",
+          "content": {
+            "player_id": 7,
+            "player_name": "Player 7",
+            "role_name": "预言家",
+            "votes_received": "12.5",
+            "message": "7号玩家 (Player 7) (预言家) 被投票淘汰（获得12.5票）"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785257.908752
+        },
+        {
+          "info_id": "9f0731de-70cd-47e9-a1f1-f1a679048ff6",
+          "info_type": "vote_result",
+          "round_number": 1,
+          "phase": "voting",
+          "visibility": "public",
+          "content": {
+            "eliminated_id": 7,
+            "vote_counts": {
+              "7": 12.5
+            },
+            "message": "7号玩家被投票淘汰"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785257.9090261
+        },
+        {
+          "info_id": "e9e25944-8366-4757-aafa-0cde184bbdf0",
+          "info_type": "last_words",
+          "round_number": 1,
+          "phase": "voting",
+          "visibility": "public",
+          "content": {
+            "player_id": 7,
+            "player_name": "Player 7",
+            "role_name": "预言家",
+            "last_words": "我是预言家，7号玩家。首夜查验8号为狼人，请好人团结起来，白天出8号。信任逻辑，别让狼队掌控发言。我虽倒下，但真相必须被听见。",
+            "message": "7号玩家 (Player 7) (预言家) 的遗言：\"我是预言家，7号玩家。首夜查验8号为狼人，请好人团结起来，白天出8号。信任逻辑，别让狼队掌控发言。我虽倒下，但真相必须被听见。\""
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785260.355788
+        },
+        {
+          "info_id": "39933ff1-c9b8-49c7-b489-16c936c620cb",
+          "info_type": "round_start",
+          "round_number": 2,
+          "phase": "round_start",
+          "visibility": "public",
+          "content": {
+            "message": "第 2 轮开始"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785260.357004
+        },
+        {
+          "info_id": "be92c7d3-28b4-44c6-9d55-a858d213ceeb",
+          "info_type": "death_announcement",
+          "round_number": 2,
+          "phase": "night",
+          "visibility": "public",
+          "content": {
+            "player_ids": [
+              6
+            ],
+            "message": "昨夜，6号玩家 死亡"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785372.926739
+        },
+        {
+          "info_id": "74df3207-3c17-44ad-8390-2553fbf8f4d7",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 8,
+            "speech": "我是8号。昨晚6号倒牌，狼刀落在这里，可能6号是好人挡刀。上轮7号出局，但10号女巫还在，如果10号是真女巫，7号可能是真预？这需要后置位验证。我建议多听发言，别急着站边。我是好人，会理性分析。",
+            "speech_order": 1
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785411.816703
+        },
+        {
+          "info_id": "713ed9d8-516d-43ca-a1d1-72691117307c",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 9,
+            "speech": "我是9号。听了8号发言，我觉得有道理——如果10号是真女巫，7号是银水，那7号很可能真是预言家被误投了。1号给3号金水，但3号警上反而质疑，这逻辑确实矛盾。我现在对1号身份很怀疑，但后置位还没发言，先别锁边，多听听再定票。好人得冷静分析。",
+            "speech_order": 2
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785468.5766861
+        },
+        {
+          "info_id": "1a50b187-680a-4e11-8d4a-e46a5f5ed90e",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 10,
+            "speech": "我是10号，女巫。我昨晚救7号，他是银水，所以我坚持信他真预。前置位8号9号分析得对，1号给3号金水但3号警上反质疑，这逻辑矛盾太大。狼刀落6号，可能是在清好人。这轮我归票1号，拆悍跳稳局势。",
+            "speech_order": 3
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785508.100238
+        },
+        {
+          "info_id": "3731fc6b-aa29-4a9a-a560-ff9b23bac40a",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 11,
+            "speech": "我是11号。8、9、10号都在推1号，但别忘了7号悍跳时全场跟风出1号，结果刀落6号，狼队明显在控节奏。我重新理一遍：1号验3号金水逻辑成立，3号质疑也合理，不能因此定性。现在风向被带偏了，反而让真预躺坑。这轮我反向站边1号，票4号——他警上无脑跟风认预，像在做身份，大概率是狼坑。",
+            "speech_order": 4
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785516.208787
+        },
+        {
+          "info_id": "60c49267-9e5a-49b3-a5a5-7222c01e6315",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 12,
+            "speech": "我是12号。7号悍跳逻辑硬伤：验我金水但女巫救他，他怎么知道自己活下来？时间线对不上。10号银水接太快，像做身份。我站边1号预言家，这轮出10号断联动，别让狼队控节奏。",
+            "speech_order": 5
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785521.640605
+        },
+        {
+          "info_id": "5a46d75f-620c-4dd8-ad8c-f20497516ec1",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 2,
+            "speech": "我是2号。之前认1号是真预，但现在看7号对跳被全票出，女巫救他形成银水，这联动确实太顺，像狼队做身份。10号接银水太快，逻辑闭环过急，我有点吃不准。目前更倾向信1号，但这轮先听后置位，暂不出1号，我票4号——他警上无脑跟风认预，像在冲锋做身份。",
+            "speech_order": 6
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785527.9040709
+        },
+        {
+          "info_id": "9404643b-269f-4f04-b0e4-73e689a667e5",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 3,
+            "speech": "我是3号。前置位发言我听了，10号女巫坚持信7号银水，但7号是悍跳狼已被票出，这逻辑根本站不住——如果7号真预，为什么狼刀落6号而不是他？10号这波坚持像在保狼队友。我作为1号金水，自知好人，认1号真预。这轮我归票10号，拆狼队联动。后置位再听听，但风向不能乱。",
+            "speech_order": 7
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785587.877404
+        },
+        {
+          "info_id": "75e56d49-e7e4-449e-ad27-8af5a9d02d2b",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 4,
+            "speech": "我是4号。前置位11号和2号点我警上跟风认预，但我当时是基于1号发3号金水的逻辑支持他，不是无脑跟。现在7号银水被票出，10号女巫还坚持信7号，这确实矛盾。我倾向信1号预言家，但后置位1号和5号还没发言，我需要多听听再定票。我是好人，会冷静分析。",
+            "speech_order": 8
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785659.829126
+        },
+        {
+          "info_id": "7e50cdd6-fa26-46d6-adc5-70db2f6f33c2",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 5,
+            "speech": "我是5号。前置位发言我仔细听了，10号女巫坚持信7号银水，但7号是悍跳狼已被票出，狼刀落6号而不是7号，这逻辑根本站不住——如果7号真预，狼队为什么不刀他？10号这波坚持太像在保狼队友做身份。我作为好人，认1号真预，这轮我归票10号，拆狼队联动。",
+            "speech_order": 9
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785704.220056
+        },
+        {
+          "info_id": "3d5ddaa6-4d4a-47af-9fd3-5e025c7935db",
+          "info_type": "speech",
+          "round_number": 2,
+          "phase": "day",
+          "visibility": "public",
+          "content": {
+            "player_id": 1,
+            "speech": "我是1号，真预言家。7号悍跳被全票出，女巫救他形成银水联动，但狼刀落6号不打我，说明我查杀准。3号是我金水，逻辑自洽。10号强行站边7号，像保狼队友，这轮我归票10号，拆狼坑！",
+            "speech_order": 10
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785709.3729181
+        },
+        {
+          "info_id": "a2c5cd31-24d9-49b5-b980-76969633da59",
+          "info_type": "death_info",
+          "round_number": 2,
+          "phase": "voting",
+          "visibility": "public",
+          "content": {
+            "player_id": 10,
+            "player_name": "Player 10",
+            "role_name": "女巫",
+            "votes_received": "9.5",
+            "message": "10号玩家 (Player 10) (女巫) 被投票淘汰（获得9.5票）"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762786045.240551
+        },
+        {
+          "info_id": "a64eb3b5-10cc-4977-b211-72fbcc7326be",
+          "info_type": "vote_result",
+          "round_number": 2,
+          "phase": "voting",
+          "visibility": "public",
+          "content": {
+            "eliminated_id": 10,
+            "vote_counts": {
+              "10": 9.5,
+              "1": 1
+            },
+            "message": "10号玩家被投票淘汰"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762786045.2408772
+        },
+        {
+          "info_id": "99cfe8b6-9c4c-4fd0-8563-a2baa0ce172a",
+          "info_type": "last_words",
+          "round_number": 2,
+          "phase": "voting",
+          "visibility": "public",
+          "content": {
+            "player_id": 10,
+            "player_name": "Player 10",
+            "role_name": "女巫",
+            "last_words": "我是女巫，首夜被杀。狼人刀我，可能想削弱好人。大家仔细听发言，注意4、5、8号玩家，行为可疑。保护好预言家，推进游戏。好人加油！",
+            "message": "10号玩家 (Player 10) (女巫) 的遗言：\"我是女巫，首夜被杀。狼人刀我，可能想削弱好人。大家仔细听发言，注意4、5、8号玩家，行为可疑。保护好预言家，推进游戏。好人加油！\""
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762786067.05293
+        },
+        {
+          "info_id": "fffb9574-8a8e-42ae-9dfe-07c8a0598572",
+          "info_type": "round_start",
+          "round_number": 3,
+          "phase": "round_start",
+          "visibility": "public",
+          "content": {
+            "message": "第 3 轮开始"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762786067.053945
+        },
+        {
+          "info_id": "43b97e25-410d-4185-8200-8efe7a33f45a",
+          "info_type": "death_announcement",
+          "round_number": 3,
+          "phase": "night",
+          "visibility": "public",
+          "content": {
+            "player_ids": [
+              9
+            ],
+            "message": "昨夜，9号玩家 死亡"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762786131.560895
+        }
+      ],
+      "team_werewolf": [
+        {
+          "info_id": "b16e009b-303f-446c-ac17-da0ddf6065c7",
+          "info_type": "werewolf_discussion",
+          "round_number": 1,
+          "phase": "night",
+          "visibility": "team_werewolf",
+          "content": {
+            "discussion": "1号玩家: {\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"首夜盲刀中间位置，7号牌位居中，容易被好人忽略，适合制造混乱。避免刀边角引起怀疑，也防止自刀暴露团队意图。\"\n}\n2号玩家: {\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"我同意1号的建议，7号位置居中，首夜盲刀不易引起针对性怀疑，适合制造混乱，也避免边角位过早暴露狼队意图。\"\n}\n4号玩家: {\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"我同意1号和2号的建议，7号位置居中，首夜盲刀不易引起针对性怀疑，适合测试女巫反应并制造混乱，避免刀边角位暴露团队模式。\"\n}\n11号玩家: {\n  \"action\": \"attack\",\n  \"target\": 7,\n  \"reason\": \"我同意1号、2号和4号的建议，首夜盲刀7号位置居中，不易暴露狼队模式，有利于制造混乱并试探女巫反应，是个稳妥的起手刀法。\"\n}",
+            "votes": {
+              "1": 7,
+              "2": 7,
+              "4": 7,
+              "11": 7
+            }
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762783924.129143
+        },
+        {
+          "info_id": "a9c53cdc-7075-4ae4-832e-e467b763d43c",
+          "info_type": "werewolf_discussion",
+          "round_number": 2,
+          "phase": "night",
+          "visibility": "team_werewolf",
+          "content": {
+            "discussion": "1号玩家: {\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"中间位置，白天发言偏逻辑流，容易带节奏，先刀掉减少分析压力\"\n}\n2号玩家: {\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"1号已经统一意见，6号位置偏逻辑流容易带节奏，刀掉减轻后续压力，保持团队一致\"\n}\n4号玩家: {\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"同意1号和2号，6号发言逻辑强容易带节奏，刀掉能削弱好人分析能力，促进团队共识\"\n}\n11号玩家: {\n  \"action\": \"attack\",\n  \"target\": 6,\n  \"reason\": \"前面三位队友都统一建议刀6号，发言逻辑强容易带节奏，我同意这个判断，刀掉能有效削弱好人信息链，保持团队一致推进。\"\n}",
+            "votes": {
+              "1": null,
+              "2": 6,
+              "4": 6,
+              "11": 6
+            }
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785372.927001
+        },
+        {
+          "info_id": "375cba89-dacc-46e2-8059-f410c509ed67",
+          "info_type": "werewolf_discussion",
+          "round_number": 3,
+          "phase": "night",
+          "visibility": "team_werewolf",
+          "content": {
+            "discussion": "1号玩家: {\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"9号白天发言偏帮预言家方向，位置较正，刀掉能快速缩小好人阵营\"\n}\n2号玩家: {\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"1号已经分析到位，9号位置偏正，发言站边明确，大概率是好人关键牌，刀掉直接缩小好人阵营，今晚必须推进建议一致\"\n}\n4号玩家: {\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"同意队友，9号白天站边明显，刀掉直接缩小好人阵营，今晚必刀推进胜利\"\n}\n11号玩家: {\n  \"action\": \"knife\",\n  \"target\": 9,\n  \"reason\": \"三位队友都建议刀9号，场上共识明确。9号白天站边清晰，位置偏正，很可能是关键好人，刀掉直接缩小好人阵营，今晚推进胜利节奏最稳。\"\n}",
+            "votes": {
+              "1": 9,
+              "2": 9,
+              "4": 9,
+              "11": 9
+            }
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762786131.561076
+        }
+      ],
+      "team_good": [],
+      "role_specific": [
+        {
+          "info_id": "7606bb48-4cd2-453b-94c5-9c8932f504cd",
+          "info_type": "witch_death_info",
+          "round_number": 1,
+          "phase": "night",
+          "visibility": "role_specific",
+          "content": {
+            "werewolf_target": 7,
+            "was_saved": true,
+            "message": "狼人攻击了 7号玩家"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [
+            "女巫"
+          ],
+          "metadata": {},
+          "timestamp": 1762783924.128875
+        },
+        {
+          "info_id": "92b64261-ad6c-4669-89c7-241c98d15646",
+          "info_type": "witch_death_info",
+          "round_number": 2,
+          "phase": "night",
+          "visibility": "role_specific",
+          "content": {
+            "werewolf_target": 6,
+            "was_saved": false,
+            "message": "狼人攻击了 6号玩家"
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [
+            "女巫"
+          ],
+          "metadata": {},
+          "timestamp": 1762785372.926764
+        }
+      ],
+      "private": [
+        {
+          "info_id": "617ee28a-e317-4235-af17-476526466f26",
+          "info_type": "seer_result",
+          "round_number": 1,
+          "phase": "night",
+          "visibility": "private",
+          "content": {
+            "target_id": 5,
+            "result": "好人",
+            "message": "你验证了 5号玩家，结果是：好人"
+          },
+          "source": "god",
+          "target_ids": [
+            7
+          ],
+          "allowed_roles": [
+            "预言家"
+          ],
+          "metadata": {},
+          "timestamp": 1762783924.128902
+        }
+      ],
+      "god_only": [
+        {
+          "info_id": "6dd18470-841e-47d4-8876-bfa15612b478",
+          "info_type": "night_complete_record",
+          "round_number": 1,
+          "phase": "night",
+          "visibility": "god_only",
+          "content": {
+            "werewolf_target": 7,
+            "deaths": [],
+            "saved_player": 7,
+            "poisoned_player": null,
+            "seer_results": {
+              "7": {
+                "target_id": 5,
+                "result": "好人"
+              }
+            }
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762783924.128308
+        },
+        {
+          "info_id": "b55fd9c7-e328-42fe-a7e1-3f0cc6b27723",
+          "info_type": "night_complete_record",
+          "round_number": 2,
+          "phase": "night",
+          "visibility": "god_only",
+          "content": {
+            "werewolf_target": 6,
+            "deaths": [
+              6
+            ],
+            "saved_player": null,
+            "poisoned_player": null,
+            "seer_results": {}
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762785372.926195
+        },
+        {
+          "info_id": "ea60ab49-59d2-4454-b94a-8d4e85aa98d9",
+          "info_type": "night_complete_record",
+          "round_number": 3,
+          "phase": "night",
+          "visibility": "god_only",
+          "content": {
+            "werewolf_target": 9,
+            "deaths": [
+              9
+            ],
+            "saved_player": null,
+            "poisoned_player": null,
+            "seer_results": {}
+          },
+          "source": "god",
+          "target_ids": [],
+          "allowed_roles": [],
+          "metadata": {},
+          "timestamp": 1762786131.560662
+        }
+      ]
+    },
+    "statistics": {
+      "total_info_count": 56,
+      "by_visibility": {
+        "public": 47,
+        "team_werewolf": 3,
+        "team_good": 0,
+        "role_specific": 2,
+        "private": 1,
+        "god_only": 3
+      },
+      "by_round": {
+        "0": 1,
+        "1": 33,
+        "2": 18,
+        "3": 4
+      },
+      "indexed_players": 1
+    }
+  },
+  "player_memories": {
+    "1": {
+      "player_id": 1,
+      "role": "狼人",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "2": {
+      "player_id": 2,
+      "role": "狼人",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "3": {
+      "player_id": 3,
+      "role": "村民",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "4": {
+      "player_id": 4,
+      "role": "狼人",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "5": {
+      "player_id": 5,
+      "role": "村民",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "6": {
+      "player_id": 6,
+      "role": "村民",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "7": {
+      "player_id": 7,
+      "role": "预言家",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "8": {
+      "player_id": 8,
+      "role": "猎人",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "9": {
+      "player_id": 9,
+      "role": "村民",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "10": {
+      "player_id": 10,
+      "role": "女巫",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "11": {
+      "player_id": 11,
+      "role": "狼王",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    },
+    "12": {
+      "player_id": 12,
+      "role": "白痴",
+      "memory": {
+        "observations": [],
+        "role_claims": {},
+        "suspicions": {},
+        "trust": {},
+        "team_analysis": {},
+        "voting_history": [],
+        "speech_history": []
+      }
+    }
+  },
+  "message_bus": {
+    "messages": [
+      {
+        "message_id": "0d75503e-6aa7-4c85-a1d4-ca764f37b45b",
+        "message_type": "game_start",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469513,
+        "content": {
+          "total_players": 12,
+          "message": "游戏开始！"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "3d84f383-b18a-46b4-9557-402aa1d5fc83",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469537,
+        "content": {
+          "role_name": "狼人",
+          "role_description": "夜晚可以攻击一名玩家，目标是消灭所有好人",
+          "team": "evil"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            1
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "7ce3f27c-1e47-43ee-b613-53a2fb0e1bcc",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469552,
+        "content": {
+          "role_name": "狼人",
+          "role_description": "夜晚可以攻击一名玩家，目标是消灭所有好人",
+          "team": "evil"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            2
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "45944dea-d1c1-400f-8acc-3e7ee7af795f",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469561,
+        "content": {
+          "role_name": "村民",
+          "role_description": "普通村民，没有特殊能力，需要在白天找出狼人",
+          "team": "good"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            3
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "9a098ba1-38bd-42be-90ea-bd0901e22298",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469569,
+        "content": {
+          "role_name": "狼人",
+          "role_description": "夜晚可以攻击一名玩家，目标是消灭所有好人",
+          "team": "evil"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            4
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "f96995cd-c362-4ab8-95b8-645d790eabb8",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469577,
+        "content": {
+          "role_name": "村民",
+          "role_description": "普通村民，没有特殊能力，需要在白天找出狼人",
+          "team": "good"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            5
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "704c4895-de9c-432a-a34a-6eb1d636514d",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469585,
+        "content": {
+          "role_name": "村民",
+          "role_description": "普通村民，没有特殊能力，需要在白天找出狼人",
+          "team": "good"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            6
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "8841efbb-de4b-4b92-9980-f50ccf0c779c",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469593,
+        "content": {
+          "role_name": "预言家",
+          "role_description": "夜晚可以查验一名玩家的身份，目标是找出狼人",
+          "team": "good"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            7
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "4c24bfbd-fb68-4196-957f-58f9886ef414",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469601,
+        "content": {
+          "role_name": "猎人",
+          "role_description": "死亡时可以开枪带走一名玩家（被女巫毒死不能开枪），目标是帮助好人阵营",
+          "team": "good"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            8
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "b5c63bef-d019-4856-8ea6-f3c035d0b0e6",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469609,
+        "content": {
+          "role_name": "村民",
+          "role_description": "普通村民，没有特殊能力，需要在白天找出狼人",
+          "team": "good"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            9
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "9faaaac3-01fb-4728-95e8-caa6ac4c290a",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.4696178,
+        "content": {
+          "role_name": "女巫",
+          "role_description": "拥有一瓶解药（可救人）和一瓶毒药（可毒人），每晚只能使用一瓶，目标是帮助好人阵营",
+          "team": "good"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            10
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "bc439aec-e0f6-4eda-9a67-d92332feebf9",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.4696262,
+        "content": {
+          "role_name": "狼王",
+          "role_description": "拥有狼人所有能力，被投票放逐或被猎人开枪时可以开枪带走一名玩家（被女巫毒杀不能开枪），目标是消灭所有好人",
+          "team": "evil"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            11
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "b059ccd1-534a-4d8b-b219-d8139bd711aa",
+        "message_type": "role_assignment",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469634,
+        "content": {
+          "role_name": "白痴",
+          "role_description": "被投票淘汰时不会死亡，但失去投票权（保留发言权），目标是帮助好人阵营",
+          "team": "good"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            12
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "e20c96bf-307a-48fc-9744-436521cbf3c4",
+        "message_type": "werewolf_discussion",
+        "round_number": 0,
+        "phase": "init",
+        "timestamp": 1762783825.469644,
+        "content": {
+          "teammates": [
+            1,
+            2,
+            4,
+            11
+          ],
+          "message": "你的狼队友是：1号玩家, 2号玩家, 4号玩家, 11号玩家"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "team",
+          "team": "evil"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "72452ab8-1a26-4606-a8eb-7c42a3aacdd7",
+        "message_type": "round_start",
+        "round_number": 1,
+        "phase": "round_start",
+        "timestamp": 1762783825.4699259,
+        "content": {
+          "message": "第 1 轮开始"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "a573fcdf-3ed2-40cd-981c-556936b3a12d",
+        "message_type": "death_announcement",
+        "round_number": 1,
+        "phase": "night",
+        "timestamp": 1762783924.1284852,
+        "content": {
+          "player_ids": [],
+          "message": "昨夜是平安夜"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "0ab06177-a3f9-4f0e-8b81-0082ab0661d5",
+        "message_type": "witch_death_info",
+        "round_number": 1,
+        "phase": "night",
+        "timestamp": 1762783924.1286669,
+        "content": {
+          "werewolf_target": 7,
+          "was_saved": true,
+          "message": "狼人攻击了 7号玩家"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "role",
+          "allowed_roles": [
+            "女巫"
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "a3a48bfd-24aa-40b0-9ae2-47bb36e5d57d",
+        "message_type": "seer_result",
+        "round_number": 1,
+        "phase": "night",
+        "timestamp": 1762783924.128779,
+        "content": {
+          "target_id": 5,
+          "result": "好人",
+          "message": "你验证了 5号玩家，结果是：好人"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "private",
+          "target_player_ids": [
+            7
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "0011141f-7e36-403b-859c-3d9cb3308e97",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784039.6910012,
+        "content": {
+          "player_id": 1,
+          "speech": "我是1号玩家，我想争一下警徽。昨晚我验了3号，是金水，他是好人。我打算白天带队出人，今晚验4号或者6号。警徽在预言家手里才安全，我不希望被狼人抢走。我相信自己能带好人走对方向，请大家信任我，把票投给我！",
+          "speech_order": 1
+        },
+        "source": "player",
+        "source_player_id": 1,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 1
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "706fe8c7-73af-4498-8750-ca9c92791956",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784044.0247622,
+        "content": {
+          "player_id": 2,
+          "speech": "我是2号玩家，我不跳预言家，1号兄弟我认他是真预，昨晚验3号金水这逻辑没问题。我支持他拿警徽带队，狼人肯定会上来对跳或者搅局，大家别乱投。我是猎人，白天跟着预言家走准没错，出查杀我开枪带人！信我一句，警徽给1号，咱们稳着赢！",
+          "speech_order": 2
+        },
+        "source": "player",
+        "source_player_id": 2,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 2
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "f3e69c86-c786-4772-9f4b-17a9184376bc",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784081.997903,
+        "content": {
+          "player_id": 3,
+          "speech": "我是3号玩家，我想来争一下警徽。前置位1号给我发金水，我感谢他的信任，但作为好人，我不能盲目相信一个跳预言家的牌。警徽对好人太重要了，必须确保在真预言家手里。如果1号是真预，我会支持他带队；但如果他是狼悍跳，警徽流会害了我们。我竞选警长，是因为我能冷静分析发言，带领好人稳扎稳打找出狼人。大家别急着投票，多听后续发言，警徽应该给最可信的人！",
+          "speech_order": 3
+        },
+        "source": "player",
+        "source_player_id": 3,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 3
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "be3100be-40e4-4f7c-b523-6d19fc9b86a3",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784133.0457149,
+        "content": {
+          "player_id": 4,
+          "speech": "我是4号玩家，我也来争一下警徽。前置位1号跳预言家给3号发金水，逻辑上挺合理的，2号猎人兄弟也支持他，这让我更相信1号是真预。3号虽然竞选，但发言有点犹豫，没跳身份，可能是在搅混水。警徽给预言家最安全，我支持1号拿警徽。如果大家投我，我会带队跟着1号走，但为了稳，我建议直接投1号，别让狼人钻空子！",
+          "speech_order": 4
+        },
+        "source": "player",
+        "source_player_id": 4,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 4
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "7453c3bf-6f2b-4c76-bd4d-25f9ed6b6a05",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784159.181536,
+        "content": {
+          "player_id": 5,
+          "speech": "我是5号玩家，我想来争一下警徽。前置位1号跳预言家给3号发金水，但3号反而在质疑，这让我有点怀疑1号的身份；如果1号是真预，3号作为金水不该这么犹豫。2号猎人支持1号，但猎人也可能被骗。作为好人，我能冷静分析发言，帮大家找出狼人。警徽不该盲目给跳预言家的人，多听后续发言再决定。相信我，我会带队稳扎稳打，投我5号！",
+          "speech_order": 5
+        },
+        "source": "player",
+        "source_player_id": 5,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 5
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "40ca3ae6-4960-4a24-8422-20ea6059abf8",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784165.261408,
+        "content": {
+          "player_id": 6,
+          "speech": "我是6号玩家，我也来争一下警徽。前面1号跳预给3号发金水，但3号作为金水却上来质疑，这反常理；5号也看出问题了。我不跳身份，但我能盘逻辑、带节奏。警徽不能随便给，得落在清醒的人手里。我相信自己有这个判断力，投我6号，出错我扛，好人跟我走！",
+          "speech_order": 6
+        },
+        "source": "player",
+        "source_player_id": 6,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 6
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "16f831f0-77b1-48ea-a765-9e10f2e39e6c",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784168.666645,
+        "content": {
+          "player_id": 7,
+          "speech": "我是7号玩家，我跳预言家！昨晚我验了10号，是金水，好人。1号跳预给3号发金水，但3号反质疑，这很反常；4号立刻跟风认预，节奏被带得太快。我作为真预，警徽必须抢下来，今晚验12号追查。警徽在手才能带队清狼，信我，投我7号！",
+          "speech_order": 7
+        },
+        "source": "player",
+        "source_player_id": 7,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 7
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "03faaaa6-f078-49d9-ab2e-a70358f21118",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784210.432307,
+        "content": {
+          "player_id": 8,
+          "speech": "我是8号玩家，我也来争一下警徽。前置位1号和7号都跳预言家，但我觉得局面有点乱，1号给3号发金水，3号反而质疑，这不太对劲；7号验10号金水，发言更干净。我是猎人，有强身份，能带队出狼。警徽该给清醒的人，投我8号，我会仔细盘逻辑，保好人赢！",
+          "speech_order": 8
+        },
+        "source": "player",
+        "source_player_id": 8,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 8
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "688ac13f-ce5b-4e3a-8ce0-dc2ca37a41ba",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784242.0698729,
+        "content": {
+          "player_id": 9,
+          "speech": "我是9号玩家，我也想争一下警徽。前置位1号和7号都跳预言家，但1号给3号发金水，3号作为金水反而质疑，这逻辑有点矛盾；7号验10号金水，发言更直接，我觉得可能更可信。我是村民，没身份，但我会冷静分析每个人的发言，带队稳扎稳打找狼。警徽得给清醒的人，投我9号，我保证带好人走对方向！",
+          "speech_order": 9
+        },
+        "source": "player",
+        "source_player_id": 9,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 9
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "87b31c22-4c38-4ca1-8710-27ac35eb1fe9",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784300.466597,
+        "content": {
+          "player_id": 10,
+          "speech": "我是10号玩家，我来争一下警徽。我是女巫，昨晚救了7号，他是银水。7号给我发金水，这符合逻辑，因为我是好人。前置位1号跳预给3号金水，但3号反质疑，这很可疑；我觉得7号是真预，1号可能是悍跳狼。投我10号，我会带队支持真预，稳扎稳打找狼！",
+          "speech_order": 10
+        },
+        "source": "player",
+        "source_player_id": 10,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 10
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "9d7e7fba-c815-4d42-b091-449d8c138c30",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784305.895419,
+        "content": {
+          "player_id": 12,
+          "speech": "我是12号玩家，我也来争一下警徽。前面7号跳预验我金水，我感谢他发我金水，但有点奇怪——他昨晚救了自己？女巫救人要花解药，7号能活下来说明被救了，可10号说是她救的7号，那7号怎么知道自己验的是我？这逻辑对不上！7号可能是狼悍跳！我不跳身份，但我能盘逻辑，警徽该给清醒的人，投我12号，我带队稳扎稳打出人！",
+          "speech_order": 11
+        },
+        "source": "player",
+        "source_player_id": 12,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 11
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "11bf74c2-634d-4a66-b6d3-b94c72cac5bf",
+        "message_type": "sheriff_election",
+        "round_number": 1,
+        "phase": "sheriff",
+        "timestamp": 1762784540.834371,
+        "content": {
+          "sheriff_id": 1,
+          "candidates": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "message": "1号玩家当选警长"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "c61665ef-6b9c-4fed-84da-09a4b1fa5b9c",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784553.7062469,
+        "content": {
+          "player_id": 2,
+          "speech": "我是2号，警上我表水认1号真预，当时是为了稳住局势。现在回头看，7号跳出来对跳还验10号金水，10号立马跳女巫接银水，这联动太默契了，反而像狼坑做身份。我重新理一下：1号发3号金水，3号质疑合理；但7号说自己验10号，10号直接认银水，信息闭环太快，不像自然局。这轮我倾向出7号，先拆对跳压力。",
+          "speech_order": 1
+        },
+        "source": "player",
+        "source_player_id": 2,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 1
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "84e4e356-a674-4bff-adbb-ea7e0e29ff87",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784622.405714,
+        "content": {
+          "player_id": 3,
+          "speech": "我是3号。2号分析得挺有道理，7号和10号这波联动确实太顺了，像狼队做身份。1号给我发金水，我自知是好人，他验得准，我倾向认1号真预。7号悍跳嫌疑大，但这轮出7号前，还得听听后置位发言，特别是10号女巫的银水逻辑是否站得住。",
+          "speech_order": 2
+        },
+        "source": "player",
+        "source_player_id": 3,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 2
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "af7c0e3d-1698-4d22-a547-654927c0619e",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784664.66095,
+        "content": {
+          "player_id": 4,
+          "speech": "我是4号。前置位2号和3号分析得挺在理，7号和10号这波联动确实太顺了，像狼队做身份。1号警上给3号发金水，逻辑我认，但7号悍跳嫌疑大。这轮出人我倾向跟风出7号，不过还得听听后置位发言，别急着定票。",
+          "speech_order": 3
+        },
+        "source": "player",
+        "source_player_id": 4,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 3
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "9e2bffb7-16ef-49b3-bbd5-1daa31efcb86",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784706.54632,
+        "content": {
+          "player_id": 5,
+          "speech": "我是5号。前置位都在打7号和10号联动，我同意这波配合太默契了，像狼队做身份。1号给3号金水，但3号警上反而质疑，这点我也有点困惑。不过7号悍跳嫌疑更大，信息闭环太快不自然。这轮我倾向出7号，但后置位还有8人没发言，先别锁死票型，多听听再定。",
+          "speech_order": 4
+        },
+        "source": "player",
+        "source_player_id": 5,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 4
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "c95d1d50-c7c4-4ca8-a168-63d5ac44649e",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784711.58036,
+        "content": {
+          "player_id": 6,
+          "speech": "我是6号，警上我竞选是想做身份，但逻辑被12号点破了。现在看，1号给3号发金水，3号反质疑确实反常；7号跳预验10号金水，10号立马跳女巫救7号认银水，联动太顺，像狼坑做身份。我倾向信1号，这轮出7号，先拆对跳压力。",
+          "speech_order": 5
+        },
+        "source": "player",
+        "source_player_id": 6,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 5
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "240e214f-e6ad-46d1-b95c-32d964b08423",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784716.058432,
+        "content": {
+          "player_id": 7,
+          "speech": "我是7号，真预言家，昨晚验10号金水。警上12号质疑我自救逻辑，但女巫救人后会告知被救者，我知道自己被救完全合理。1号悍跳坐实，3号作为金水反质疑太假，这轮必须出1号！",
+          "speech_order": 6
+        },
+        "source": "player",
+        "source_player_id": 7,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 6
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "91173da1-70d2-429f-b831-1035a16482e5",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784765.369619,
+        "content": {
+          "player_id": 8,
+          "speech": "我是8号。前置位分析7号和10号联动太默契，我认同，这像狼队做身份。7号悍跳验10号金水，10号直接跳女巫接银水，信息闭环太快，不自然。1号给3号金水，3号质疑虽有点怪，但可能好人多疑。这轮我倾向出7号拆对跳，但后置位还没发言，先不锁票，多听听。",
+          "speech_order": 7
+        },
+        "source": "player",
+        "source_player_id": 8,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 7
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "379becde-4bc4-4423-8bae-168b27555b7b",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784814.363891,
+        "content": {
+          "player_id": 9,
+          "speech": "我是9号。前置位都点出了7号和10号联动太默契，像狼队做身份。1号给3号金水，3号质疑虽怪，但可能好人多疑；7号悍跳验10号，10号直接银水，信息闭环太快，不自然。我倾向信1号，这轮出7号拆对跳，但后置位还没发言，多听听再定。",
+          "speech_order": 8
+        },
+        "source": "player",
+        "source_player_id": 9,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 8
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "0a5aeb1a-9435-4c79-8c7d-dc0c73c96e02",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784882.641505,
+        "content": {
+          "player_id": 10,
+          "speech": "我是10号，女巫。我昨晚救了7号，他是银水，所以我信他真预。前置位说我们联动太默契，但女巫救人只是职责，不是狼队配合。1号给3号金水，3号反而质疑，这才反常。我坚持站边7号，这轮出1号拆悍跳。",
+          "speech_order": 9
+        },
+        "source": "player",
+        "source_player_id": 10,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 9
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "58aab4ee-af3c-46ec-9adc-e9baa53db7c2",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784887.607968,
+        "content": {
+          "player_id": 11,
+          "speech": "我是11号。7号和10号联动确实太顺，像狼队做身份，银水接得毫无延迟，不像自然局。1号给3号金水，虽有争议但逻辑可接受。我倾向信1号，出7号拆对跳。后置位还有人没发，但我这票先给7号。",
+          "speech_order": 10
+        },
+        "source": "player",
+        "source_player_id": 11,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 10
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "896ba15d-c5fd-44f0-b381-a9a6155d34d3",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784893.241544,
+        "content": {
+          "player_id": 12,
+          "speech": "我是12号。警上我就质疑过7号逻辑漏洞——他验我金水，但女巫救了他，他怎么知道自己活下来？这验人时间线对不上，7号悍跳坐实。1号给3号金水，虽有争议但更合理。我站边1号，这轮出7号拆对跳，后面再看10号银水怎么圆。",
+          "speech_order": 11
+        },
+        "source": "player",
+        "source_player_id": 12,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 11
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "2b3c5b2f-16af-4a15-950a-e3a31eefd004",
+        "message_type": "speech",
+        "round_number": 1,
+        "phase": "day",
+        "timestamp": 1762784901.227865,
+        "content": {
+          "player_id": 1,
+          "speech": "我是1号，真预言家。7号说验我金水？我可是狼人，他验错了！这局还敢对跳，纯属送身份。女巫救他确实形成银水联动，但时间线没问题——我警上就说了验3号金水，逻辑闭环。7号悍跳坐实，这轮必须出他！我归票7号，狼坑不能留。",
+          "speech_order": 12
+        },
+        "source": "player",
+        "source_player_id": 1,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 12
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "47c72050-9ced-4891-ba5d-477566c2794b",
+        "message_type": "death_info",
+        "round_number": 1,
+        "phase": "voting",
+        "timestamp": 1762785257.908511,
+        "content": {
+          "player_id": 7,
+          "player_name": "Player 7",
+          "role_name": "预言家",
+          "votes_received": "12.5",
+          "message": "7号玩家 (Player 7) (预言家) 被投票淘汰（获得12.5票）"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "a52841a6-35cf-4f11-a0f8-c3be29068c0f",
+        "message_type": "vote_result",
+        "round_number": 1,
+        "phase": "voting",
+        "timestamp": 1762785257.908971,
+        "content": {
+          "eliminated_id": 7,
+          "vote_counts": {
+            "7": 12.5
+          },
+          "message": "7号玩家被投票淘汰"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "810459d5-8b48-4da5-884e-c5c05f781904",
+        "message_type": "last_words",
+        "round_number": 1,
+        "phase": "voting",
+        "timestamp": 1762785260.3557062,
+        "content": {
+          "player_id": 7,
+          "player_name": "Player 7",
+          "role_name": "预言家",
+          "last_words": "我是预言家，7号玩家。首夜查验8号为狼人，请好人团结起来，白天出8号。信任逻辑，别让狼队掌控发言。我虽倒下，但真相必须被听见。",
+          "message": "7号玩家 (Player 7) (预言家) 的遗言：\"我是预言家，7号玩家。首夜查验8号为狼人，请好人团结起来，白天出8号。信任逻辑，别让狼队掌控发言。我虽倒下，但真相必须被听见。\""
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "c949094f-9fa3-438b-a03a-0321d64ed7f9",
+        "message_type": "round_start",
+        "round_number": 2,
+        "phase": "round_start",
+        "timestamp": 1762785260.3569221,
+        "content": {
+          "message": "第 2 轮开始"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "89c1ba48-14af-4024-be16-7e315f61f1a3",
+        "message_type": "death_announcement",
+        "round_number": 2,
+        "phase": "night",
+        "timestamp": 1762785372.926451,
+        "content": {
+          "player_ids": [
+            6
+          ],
+          "message": "昨夜，6号玩家 死亡"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "f5b6c7f3-545d-4fa3-9655-df37e5ffb4ed",
+        "message_type": "witch_death_info",
+        "round_number": 2,
+        "phase": "night",
+        "timestamp": 1762785372.926624,
+        "content": {
+          "werewolf_target": 6,
+          "was_saved": false,
+          "message": "狼人攻击了 6号玩家"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "role",
+          "allowed_roles": [
+            "女巫"
+          ]
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "ffd88673-d2b8-4d8a-8f91-15817330c696",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785411.81643,
+        "content": {
+          "player_id": 8,
+          "speech": "我是8号。昨晚6号倒牌，狼刀落在这里，可能6号是好人挡刀。上轮7号出局，但10号女巫还在，如果10号是真女巫，7号可能是真预？这需要后置位验证。我建议多听发言，别急着站边。我是好人，会理性分析。",
+          "speech_order": 1
+        },
+        "source": "player",
+        "source_player_id": 8,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 1
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "4b8be4e7-d904-4521-94e5-fcc557575c7f",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785468.5765738,
+        "content": {
+          "player_id": 9,
+          "speech": "我是9号。听了8号发言，我觉得有道理——如果10号是真女巫，7号是银水，那7号很可能真是预言家被误投了。1号给3号金水，但3号警上反而质疑，这逻辑确实矛盾。我现在对1号身份很怀疑，但后置位还没发言，先别锁边，多听听再定票。好人得冷静分析。",
+          "speech_order": 2
+        },
+        "source": "player",
+        "source_player_id": 9,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 2
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "a4c2d230-511c-40fc-87c1-7a6fb9516390",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785508.100128,
+        "content": {
+          "player_id": 10,
+          "speech": "我是10号，女巫。我昨晚救7号，他是银水，所以我坚持信他真预。前置位8号9号分析得对，1号给3号金水但3号警上反质疑，这逻辑矛盾太大。狼刀落6号，可能是在清好人。这轮我归票1号，拆悍跳稳局势。",
+          "speech_order": 3
+        },
+        "source": "player",
+        "source_player_id": 10,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 3
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "0059e6b7-50cd-49cd-a1b7-5eb01176e5a8",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785516.208674,
+        "content": {
+          "player_id": 11,
+          "speech": "我是11号。8、9、10号都在推1号，但别忘了7号悍跳时全场跟风出1号，结果刀落6号，狼队明显在控节奏。我重新理一遍：1号验3号金水逻辑成立，3号质疑也合理，不能因此定性。现在风向被带偏了，反而让真预躺坑。这轮我反向站边1号，票4号——他警上无脑跟风认预，像在做身份，大概率是狼坑。",
+          "speech_order": 4
+        },
+        "source": "player",
+        "source_player_id": 11,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 4
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "85ebc943-2659-4004-995c-aae74bf42b10",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785521.640495,
+        "content": {
+          "player_id": 12,
+          "speech": "我是12号。7号悍跳逻辑硬伤：验我金水但女巫救他，他怎么知道自己活下来？时间线对不上。10号银水接太快，像做身份。我站边1号预言家，这轮出10号断联动，别让狼队控节奏。",
+          "speech_order": 5
+        },
+        "source": "player",
+        "source_player_id": 12,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 5
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "09c8dde3-8979-4102-ba94-0affd67f0775",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785527.904022,
+        "content": {
+          "player_id": 2,
+          "speech": "我是2号。之前认1号是真预，但现在看7号对跳被全票出，女巫救他形成银水，这联动确实太顺，像狼队做身份。10号接银水太快，逻辑闭环过急，我有点吃不准。目前更倾向信1号，但这轮先听后置位，暂不出1号，我票4号——他警上无脑跟风认预，像在冲锋做身份。",
+          "speech_order": 6
+        },
+        "source": "player",
+        "source_player_id": 2,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 6
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "5dcbda25-4243-46b3-85fa-e5e7f5451c30",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785587.877067,
+        "content": {
+          "player_id": 3,
+          "speech": "我是3号。前置位发言我听了，10号女巫坚持信7号银水，但7号是悍跳狼已被票出，这逻辑根本站不住——如果7号真预，为什么狼刀落6号而不是他？10号这波坚持像在保狼队友。我作为1号金水，自知好人，认1号真预。这轮我归票10号，拆狼队联动。后置位再听听，但风向不能乱。",
+          "speech_order": 7
+        },
+        "source": "player",
+        "source_player_id": 3,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 7
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "f5e65251-f680-4839-9bd4-3e3d7b21f152",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785659.829004,
+        "content": {
+          "player_id": 4,
+          "speech": "我是4号。前置位11号和2号点我警上跟风认预，但我当时是基于1号发3号金水的逻辑支持他，不是无脑跟。现在7号银水被票出，10号女巫还坚持信7号，这确实矛盾。我倾向信1号预言家，但后置位1号和5号还没发言，我需要多听听再定票。我是好人，会冷静分析。",
+          "speech_order": 8
+        },
+        "source": "player",
+        "source_player_id": 4,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 8
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "5fb0eb3c-0302-4bfc-8888-482db12d24a9",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785704.219958,
+        "content": {
+          "player_id": 5,
+          "speech": "我是5号。前置位发言我仔细听了，10号女巫坚持信7号银水，但7号是悍跳狼已被票出，狼刀落6号而不是7号，这逻辑根本站不住——如果7号真预，狼队为什么不刀他？10号这波坚持太像在保狼队友做身份。我作为好人，认1号真预，这轮我归票10号，拆狼队联动。",
+          "speech_order": 9
+        },
+        "source": "player",
+        "source_player_id": 5,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 9
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "83e1ba6c-a91b-44d7-9d3c-78c4868a3721",
+        "message_type": "speech",
+        "round_number": 2,
+        "phase": "day",
+        "timestamp": 1762785709.372839,
+        "content": {
+          "player_id": 1,
+          "speech": "我是1号，真预言家。7号悍跳被全票出，女巫救他形成银水联动，但狼刀落6号不打我，说明我查杀准。3号是我金水，逻辑自洽。10号强行站边7号，像保狼队友，这轮我归票10号，拆狼坑！",
+          "speech_order": 10
+        },
+        "source": "player",
+        "source_player_id": 1,
+        "visibility_rules": {
+          "visibility": "public",
+          "speech_order": 10
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "6793665a-8514-41bf-a305-507c7adafff8",
+        "message_type": "death_info",
+        "round_number": 2,
+        "phase": "voting",
+        "timestamp": 1762786045.240282,
+        "content": {
+          "player_id": 10,
+          "player_name": "Player 10",
+          "role_name": "女巫",
+          "votes_received": "9.5",
+          "message": "10号玩家 (Player 10) (女巫) 被投票淘汰（获得9.5票）"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "055894e9-5807-4424-86ba-b9f81a147141",
+        "message_type": "vote_result",
+        "round_number": 2,
+        "phase": "voting",
+        "timestamp": 1762786045.240814,
+        "content": {
+          "eliminated_id": 10,
+          "vote_counts": {
+            "10": 9.5,
+            "1": 1
+          },
+          "message": "10号玩家被投票淘汰"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "1ce6d54e-abf9-49f9-a43f-e3fcc059b271",
+        "message_type": "last_words",
+        "round_number": 2,
+        "phase": "voting",
+        "timestamp": 1762786067.052781,
+        "content": {
+          "player_id": 10,
+          "player_name": "Player 10",
+          "role_name": "女巫",
+          "last_words": "我是女巫，首夜被杀。狼人刀我，可能想削弱好人。大家仔细听发言，注意4、5、8号玩家，行为可疑。保护好预言家，推进游戏。好人加油！",
+          "message": "10号玩家 (Player 10) (女巫) 的遗言：\"我是女巫，首夜被杀。狼人刀我，可能想削弱好人。大家仔细听发言，注意4、5、8号玩家，行为可疑。保护好预言家，推进游戏。好人加油！\""
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "8148a4f8-bddf-490f-903b-22b9b05eaff9",
+        "message_type": "round_start",
+        "round_number": 3,
+        "phase": "round_start",
+        "timestamp": 1762786067.0538712,
+        "content": {
+          "message": "第 3 轮开始"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      },
+      {
+        "message_id": "c03d3e70-431e-4010-a53d-166338c159e7",
+        "message_type": "death_announcement",
+        "round_number": 3,
+        "phase": "night",
+        "timestamp": 1762786131.560763,
+        "content": {
+          "player_ids": [
+            9
+          ],
+          "message": "昨夜，9号玩家 死亡"
+        },
+        "source": "god",
+        "source_player_id": null,
+        "visibility_rules": {
+          "visibility": "public"
+        },
+        "priority": 2,
+        "metadata": {}
+      }
+    ],
+    "statistics": {
+      "total_messages": 63,
+      "messages_by_type": {
+        "game_start": 1,
+        "role_assignment": 12,
+        "werewolf_discussion": 1,
+        "round_start": 3,
+        "death_announcement": 3,
+        "witch_death_info": 2,
+        "seer_result": 1,
+        "speech": 33,
+        "sheriff_election": 1,
+        "death_info": 2,
+        "vote_result": 2,
+        "last_words": 2
+      },
+      "messages_by_round": {
+        "0": 14,
+        "1": 31,
+        "2": 16,
+        "3": 2
+      },
+      "subscription_count": 12,
+      "total_subscribers": 12,
+      "players_with_subscriptions": 12
+    },
+    "total_messages": 63
+  }
+}

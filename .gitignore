@@ -22,8 +22,10 @@ wheels/
 
 # Virtual environments
 venv/
+*/venv/
 env/
 ENV/
+**/venv/
 
 # IDE
 # .vscode/settings.json 和 .vscode/launch.json 应该被提交（项目配置）
@@ -46,6 +48,7 @@ Thumbs.db
 # Archives
 docs_archive/
 logs/archive/
+replay_analysis/
 
 # Test files with sensitive info
 test_*.py
@@ -55,8 +58,17 @@ test_*.py
 .env
 .env.local
 .env.*.local
-*.env
 config.local.*
 secrets.yaml
 secrets.yml
+*.key
+*.pem
+*.p12
+
+# 但允许 .env.example 模板文件
+!.env.example
+
+# 确保本地配置文件不会被提交
+config.local.py
+local_config.py
 

@@ -6,23 +6,39 @@ import asyncio
 from panda_werewolf.models.player import Player
 from panda_werewolf.core.game_state import GameState
 from panda_werewolf.services.llm_service import WerewolfLLMService
-from panda_werewolf.ai.prompt_builder import PromptBuilder, format_player_id
+from panda_werewolf.ai.prompts import PromptBuilder, format_player_id
 from panda_werewolf.ai.decision_maker import DecisionMaker
+from panda_werewolf.config import get_config
 from panda_common.logger_config import logger
 
 
 class AIPlayer:
     """AI玩家 - 封装玩家和AI能力的结合"""
     
-    def __init__(self, player: Player):
+    def __init__(self, player: Player, memory):
+        """
+        初始化AI玩家
+        
+        Args:
+            player: 玩家对象
+            memory: PlayerMemory对象（必需）
+        """
         self.player = player
         # 为每个玩家分配不同的API key
         self.llm_service = WerewolfLLMService(player_id=player.player_id)
-        self.memory = {
-            "suspicious_list": [],  # 怀疑列表
-            "trusted_list": [],     # 信任列表
-            "night_info": {}        # 夜晚获得的信息
-        }
+        
+        # 从配置加载 temperature 参数
+        config = get_config()
+        self.temp_speech = config.game.ai_temperature_speech
+        self.temp_night_action = config.game.ai_temperature_night_action
+        self.temp_voting = config.game.ai_temperature_voting
+        self.temp_critical = config.game.ai_temperature_critical
+        self.temp_general = config.game.ai_temperature_general
+        
+        # 使用新的记忆系统
+        if memory is None:
+            raise ValueError("memory 参数不能为 None，必须提供 PlayerMemory 对象")
+        self.player_memory = memory
     
     async def generate_speech(self, game_state: GameState, 
                             speech_order: int,
@@ -44,7 +60,7 @@ class AIPlayer:
             )
             
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.8)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_speech)
             
             # 清理响应（移除可能的前缀）
             speech = response.strip()
@@ -79,7 +95,7 @@ class AIPlayer:
             )
             
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.6)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_night_action)
             
             target_id = DecisionMaker.parse_night_action(
                 response, game_state, action_type
@@ -126,7 +142,7 @@ class AIPlayer:
             )
             
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.8)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_speech)
             
             discussion = response.strip()
             
@@ -136,16 +152,29 @@ class AIPlayer:
             
             # ⚠️ 重要：优先查找明确的建议模式，避免误提取讨论中提到的其他玩家号码
             
-            # 1. 先检查是否有明确的"自刀"表述
-            self_attack_keywords = ["自刀", "刀自己", f"刀{self.player.player_id}号", f"攻击自己", f"攻击{self.player.player_id}号"]
-            is_self_attack = any(keyword in discussion for keyword in self_attack_keywords)
+            # ⚠️ 修复：不再使用简单的关键词检查，因为"避免自刀"这样的否定表述会被误判
+            # 改为：先检查是否有明确的"建议自刀"表述（不含数字），然后用正则表达式提取具体目标
             
-            if is_self_attack:
-                # 明确的自刀表述，允许自刀
+            # 0. 先检查是否有明确的"建议自刀"表述（不带玩家编号）
+            self_attack_direct_patterns = [
+                r'(?:建议|我建议|提议|我提议).*?自刀',
+                r'(?:建议|我建议|提议|我提议).*?[刀攻击].*?自己',
+            ]
+            negative_patterns = [
+                r'(?:避免|不要|不能|禁止|别).*?自刀',
+                r'(?:避免|不要|不能|禁止|别).*?[刀攻击].*?自己',
+            ]
+            
+            has_self_attack_intent = any(re.search(p, discussion) for p in self_attack_direct_patterns)
+            has_negative = any(re.search(p, discussion) for p in negative_patterns)
+            
+            if has_self_attack_intent and not has_negative:
+                # 明确的自刀意图，且没有否定表述
                 target_id = self.player.player_id
-                logger.info(f"{self.player.get_display_name()} 在讨论中建议自刀（战术）")
-            else:
-                # 2. 优先查找明确的建议模式："建议刀X号"、"我建议刀X号"、"建议攻击X号"等
+                logger.info(f"{self.player.get_display_name()} 在讨论中明确建议自刀（从关键词提取）")
+            
+            # 1. 如果不是自刀，查找明确的建议模式："建议刀X号"、"我建议刀X号"、"建议攻击X号"等
+            if target_id is None:
                 suggestion_patterns = [
                     r'(?:建议|我建议|提议|我提议).*?[刀攻击]\s*(\d+)[号]',
                     r'[刀攻击]\s*(\d+)[号玩家]',
@@ -156,11 +185,35 @@ class AIPlayer:
                     match = re.search(pattern, discussion)
                     if match:
                         potential_id = int(match.group(1))
-                        # 如果是自己，需要检查是否是自刀
+                        
+                        # ⚠️ 修复：只有在明确的自刀上下文中，才认为是自刀
+                        # 检查是否是自刀意图（排除"避免自刀"等否定表述）
                         if potential_id == self.player.player_id:
-                            target_id = self.player.player_id
-                            logger.info(f"{self.player.get_display_name()} 在讨论中建议自刀（从建议模式提取）")
-                            break
+                            # 检查是否是明确的自刀建议（不是否定表述）
+                            self_attack_patterns = [
+                                rf'(?:建议|我建议|提议|我提议).*?[刀攻击].*?{self.player.player_id}[号]',
+                                rf'[刀攻击].*?自己',
+                                rf'自刀'
+                            ]
+                            # 检查否定表述
+                            negative_patterns_detailed = [
+                                rf'(?:避免|不要|不能|禁止|别).*?[自]?刀.*?{self.player.player_id}[号]?',
+                                rf'(?:避免|不要|不能|禁止|别).*?自刀'
+                            ]
+                            
+                            has_negative_detailed = any(re.search(p, discussion) for p in negative_patterns_detailed)
+                            has_positive = any(re.search(p, discussion) for p in self_attack_patterns)
+                            
+                            if not has_negative_detailed and has_positive:
+                                # 明确的自刀意图，且没有否定表述
+                                target_id = self.player.player_id
+                                logger.info(f"{self.player.get_display_name()} 在讨论中建议自刀（从建议模式提取）")
+                                break
+                            elif has_negative_detailed:
+                                # 有否定表述（如"避免自刀"），跳过
+                                logger.info(f"{self.player.get_display_name()} 讨论中提到自己但是否定表述（如'避免自刀'），跳过")
+                                continue
+                        
                         # 验证：必须是存活的好人
                         target = next((p for p in game_state.alive_players 
                                       if p.player_id == potential_id and 
@@ -169,46 +222,36 @@ class AIPlayer:
                             target_id = potential_id
                             logger.info(f"{self.player.get_display_name()} 在讨论中建议攻击 {format_player_id(potential_id)}（从建议模式提取）")
                             break
-                
-                # 3. 如果上面的模式都没找到，尝试查找"X号玩家"模式（但要更谨慎）
-                if target_id is None:
-                    # 查找所有"X号玩家"或"X号"的模式
-                    matches = re.findall(r'(\d+)[号玩家]|Player\s*(\d+)', discussion)
-                    if matches:
-                        # 优先查找在"建议"、"刀"、"攻击"等关键词附近的数字
-                        for match in matches:
-                            potential_id = int(match[0] or match[1])
-                            
-                            # 检查这个数字是否在建议关键词附近（前后20个字符内）
-                            pattern_near_keywords = rf'.{{0,20}}(?:建议|提议|刀|攻击).*?{potential_id}[号]|{potential_id}[号].*?.{{0,20}}(?:建议|提议|刀|攻击)'
-                            if re.search(pattern_near_keywords, discussion):
-                                # 如果是自己，且明确提到建议，则认为是自刀
-                                if potential_id == self.player.player_id:
+            
+            # 2. 如果上面的模式都没找到，尝试查找"X号玩家"模式（但要更谨慎）
+            if target_id is None:
+                # 查找所有"X号玩家"或"X号"的模式
+                matches = re.findall(r'(\d+)[号玩家]|Player\s*(\d+)', discussion)
+                if matches:
+                    # 优先查找在"建议"、"刀"、"攻击"等关键词附近的数字
+                    for match in matches:
+                        potential_id = int(match[0] or match[1])
+                        
+                        # 检查这个数字是否在建议关键词附近（前后20个字符内）
+                        pattern_near_keywords = rf'.{{0,20}}(?:建议|提议|刀|攻击).*?{potential_id}[号]|{potential_id}[号].*?.{{0,20}}(?:建议|提议|刀|攻击)'
+                        if re.search(pattern_near_keywords, discussion):
+                            # ⚠️ 修复：如果是自己，需要检查是否有否定表述
+                            if potential_id == self.player.player_id:
+                                # 检查否定表述
+                                negative_patterns = [
+                                    rf'(?:避免|不要|不能|禁止|别).*?[自]?刀.*?{self.player.player_id}[号]?',
+                                    rf'(?:避免|不要|不能|禁止|别).*?自刀'
+                                ]
+                                has_negative = any(re.search(p, discussion) for p in negative_patterns)
+                                
+                                if not has_negative:
                                     target_id = self.player.player_id
                                     logger.info(f"{self.player.get_display_name()} 在讨论中建议自刀（从关键词附近提取）")
                                     break
-                                # 验证：必须是存活的好人
-                                target = next((p for p in game_state.alive_players 
-                                              if p.player_id == potential_id and 
-                                              p.role.team.value == "good"), None)
-                                if target:
-                                    target_id = potential_id
-                                    logger.info(f"{self.player.get_display_name()} 在讨论中建议攻击 {format_player_id(potential_id)}（从关键词附近提取）")
-                                    break
-                    
-                    # 4. 如果还是没找到，尝试查找所有数字，但排除明显的非目标数字
-                    if target_id is None and matches:
-                        for match in matches:
-                            potential_id = int(match[0] or match[1])
-                            
-                            # 排除自己（除非明确说是自刀）
-                            if potential_id == self.player.player_id:
-                                # 检查是否在讨论中明确提到要刀自己
-                                if re.search(rf'(?:建议|提议).*?(?:刀|攻击).*?{self.player.player_id}[号]', discussion):
-                                    target_id = self.player.player_id
-                                    logger.info(f"{self.player.get_display_name()} 在讨论中建议自刀（从所有数字中提取）")
-                                    break
-                                continue  # 跳过自己，除非明确说是自刀
+                                else:
+                                    # 有否定表述，跳过
+                                    logger.info(f"{self.player.get_display_name()} 讨论中提到自己但有否定表述，跳过")
+                                    continue
                             
                             # 验证：必须是存活的好人
                             target = next((p for p in game_state.alive_players 
@@ -216,8 +259,38 @@ class AIPlayer:
                                           p.role.team.value == "good"), None)
                             if target:
                                 target_id = potential_id
-                                logger.info(f"{self.player.get_display_name()} 在讨论中建议攻击 {format_player_id(potential_id)}（从所有数字中提取，可能存在误匹配）")
+                                logger.info(f"{self.player.get_display_name()} 在讨论中建议攻击 {format_player_id(potential_id)}（从关键词附近提取）")
                                 break
+                
+                # 3. 如果还是没找到，尝试查找所有数字，但排除明显的非目标数字
+                if target_id is None and matches:
+                    for match in matches:
+                        potential_id = int(match[0] or match[1])
+                        
+                        # 排除自己（除非明确说是自刀且没有否定表述）
+                        if potential_id == self.player.player_id:
+                            # 检查是否在讨论中明确提到要刀自己，且没有否定表述
+                            positive_match = re.search(rf'(?:建议|提议).*?(?:刀|攻击).*?{self.player.player_id}[号]', discussion)
+                            negative_patterns = [
+                                rf'(?:避免|不要|不能|禁止|别).*?[自]?刀.*?{self.player.player_id}[号]?',
+                                rf'(?:避免|不要|不能|禁止|别).*?自刀'
+                            ]
+                            has_negative = any(re.search(p, discussion) for p in negative_patterns)
+                            
+                            if positive_match and not has_negative:
+                                target_id = self.player.player_id
+                                logger.info(f"{self.player.get_display_name()} 在讨论中建议自刀（从所有数字中提取）")
+                                break
+                            continue  # 跳过自己，除非明确说是自刀
+                        
+                        # 验证：必须是存活的好人
+                        target = next((p for p in game_state.alive_players 
+                                      if p.player_id == potential_id and 
+                                      p.role.team.value == "good"), None)
+                        if target:
+                            target_id = potential_id
+                            logger.info(f"{self.player.get_display_name()} 在讨论中建议攻击 {format_player_id(potential_id)}（从所有数字中提取，可能存在误匹配）")
+                            break
             
             # 如果没有找到明确的玩家ID，尝试用JSON解析（如果AI返回了JSON）
             if target_id is None:
@@ -322,7 +395,7 @@ class AIPlayer:
                                 self.player, game_state, discussion_history, discussion_suggestions
                             )
                             messages = [{"role": "user", "content": prompt}]
-                            response = await self.llm_service.generate_text(messages, temperature=0.4)
+                            response = await self.llm_service.generate_text(messages, temperature=self.temp_critical)
                             
                             ai_target_id = DecisionMaker.parse_night_action(response, game_state, "attack")
                             
@@ -359,7 +432,7 @@ class AIPlayer:
                 self.player, game_state, discussion_history, discussion_suggestions
             )
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.4)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_critical)
             
             target_id = DecisionMaker.parse_night_action(response, game_state, "attack")
             
@@ -419,7 +492,7 @@ class AIPlayer:
             prompt = PromptBuilder.build_vote_prompt(self.player, game_state)
             
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.6)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_voting)
             
             target_id = DecisionMaker.parse_vote(response, game_state)
             
@@ -468,10 +541,23 @@ class AIPlayer:
             
             if target_id is None:
                 # 如果解析失败，使用怀疑列表或随机选择
-                if self.memory["suspicious_list"]:
+                suspicious_list = []
+                # 使用新的记忆系统：从 suspicions 字典中获取怀疑列表
+                # 按怀疑等级排序，优先选择怀疑等级高的
+                suspicions = self.player_memory.memory.get("suspicions", {})
+                if suspicions:
+                    # 按怀疑等级降序排序
+                    sorted_suspicions = sorted(
+                        suspicions.items(),
+                        key=lambda x: x[1].get("level", 0),
+                        reverse=True
+                    )
+                    suspicious_list = [player_id for player_id, _ in sorted_suspicions]
+                
+                if suspicious_list:
                     # 从怀疑列表中选择
                     suspicious = [p for p in game_state.alive_players 
-                                 if p.player_id in self.memory["suspicious_list"]]
+                                 if p.player_id in suspicious_list]
                     if suspicious:
                         target_id = suspicious[0].player_id
                 
@@ -517,17 +603,15 @@ class AIPlayer:
             是否竞选警长
         """
         try:
-            # 先检查已有多少候选人
-            existing_candidates = len([e for e in game_state.game_history 
-                                      if e.event_type == "sheriff_candidate" 
-                                      and e.round_number == game_state.round_number])
+            # ⚠️ 重要：上警是同时决策的，玩家在决策时不知道其他玩家是否已经上警
+            # 所以不传递 existing_candidates 给 prompt，避免违反游戏规则
             
             prompt = PromptBuilder.build_sheriff_candidacy_prompt(
-                self.player, game_state, existing_candidates
+                self.player, game_state, self.player_memory
             )
             messages = [{"role": "user", "content": prompt}]
-            # 降低temperature，让AI更理性地做决策
-            response = await self.llm_service.generate_text(messages, temperature=0.4)
+            # 使用关键决策场景的 temperature，让AI更理性地做决策
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_critical)
             
             # 解析响应：更严格地解析"是"或"否"
             response_lower = response.lower().strip()
@@ -610,7 +694,7 @@ class AIPlayer:
         try:
             prompt = PromptBuilder.build_sheriff_vote_prompt(self.player, game_state, candidates)
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.6)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_voting)
             
             # 解析投票目标
             target_id = DecisionMaker.parse_vote(response, game_state)
@@ -627,7 +711,8 @@ class AIPlayer:
     
     async def make_witch_action(self, game_state: GameState,
                                attacked_target_id: Optional[int],
-                               has_antidote: bool, has_poison: bool) -> Optional[Dict[str, Any]]:
+                               has_antidote: bool, has_poison: bool,
+                               can_save_self: bool = True) -> Optional[Dict[str, Any]]:
         """
         女巫行动决策（救人/毒人）
         
@@ -636,6 +721,7 @@ class AIPlayer:
             attacked_target_id: 被攻击的目标ID
             has_antidote: 是否还有解药
             has_poison: 是否还有毒药
+            can_save_self: 是否可以自救（首夜可以，之后不可）
         
         Returns:
             行动决策 {"action_type": "save"/"poison"/"none", "target_id": ...}
@@ -643,11 +729,11 @@ class AIPlayer:
         try:
             prompt = PromptBuilder.build_witch_action_prompt(
                 self.player, game_state, attacked_target_id, 
-                has_antidote, has_poison
+                has_antidote, has_poison, can_save_self
             )
             
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.6)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_voting)
             
             # 解析响应
             decision = DecisionMaker.parse_json_response(response)
@@ -690,7 +776,7 @@ class AIPlayer:
         try:
             prompt = PromptBuilder.build_hunter_shot_prompt(self.player, game_state)
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.6)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_voting)
             
             decision = DecisionMaker.parse_json_response(response)
             if decision:
@@ -732,10 +818,10 @@ class AIPlayer:
         """
         try:
             prompt = PromptBuilder.build_sheriff_campaign_speech_prompt(
-                self.player, game_state, candidates
+                self.player, game_state, candidates, self.player_memory
             )
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.7)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_general)
             
             speech = response.strip()
             # 不在生成时截断发言，完整保存（AI应自主控制发言长度在500字以内）
@@ -766,7 +852,7 @@ class AIPlayer:
                 self.player, game_state, candidates
             )
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.6)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_voting)
             
             # 解析响应（判断是否包含"退水"、"退出"等关键词）
             response_lower = response.lower()
@@ -799,7 +885,7 @@ class AIPlayer:
                 self.player, game_state, alive_players, deaths
             )
             messages = [{"role": "user", "content": prompt}]
-            response = await self.llm_service.generate_text(messages, temperature=0.7)
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_general)
             
             # 解析响应
             decision = DecisionMaker.parse_speech_order_decision(response)
@@ -813,5 +899,65 @@ class AIPlayer:
                 "direction": "clockwise",
                 "reason": "默认设置（决策失败）"
             }
+
+    async def make_wolf_king_shot(self, game_state: GameState) -> Optional[int]:
+        """
+        狼王开枪决策
+        
+        规则：
+        - 被投票放逐或被猎人开枪时可开枪
+        - 被女巫毒杀不能开枪
+        - 自爆不能开枪
+        
+        Args:
+            game_state: 游戏状态
+        
+        Returns:
+            开枪目标玩家ID，如果无法开枪返回None
+        """
+        # 如果被女巫毒死或自爆，不能开枪
+        if self.player.was_poisoned:
+            logger.info(f"Player {self.player.player_id} (狼王) 被女巫毒死，无法开枪")
+            return None
+        
+        if self.player.is_suicide:
+            logger.info(f"Player {self.player.player_id} (狼王) 自爆，无法开枪")
+            return None
+        
+        try:
+            prompt = PromptBuilder.build_wolf_king_shot_prompt(self.player, game_state)
+            messages = [{"role": "user", "content": prompt}]
+            response = await self.llm_service.generate_text(messages, temperature=self.temp_voting)
+            
+            decision = DecisionMaker.parse_json_response(response)
+            if decision:
+                target_id = decision.get("target_id")
+                if target_id:
+                    # 验证目标是否有效
+                    if any(p.player_id == target_id and p.alive 
+                          for p in game_state.alive_players):
+                        logger.info(f"狼王 {format_player_id(self.player.player_id)} 决定开枪射击 {format_player_id(target_id)}")
+                        return target_id
+            
+            # Fallback: 随机选择一个好人
+            good_players = [p for p in game_state.alive_players 
+                           if p.role.team.value == "good"]
+            if good_players:
+                import random
+                target = random.choice(good_players)
+                logger.info(f"狼王 {format_player_id(self.player.player_id)} 随机选择开枪目标 {format_player_id(target.player_id)}")
+                return target.player_id
+            
+            return None
+        
+        except Exception as e:
+            logger.error(f"Player {self.player.player_id} (狼王) 开枪决策失败: {str(e)}")
+            # Fallback: 随机选择一个好人
+            good_players = [p for p in game_state.alive_players 
+                           if p.role.team.value == "good"]
+            if good_players:
+                import random
+                return random.choice(good_players).player_id
+            return None
 
 

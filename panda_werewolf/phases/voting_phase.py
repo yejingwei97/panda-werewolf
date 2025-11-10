@@ -16,9 +16,10 @@ def format_player_id(player_id: int) -> str:
 class VotingPhase:
     """投票阶段"""
     
-    def __init__(self, game_state: GameState, ai_players: Dict[int, AIPlayer]):
+    def __init__(self, game_state: GameState, ai_players: Dict[int, AIPlayer], info_manager=None):
         self.game_state = game_state
         self.ai_players = ai_players
+        self.info_manager = info_manager
     
     async def execute(self) -> Optional[Dict[str, Any]]:
         """
@@ -100,8 +101,9 @@ class VotingPhase:
             is_idiot = eliminated.role.name == "白痴"
             
             if is_idiot and not eliminated.idiot_revealed:
-                # 白痴发动技能：不死亡，但失去投票权和发言权
+                # 白痴发动技能：翻牌免死，失去投票权但保留发言权
                 eliminated.idiot_revealed = True
+                eliminated.idiot_can_speak = True  # 保留发言权
                 # 注意：alive仍然为True，但失去了投票权（需要在投票时过滤）
                 max_votes_display = f"{max_votes}" if isinstance(max_votes, int) else f"{max_votes:.1f}"
                 event = GameEvent(
@@ -109,11 +111,18 @@ class VotingPhase:
                     round_number=self.game_state.round_number,
                     phase="voting",
                     player_id=eliminated_id,
-                    content=f"白痴被投票淘汰（获得{max_votes_display}票），但发动技能不死，失去投票权和发言权"
+                    content=f"白痴被投票淘汰（获得{max_votes_display}票），翻牌免死，失去投票权但保留发言权"
                 )
                 self.game_state.add_event(event)
-                logger.info(f"白痴 {format_player_id(eliminated_id)} 被投票淘汰但发动技能不死，失去投票权和发言权")
-                # 白痴被投票后，不死亡但失去投票权和发言权，本轮投票结束，返回特殊结果
+                logger.info(f"白痴 {format_player_id(eliminated_id)} 被投票淘汰但翻牌免死，失去投票权但保留发言权")
+                
+                # 通过消息总线分发白痴翻牌事件
+                if self.info_manager:
+                    self.info_manager.god_role.announce_idiot_revealed(
+                        eliminated_id, self.game_state.round_number
+                    )
+                
+                # 白痴被投票后，不死亡但失去投票权，本轮投票结束，返回特殊结果
                 return {
                     "eliminated_id": None,  # 没有人被淘汰
                     "idiot_revealed": eliminated_id,  # 白痴被投票但未死亡
@@ -137,19 +146,37 @@ class VotingPhase:
             )
             self.game_state.add_event(event)
             
+            # 广播死亡信息给所有玩家（公共信息）
+            if self.info_manager:
+                self.info_manager.god_role.announce_death_info(
+                    player_id=eliminated_id,
+                    player_name=eliminated.name,
+                    role_name=eliminated.role.name,
+                    votes_received=max_votes_display,
+                    round_number=self.game_state.round_number
+                )
+            
             # 如果警长死亡，移交警徽
             if was_sheriff:
                 await self._transfer_sheriff_badge(eliminated, "voting")
             
-            # 如果是猎人，检查是否可以开枪（白痴已经处理过，不会到这里）
+            # 处理特殊技能：猎人开枪、狼王开枪
             hunter_shot_target = None
-            if eliminated.role.name == "猎人" and not eliminated.was_poisoned:
+            wolf_king_shot_target = None
+            
+            # 猎人：被投票放逐或夜间被狼人击杀可开枪（被女巫毒杀不能开枪）
+            if eliminated.role.name == "猎人" and not eliminated.was_poisoned and not eliminated.hunter_shot_used:
                 ai_player = self.ai_players[eliminated.player_id]
                 shot_target = await ai_player.make_hunter_shot(self.game_state)
                 if shot_target:
                     shot_player = next((p for p in self.game_state.players 
                                       if p.player_id == shot_target and p.alive), None)
                     if shot_player:
+                        # 标记猎人已开枪
+                        eliminated.hunter_shot_used = True
+                        
+                        # 检查是否射中狼王（可能触发连锁开枪）
+                        is_shooting_wolf_king = shot_player.role.name == "狼王"
                         shot_player.kill()
                         hunter_shot_target = shot_target
                         
@@ -162,17 +189,89 @@ class VotingPhase:
                         )
                         self.game_state.add_event(shot_event)
                         logger.info(f"猎人 {format_player_id(eliminated_id)} 开枪带走了 {format_player_id(shot_target)}")
+                        
+                        # 通过消息总线分发猎人开枪事件
+                        if self.info_manager:
+                            self.info_manager.god_role.announce_hunter_shot(
+                                eliminated_id, shot_target, self.game_state.round_number
+                            )
+                        
+                        # 如果射中狼王，狼王可以开枪
+                        if is_shooting_wolf_king and not shot_player.was_poisoned and not shot_player.wolf_king_shot_used:
+                            wolf_king_shot_target = await self._wolf_king_shot(shot_player)
+            
+            # 狼王：被投票放逐或被猎人开枪可开枪（被女巫毒杀不能开枪，自爆不能开枪）
+            elif eliminated.role.name == "狼王" and not eliminated.was_poisoned and not eliminated.wolf_king_shot_used and not eliminated.is_suicide:
+                wolf_king_shot_target = await self._wolf_king_shot(eliminated)
             
             result = {
                 "eliminated_id": eliminated_id,
                 "eliminated_name": eliminated.name,
                 "vote_counts": vote_counts,
                 "votes": votes,
-                "hunter_shot": hunter_shot_target
+                "hunter_shot": hunter_shot_target,
+                "wolf_king_shot": wolf_king_shot_target
             }
             
             logger.info(f"投票结果：{format_player_id(eliminated_id)} ({eliminated.name}) 被投票淘汰（获得 {max_votes_display} 票）")
+            
+            # 使用信息管理系统分发投票结果
+            if self.info_manager:
+                self.info_manager.god_role.announce_vote_result(
+                    eliminated_id=eliminated_id,
+                    vote_counts=vote_counts,
+                    round_number=self.game_state.round_number
+                )
+            
             return result
+        
+        # 使用信息管理系统分发投票结果（平票无人淘汰）
+        if self.info_manager:
+            self.info_manager.god_role.announce_vote_result(
+                eliminated_id=None,
+                vote_counts=vote_counts,
+                round_number=self.game_state.round_number
+            )
+        
+        return None
+    
+    async def _wolf_king_shot(self, wolf_king: Player) -> Optional[int]:
+        """
+        狼王开枪
+        
+        Args:
+            wolf_king: 狼王玩家
+        
+        Returns:
+            被射杀的玩家ID，如果没有射杀则返回None
+        """
+        ai_player = self.ai_players[wolf_king.player_id]
+        shot_target = await ai_player.make_wolf_king_shot(self.game_state)
+        
+        if shot_target:
+            shot_player = next((p for p in self.game_state.players 
+                              if p.player_id == shot_target and p.alive), None)
+            if shot_player:
+                wolf_king.wolf_king_shot_used = True
+                shot_player.kill()
+                
+                shot_event = GameEvent(
+                    event_type="wolf_king_shot",
+                    round_number=self.game_state.round_number,
+                    phase="voting",
+                    player_id=wolf_king.player_id,
+                    content=f"开枪带走了 {format_player_id(shot_target)}"
+                )
+                self.game_state.add_event(shot_event)
+                logger.info(f"狼王 {format_player_id(wolf_king.player_id)} 开枪带走了 {format_player_id(shot_target)}")
+                
+                # 通过消息总线分发狼王开枪事件
+                if self.info_manager:
+                    self.info_manager.god_role.announce_wolf_king_shot(
+                        wolf_king.player_id, shot_target, self.game_state.round_number
+                    )
+                
+                return shot_target
         
         return None
     

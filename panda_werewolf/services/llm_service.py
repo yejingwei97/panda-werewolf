@@ -1,27 +1,37 @@
 """
-LLM服务封装 - 支持千问模型
+LLM服务封装 - 支持多种模型
 """
 import asyncio
 from typing import List, Dict, Any
-from panda_werewolf.services.qianwen_service import QianwenService, APIKeyManager
+from panda_werewolf.services.base_llm_service import BaseLLMService
+from panda_werewolf.services.model_manager import get_model_manager
+from panda_common.logger_config import logger
 
 
 class WerewolfLLMService:
-    """狼人杀游戏专用的LLM服务"""
+    """
+    狼人杀游戏专用的LLM服务
+    
+    支持多种模型：千问、DeepSeek、DeepSeek-Reasoner 等
+    """
     
     def __init__(self, player_id: int = None):
         """
         初始化LLM服务
         
         Args:
-            player_id: 玩家ID，用于分配不同的API key
+            player_id: 玩家ID，用于分配不同的模型
         """
-        if player_id:
-            key_index = APIKeyManager.get_key_for_player(player_id)
-            self.llm_service = QianwenService(api_key_index=key_index)
-        else:
-            # 默认使用第一个key
-            self.llm_service = QianwenService(api_key_index=0)
+        self.player_id = player_id
+        
+        # 使用模型管理器创建服务
+        model_manager = get_model_manager()
+        self.llm_service: BaseLLMService = model_manager.create_service(player_id)
+        logger.info(
+            f"玩家 {player_id} 使用模型: "
+            f"{self.llm_service.get_provider_name()} / "
+            f"{self.llm_service.get_model_name()}"
+        )
     
     async def generate_text(self, messages: List[Dict[str, str]], 
                            temperature: float = 0.7, max_tokens: int = 1000) -> str:
@@ -35,8 +45,10 @@ class WerewolfLLMService:
         
         Returns:
             生成的文本
+        
+        Raises:
+            Exception: 如果API调用失败，直接抛出异常
         """
-        # 直接使用千问服务
         response = await self.llm_service.chat_completion(
             messages, 
             temperature=temperature, 

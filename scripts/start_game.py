@@ -115,11 +115,13 @@ def main():
             logger.addHandler(handler)
         
         async def run():
+            from panda_werewolf.config import get_config
+            config = get_config()
             print("\n" + "=" * 60)
             print("AI狼人杀游戏 - 使用千问模型")
             print("=" * 60)
             print()
-            engine = GameEngine(num_players=12)
+            engine = GameEngine(num_players=config.game.default_num_players)
             result = await engine.run_game()
             print("\n" + "=" * 60)
             print("游戏结束！")

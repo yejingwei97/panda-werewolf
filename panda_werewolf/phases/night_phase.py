@@ -5,6 +5,7 @@ from typing import List, Dict, Any
 from panda_werewolf.models.player import Player
 from panda_werewolf.core.game_state import GameState, GameEvent
 from panda_werewolf.ai.ai_player import AIPlayer
+from panda_werewolf.ai.prompts import PromptBuilder
 from panda_common.logger_config import logger
 
 
@@ -16,9 +17,18 @@ def format_player_id(player_id: int) -> str:
 class NightPhase:
     """夜晚阶段"""
     
-    def __init__(self, game_state: GameState, ai_players: Dict[int, AIPlayer]):
+    def __init__(self, game_state: GameState, ai_players: Dict[int, AIPlayer], info_manager=None):
+        """
+        初始化夜晚阶段
+        
+        Args:
+            game_state: 游戏状态
+            ai_players: AI玩家字典
+            info_manager: 信息管理器（可选，用于新的信息系统）
+        """
         self.game_state = game_state
         self.ai_players = ai_players
+        self.info_manager = info_manager
     
     async def execute(self) -> Dict[str, Any]:
         """
@@ -55,6 +65,17 @@ class NightPhase:
                 ai_player = self.ai_players[werewolf.player_id]
                 # 前面的狼人已经发言，可以传递给后面的狼人
                 previous_discussions = all_discussions.copy() if all_discussions else None
+                
+                # 打印第一个和第二个狼人的prompt（仅用于排查问题）
+                if idx < 2:
+                    prompt = PromptBuilder.build_night_action_prompt(
+                        werewolf, self.game_state, "werewolf_discussion",
+                        discussion_round=1,
+                        previous_discussions=previous_discussions,
+                        discussion_order=idx + 1,
+                        total_werewolves=len(sorted_werewolves)
+                    )
+                    logger.info(f"\n{'='*80}\n[DEBUG] 第{self.game_state.round_number}轮夜晚 - 狼人讨论第{idx + 1}个发言 ({format_player_id(werewolf.player_id)}) 的Prompt:\n{'='*80}\n{prompt}\n{'='*80}\n")
                 
                 target_id, discussion = await ai_player.make_werewolf_discussion(
                     self.game_state,
@@ -123,7 +144,7 @@ class NightPhase:
                 max_votes = max(werewolf_votes.values())
                 most_voted_targets = [tid for tid, votes in werewolf_votes.items() if votes == max_votes]
                 
-                # 如果投票结果中有讨论共识的目标，优先选择
+                # ⚠️ 重要：优先考虑讨论共识，确保最终决策与讨论一致
                 if consensus_targets:
                     # 检查投票结果中是否有共识目标
                     voted_consensus = [tid for tid in most_voted_targets if tid in consensus_targets]
@@ -131,13 +152,24 @@ class NightPhase:
                         attack_target_id = voted_consensus[0]
                         logger.info(f"选择讨论共识目标：{format_player_id(attack_target_id)}")
                     else:
-                        # 如果没有投票给共识目标，但讨论中有共识，优先考虑共识
+                        # ⚠️ 关键修复：如果没有投票给共识目标，但讨论中有明确共识，强制采用讨论共识
+                        # 这确保最终决策与讨论内容一致，避免自刀等与讨论矛盾的情况
                         if len(consensus_targets) == 1:
                             attack_target_id = consensus_targets[0]
-                            logger.info(f"讨论中有明确共识，采用讨论建议：{format_player_id(attack_target_id)}（投票：{most_voted_targets}）")
+                            logger.warning(
+                                f"⚠️ 讨论中有明确共识（{format_player_id(consensus_targets[0])}），"
+                                f"但投票结果不一致（投票：{most_voted_targets}），"
+                                f"强制采用讨论共识：{format_player_id(attack_target_id)}"
+                            )
                         else:
-                            # 多个共识目标，使用投票结果
-                            attack_target_id = most_voted_targets[0]
+                            # 多个共识目标，优先选择被最多人建议的共识目标
+                            max_consensus_count = max(
+                                discussion_suggestions.get(tid, 0) for tid in consensus_targets
+                            )
+                            best_consensus = [tid for tid in consensus_targets 
+                                            if discussion_suggestions.get(tid, 0) == max_consensus_count]
+                            attack_target_id = best_consensus[0]
+                            logger.info(f"多个共识目标，选择被最多人建议的：{format_player_id(attack_target_id)}")
                 else:
                     # 没有讨论共识，使用投票结果
                     attack_target_id = most_voted_targets[0]
@@ -208,13 +240,22 @@ class NightPhase:
         if seers:
             seer = seers[0]
             ai_player = self.ai_players[seer.player_id]
+            # 打印预言家查验的prompt（仅用于排查问题）
+            prompt = PromptBuilder.build_night_action_prompt(seer, self.game_state, "check")
+            logger.info(f"\n{'='*80}\n[DEBUG] 第{self.game_state.round_number}轮夜晚 - 预言家 ({format_player_id(seer.player_id)}) 查验Prompt:\n{'='*80}\n{prompt}\n{'='*80}\n")
             target_id = await ai_player.make_night_action(self.game_state, "check")
             
             if target_id:
                 target = next((p for p in self.game_state.players 
                              if p.player_id == target_id), None)
                 if target:
-                    check_result = target.role.name
+                    # ⚠️ 重要：预言家验人只能知道好人/坏人，不能知道具体身份
+                    # 根据阵营判断：好人阵营返回"好人"，狼人阵营返回"坏人"
+                    from panda_werewolf.models.role import Team
+                    if target.role.team == Team.GOOD:
+                        check_result = "好人"
+                    else:
+                        check_result = "坏人"
                     results["checks"].append({
                         "seer_id": seer.player_id,
                         "target_id": target_id,
@@ -242,18 +283,46 @@ class NightPhase:
                     logger.info(f"预言家 {format_player_id(seer.player_id)} 查验 {format_player_id(target_id)}，结果：{check_result}")
         
         # 女巫行动
-        # 游戏规则：女巫只有在还有解药的情况下，才能知道夜晚的刀口信息
+        # 游戏规则：
+        # 1. 女巫只有在还有解药的情况下，才能知道夜晚的刀口信息
+        # 2. 首夜被刀可自救，之后不可自救
+        # 3. 使用解药后，不再得知当晚刀口
         witches = [p for p in self.game_state.alive_players 
                   if p.role.name == "女巫"]
         if witches:
             witch = witches[0]
             ai_player = self.ai_players[witch.player_id]
-            # 女巫可以选择救人或毒人
+            
+            # 判断是否可以自救
+            can_save_self = True  # 首夜可自救
+            if witch.antidote_used_on_self:
+                can_save_self = False  # 已对自己用过解药，不可再自救
+            elif self.game_state.round_number > 1:
+                can_save_self = False  # 首夜之后不可自救
+            
+            # 检查被攻击目标是否是女巫自己
+            is_witch_attacked = (attack_target_id == witch.player_id)
+            
             # 如果女巫还有解药，她知道被攻击的目标；如果没有解药，不知道攻击目标
-            attacked_target_for_witch = attack_target_id if witch.has_antidote else None
+            # 如果被攻击的是女巫自己且不能自救，也要告知女巫
+            attacked_target_for_witch = None
+            if witch.has_antidote:
+                if is_witch_attacked and not can_save_self:
+                    # 女巫被刀但不能自救，告知被刀信息但标记不能自救
+                    attacked_target_for_witch = attack_target_id
+                else:
+                    attacked_target_for_witch = attack_target_id
+            
+            # 打印女巫行动的prompt（仅用于排查问题）
+            prompt = PromptBuilder.build_witch_action_prompt(
+                witch, self.game_state, attacked_target_for_witch,
+                witch.has_antidote, witch.has_poison, can_save_self
+            )
+            logger.info(f"\n{'='*80}\n[DEBUG] 第{self.game_state.round_number}轮夜晚 - 女巫 ({format_player_id(witch.player_id)}) 行动Prompt:\n{'='*80}\n{prompt}\n{'='*80}\n")
             witch_action = await ai_player.make_witch_action(
                 self.game_state, attacked_target_for_witch, 
-                witch.has_antidote, witch.has_poison
+                witch.has_antidote, witch.has_poison,
+                can_save_self=can_save_self
             )
             
             if witch_action:
@@ -267,6 +336,11 @@ class NightPhase:
                         "target_id": attack_target_id
                     })
                     witch.has_antidote = False
+                    
+                    # 如果救的是自己，标记已对自己使用过解药
+                    if attack_target_id == witch.player_id:
+                        witch.antidote_used_on_self = True
+                    
                     self.game_state.record_night_action(
                         witch.player_id, "save", attack_target_id
                     )
@@ -379,6 +453,66 @@ class NightPhase:
                     # 如果警长死亡，移交警徽
                     if was_sheriff:
                         await self._transfer_sheriff_badge(target, "night")
+        
+        # 使用新的信息管理系统分发夜晚信息
+        if self.info_manager:
+            # 构建完整的夜晚结果用于分发
+            deaths = []
+            
+            # 收集所有死亡的玩家
+            if results.get("attacks"):
+                for attack in results["attacks"]:
+                    target_id = attack["target_id"]
+                    if target_id not in saved_targets:
+                        deaths.append(target_id)
+            
+            if results.get("poisons"):
+                for poison in results["poisons"]:
+                    deaths.append(poison["target_id"])
+            
+            # 构建夜晚结果数据
+            night_result_data = {
+                "werewolf_target": results["attacks"][0]["target_id"] if results.get("attacks") else None,
+                "deaths": deaths,
+                "saved_player": list(saved_targets)[0] if saved_targets else None,
+                "poisoned_player": results["poisons"][0]["target_id"] if results.get("poisons") else None,
+                "seer_results": {}
+            }
+            
+            # 添加预言家查验结果
+            if results.get("checks"):
+                for check in results["checks"]:
+                    seer_id = check["seer_id"]
+                    # ⚠️ 重要：check["result"] 已经是"好人"或"坏人"了，直接使用
+                    night_result_data["seer_results"][seer_id] = {
+                        "target_id": check["target_id"],
+                        "result": check["result"]  # 已经是"好人"或"坏人"
+                    }
+            
+            # 使用 GodRole 分发信息
+            self.info_manager.god_role.announce_night_result(night_result_data)
+            
+            # 记录狼人讨论信息
+            if results.get("attacks"):
+                discussion_records = self.game_state.night_actions.get("werewolf_discussion", [])
+                if discussion_records:
+                    discussion_text = "\n".join([
+                        f"{format_player_id(d['werewolf_id'])}: {d['opinion']}"
+                        for d in discussion_records
+                    ])
+                    werewolf_votes = {w["werewolf_id"]: w.get("target_id") for w in discussion_records}
+                    
+                    self.info_manager.god_role.announce_werewolf_discussion(
+                        round_number=self.game_state.round_number,
+                        discussion=discussion_text,
+                        votes=werewolf_votes
+                    )
+            
+            # 所有玩家拉取最新信息
+            from panda_werewolf.core.player_memory import PlayerMemory
+            for ai_player in self.ai_players.values():
+                if hasattr(ai_player, 'player_memory') and isinstance(ai_player.player_memory, PlayerMemory):
+                    ai_player.player_memory.pull_latest_info()
     
     async def _transfer_sheriff_badge(self, dead_sheriff: Player, death_phase: str):
         """

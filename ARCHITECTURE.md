@@ -1,36 +1,148 @@
-# Panda Werewolf 项目架构设计文档
+# Panda Werewolf 项目架构与技术文档
 
 ## 📋 目录
 
 1. [项目概述](#项目概述)
-2. [整体架构设计](#整体架构设计)
-3. [核心模块详解](#核心模块详解)
-4. [技术难点与解决方案](#技术难点与解决方案)
-5. [创新设计亮点](#创新设计亮点)
-6. [技术栈与依赖](#技术栈与依赖)
-7. [扩展性设计](#扩展性设计)
+2. [项目目标](#项目目标)
+3. [完成情况](#完成情况)
+4. [技术架构](#技术架构)
+5. [核心创新点](#核心创新点)
+6. [技术难点与解决方案](#技术难点与解决方案)
+7. [最能体现技术能力的点](#最能体现技术能力的点)
+8. [遇到的困难与解决过程](#遇到的困难与解决过程)
+9. [项目亮点总结](#项目亮点总结)
 
 ---
 
 ## 项目概述
 
-### 项目定位
+**Panda Werewolf** 是一个基于大语言模型（LLM）的智能狼人杀游戏系统，实现了完整的12人局游戏规则（预女猎白+狼王），支持多个AI玩家同时参与，每个AI玩家具备独立的推理、决策和发言能力。
 
-Panda Werewolf 是一个基于大语言模型（LLM）的智能狼人杀游戏系统，实现了完整的12人局游戏规则，支持多个AI玩家同时参与，每个AI玩家具备独立的推理、决策和发言能力。
+### 核心定位
 
-### 核心目标
-
-1. **完整的游戏规则实现**：支持标准12人局（预女猎白+狼王）的所有游戏机制
-2. **智能AI玩家**：每个AI玩家能够独立分析局势、推理身份、做出决策
-3. **信息权限控制**：严格的信息可见性管理，确保游戏公平性
-4. **多模型支持**：支持多种LLM模型（千问、DeepSeek等），可灵活分配
-5. **完整的复盘系统**：自动生成详细的游戏复盘（JSON和文本格式）
+- **完整的游戏规则实现**：支持标准12人局的所有游戏机制
+- **智能AI玩家**：每个AI玩家能够独立分析局势、推理身份、做出决策
+- **严格的信息权限控制**：确保游戏公平性，防止信息泄露
+- **多模型支持**：支持多种LLM模型（千问、DeepSeek等），可灵活分配
+- **完整的复盘系统**：自动生成详细的游戏复盘（JSON和文本格式）
 
 ---
 
-## 整体架构设计
+## 项目目标
 
-### 架构图
+### 1. 核心目标
+
+#### 1.1 完整的游戏规则实现
+- ✅ 实现标准12人局（预女猎白+狼王）的所有游戏机制
+- ✅ 支持夜晚阶段（狼人刀人、预言家验人、女巫用药）
+- ✅ 支持白天阶段（警长竞选、发言、投票）
+- ✅ 支持特殊角色技能（猎人开枪、白痴翻牌、狼王开枪）
+- ✅ 支持游戏结束判定（好人胜利/狼人胜利）
+
+#### 1.2 智能AI玩家系统
+- ✅ 每个AI玩家能够独立分析局势
+- ✅ 基于自己的身份进行高质量发言
+- ✅ 聆听并分析其他参与者的发言
+- ✅ 遵守游戏顺序和规则
+- ✅ 进行推理和投票决策
+
+#### 1.3 信息权限管理系统
+- ✅ 严格的信息可见性控制
+- ✅ 每个角色只能看到符合其权限的信息
+- ✅ 防止信息泄露，确保游戏公平性
+
+#### 1.4 多模型支持系统
+- ✅ 支持多种LLM模型（千问、DeepSeek Chat、DeepSeek-Reasoner）
+- ✅ 可以为不同玩家分配不同模型
+- ✅ 实现差异化AI能力
+
+#### 1.5 完整的复盘系统
+- ✅ 自动生成详细的游戏复盘
+- ✅ 支持JSON和文本格式
+- ✅ 记录所有游戏事件、发言、投票等
+
+### 2. 技术目标
+
+#### 2.1 架构设计目标
+- ✅ 模块化设计，易于扩展和维护
+- ✅ 清晰的职责划分，低耦合高内聚
+- ✅ 支持异步并发，提高性能
+- ✅ 完整的错误处理和日志系统
+
+#### 2.2 代码质量目标
+- ✅ 代码结构清晰，注释完整
+- ✅ 遵循Python最佳实践
+- ✅ 支持单元测试和集成测试
+- ✅ 完善的文档系统
+
+---
+
+## 完成情况
+
+### ✅ 已完成功能
+
+#### 1. 游戏规则引擎（100%）
+- ✅ 完整的12人局游戏规则实现
+- ✅ 夜晚阶段：狼人讨论投票、预言家验人、女巫用药
+- ✅ 白天阶段：警长竞选、发言、投票
+- ✅ 特殊角色技能：猎人开枪、白痴翻牌、狼王开枪
+- ✅ 游戏结束判定：好人胜利/狼人胜利
+- ✅ 可插拔游戏板型系统（支持自定义板型）
+
+#### 2. 消息总线系统（100%）
+- ✅ 基于发布订阅模式的消息总线
+- ✅ 支持多种订阅规则（公共、阵营、角色、私有、前置位等）
+- ✅ 完全解耦的信息分发机制
+- ✅ 消息历史记录和查询功能
+
+#### 3. 信息权限管理系统（100%）
+- ✅ 分层信息存储（公开、阵营、角色、私有、上帝视角）
+- ✅ 双重权限验证（存储时分类，查询时再次验证）
+- ✅ 统一的信息管理器
+- ✅ 玩家记忆系统（结构化记忆，自动处理）
+
+#### 4. AI玩家系统（100%）
+- ✅ AI玩家核心类（AIPlayer）
+- ✅ 决策制定器（DecisionMaker）
+- ✅ 层次化Prompt架构（v2.0深度思维框架）
+- ✅ 多模型支持（千问、DeepSeek Chat、DeepSeek-Reasoner）
+
+#### 5. Prompt系统（100%）
+- ✅ 层次化Prompt架构（6层设计）
+- ✅ v2.0深度思维框架（核心思维、局势感知、语言掌控、心理战术）
+- ✅ 角色特定Prompt模块
+- ✅ 动态Prompt生成
+
+#### 6. 多模型支持系统（100%）
+- ✅ 抽象LLM服务接口（BaseLLMService）
+- ✅ 模型工厂（ModelFactory）
+- ✅ 模型管理器（ModelManager）
+- ✅ 支持运行时分配模型
+
+#### 7. 复盘系统（100%）
+- ✅ JSON格式复盘（结构化数据）
+- ✅ 文本格式复盘（可读性强）
+- ✅ 完整的事件记录
+- ✅ 信息流追踪
+
+### 📊 完成度统计
+
+| 模块 | 完成度 | 状态 |
+|------|--------|------|
+| 游戏规则引擎 | 100% | ✅ 完成 |
+| 消息总线系统 | 100% | ✅ 完成 |
+| 信息权限管理 | 100% | ✅ 完成 |
+| AI玩家系统 | 100% | ✅ 完成 |
+| Prompt系统 | 100% | ✅ 完成 |
+| 多模型支持 | 100% | ✅ 完成 |
+| 复盘系统 | 100% | ✅ 完成 |
+| **总体完成度** | **100%** | **✅ 完成** |
+
+---
+
+## 技术架构
+
+### 整体架构图
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -104,134 +216,57 @@ Panda Werewolf 是一个基于大语言模型（LLM）的智能狼人杀游戏�
 
 ---
 
-## 核心模块详解
+## 核心创新点
 
-### 1. 游戏引擎（GameEngine）
-
-#### 职责
-- 游戏流程的状态机控制
-- 协调各个阶段模块
-- 管理游戏生命周期
-
-#### 核心流程
-
-```python
-async def run_game(self):
-    # 1. 初始化
-    self.initialize_game()
-    
-    # 2. 游戏循环
-    while not game_end:
-        # 2.1 夜晚阶段
-        night_results = await night_phase.execute()
-        
-        # 2.2 白天阶段
-        speeches = await day_phase.execute()
-        
-        # 2.3 投票阶段
-        voting_result = await voting_phase.execute()
-        
-        # 2.4 检查游戏结束
-        if game_end_checker.check():
-            break
-    
-    # 3. 保存复盘
-    self.replay_saver.save_replay()
-```
-
-#### 设计亮点
-- **状态机模式**：清晰的状态转换逻辑
-- **异步执行**：支持并发AI调用
-- **模块化设计**：各阶段独立，易于扩展
-
----
-
-### 2. 消息总线系统（MessageBus）
-
-#### 设计理念
-
-采用**发布订阅（Pub/Sub）模式**，实现信息生产、存储、接收的深度解耦。
-
-#### 核心组件
-
-##### 2.1 消息格式（Message）
-
-```python
-@dataclass
-class Message:
-    message_id: str                    # 唯一标识
-    message_type: MessageType          # 消息类型
-    round_number: int                  # 轮次
-    phase: str                         # 阶段
-    content: Dict[str, Any]            # 消息内容
-    visibility_rules: Dict[str, Any]  # 可见性规则
-    source: str                        # 来源
-    priority: MessagePriority          # 优先级
-```
-
-##### 2.2 订阅规则（SubscriptionRule）
-
-支持多种订阅规则类型：
-
-- **PublicMessageRule**：公共消息（所有人可见）
-- **TeamMessageRule**：阵营消息（特定阵营可见）
-- **RoleMessageRule**：角色消息（特定角色可见）
-- **PrivateMessageRule**：私有消息（特定玩家可见）
-- **BeforePositionRule**：前置位信息（只能看到自己位置之前的发言）
-- **CompositeRule**：组合规则（AND/OR逻辑）
-
-##### 2.3 消息总线（MessageBus）
-
-```python
-class MessageBus:
-    def publish(self, message: Message) -> List[str]:
-        """发布消息，自动分发给匹配的订阅者"""
-        
-    def subscribe(self, subscriber: Subscriber) -> str:
-        """注册订阅者"""
-        
-    def get_messages_for_player(self, player: Player) -> List[Message]:
-        """获取玩家应该接收的消息"""
-```
-
-#### 工作流程
-
-```
-1. 信息发布
-   GodRole.announce_death() 
-   → MessageBus.publish(message)
-   
-2. 自动分发
-   MessageBus 检查所有订阅者
-   → 匹配订阅规则
-   → 分发给符合条件的订阅者
-   
-3. 信息接收
-   PlayerMemory.pull_latest_info()
-   → MessageBus.get_messages_for_player()
-   → 返回可见消息列表
-```
+### 1. 消息总线系统（发布订阅模式）
 
 #### 创新点
+- **完全解耦**：信息发布者和接收者完全解耦，通过消息总线通信
+- **规则驱动**：通过订阅规则自动过滤，无需手动判断权限
+- **可扩展性**：易于添加新的消息类型和订阅规则
+- **历史记录**：所有消息自动存储，支持查询和复盘
 
-1. **完全解耦**：信息发布者和接收者完全解耦，通过消息总线通信
-2. **规则驱动**：通过订阅规则自动过滤，无需手动判断权限
-3. **可扩展性**：易于添加新的消息类型和订阅规则
-4. **历史记录**：所有消息自动存储，支持查询和复盘
-
----
-
-### 3. 信息权限管理系统
-
-#### 设计目标
-
-确保每个玩家只能看到符合其角色权限的信息，防止信息泄露。
-
-#### 核心组件
-
-##### 3.1 信息可见性级别（InfoVisibility）
+#### 实现细节
 
 ```python
+# 消息格式
+@dataclass
+class Message:
+    message_id: str
+    message_type: MessageType
+    round_number: int
+    phase: str
+    content: Dict[str, Any]
+    visibility_rules: Dict[str, Any]
+    source: str
+    priority: MessagePriority
+
+# 订阅规则类型
+- PublicMessageRule：公共消息（所有人可见）
+- TeamMessageRule：阵营消息（特定阵营可见）
+- RoleMessageRule：角色消息（特定角色可见）
+- PrivateMessageRule：私有消息（特定玩家可见）
+- BeforePositionRule：前置位信息（只能看到自己位置之前的发言）
+- CompositeRule：组合规则（AND/OR逻辑）
+```
+
+#### 优势
+1. **解耦**：发送端和接收端完全解耦，易于维护和扩展
+2. **标准化**：统一的消息格式，确保信息传递的一致性
+3. **灵活性**：灵活的订阅规则，支持复杂的过滤需求
+4. **正确性**：通过订阅规则自动过滤，确保信息交流的正确性
+
+### 2. 信息权限管理系统
+
+#### 创新点
+- **分层存储**：信息按可见性分类存储，查询效率高
+- **双重验证**：存储时分类，查询时再次验证
+- **统一管理**：所有信息通过InfoManager统一管理
+
+#### 实现细节
+
+```python
+# 信息可见性级别
 class InfoVisibility(Enum):
     PUBLIC = "public"                    # 所有人可见
     TEAM_WEREWOLF = "team_werewolf"     # 狼人阵营可见
@@ -239,93 +274,31 @@ class InfoVisibility(Enum):
     ROLE_SPECIFIC = "role_specific"     # 特定角色可见
     PRIVATE = "private"                 # 仅个人可见
     GOD_ONLY = "god_only"               # 仅上帝视角
-```
 
-##### 3.2 信息管理器（GameInfoManager）
-
-```python
-class GameInfoManager:
-    def add_info(self, info: GameInfo):
-        """添加信息到对应的存储层"""
-        
-    def get_visible_info(self, player: Player) -> List[GameInfo]:
-        """获取玩家可见的信息（根据权限过滤）"""
-        
-    def query_info(self, player: Player, query_params: Dict) -> List[GameInfo]:
-        """查询特定条件的信息"""
-```
-
-##### 3.3 权限验证器（InfoPermission）
-
-```python
-class InfoPermission:
-    @staticmethod
-    def can_access(player: Player, info: GameInfo) -> bool:
-        """检查玩家是否有权限访问某信息"""
-        
-    @staticmethod
-    def filter_info_list(player: Player, info_list: List[GameInfo]) -> List[GameInfo]:
-        """过滤信息列表，只返回玩家有权限访问的信息"""
-```
-
-#### 信息分类存储
-
-信息按可见性分类存储：
-
-```python
+# 分层存储
 info_storage = {
     "public": [],           # 公开信息
     "team_werewolf": [],    # 狼人阵营信息
-    "team_good": [],        # 好人阵营信息
+    "team_good": [],       # 好人阵营信息
     "role_specific": [],    # 角色专属信息
-    "private": [],          # 私有信息
-    "god_only": []          # 上帝视角信息
+    "private": [],         # 私有信息
+    "god_only": []         # 上帝视角信息
 }
 ```
 
-#### 典型场景
+#### 优势
+1. **安全性**：双重验证确保信息不泄露
+2. **效率**：分层存储提高查询效率
+3. **可维护性**：统一管理，易于维护和扩展
 
-**场景1：预言家验人**
-```python
-# 只有预言家能看到验人结果
-info = GameInfo(
-    info_type="seer_result",
-    visibility=InfoVisibility.ROLE_SPECIFIC,
-    allowed_roles=["预言家"],
-    content={"target_id": 3, "result": "狼人"}
-)
-```
+### 3. 玩家记忆系统
 
-**场景2：女巫看刀口**
-```python
-# 只有女巫能看到刀口信息
-info = GameInfo(
-    info_type="witch_death_info",
-    visibility=InfoVisibility.ROLE_SPECIFIC,
-    allowed_roles=["女巫"],
-    content={"target_id": 5, "attacked": True}
-)
-```
+#### 创新点
+- **结构化记忆**：记忆按类型分类存储（观察、分析、策略等）
+- **自动处理**：新信息自动分类和整理
+- **智能摘要**：支持生成记忆摘要，用于Prompt
 
-**场景3：狼人讨论**
-```python
-# 只有狼人能看到讨论内容
-info = GameInfo(
-    info_type="werewolf_discussion",
-    visibility=InfoVisibility.TEAM_WEREWOLF,
-    content={"speaker": 2, "content": "建议刀5号"}
-)
-```
-
----
-
-### 4. 玩家记忆系统（PlayerMemory）
-
-#### 设计目标
-
-为每个玩家维护独立的信息记忆库，支持AI推理使用。
-
-#### 记忆结构
+#### 实现细节
 
 ```python
 memory = {
@@ -354,133 +327,41 @@ memory = {
 }
 ```
 
-#### 核心方法
+#### 优势
+1. **结构化**：记忆按类型分类，易于查询和分析
+2. **自动化**：自动处理新信息，减少手动操作
+3. **智能性**：支持生成摘要，提高AI推理效率
 
-```python
-class PlayerMemory:
-    def pull_latest_info(self) -> List[GameInfo]:
-        """从消息总线拉取最新可见信息"""
-        
-    def _process_new_info(self, new_info: List[GameInfo]):
-        """自动分类和整理信息"""
-        
-    def get_memory_summary(self) -> str:
-        """获取记忆摘要（用于Prompt）"""
-        
-    def update_suspicion(self, player_id: int, reason: str):
-        """更新怀疑列表"""
-```
+### 4. 层次化Prompt架构
 
-#### 信息处理流程
+#### 创新点
+- **层次化设计**：从元理解到具体策略，逐层深入
+- **框架化思维**：提供思考框架而非具体指令
+- **角色特定**：每个角色有专门的策略模块
+
+#### 架构层次
 
 ```
-1. 拉取信息
-   PlayerMemory.pull_latest_info()
-   → 从MessageBus获取新消息
-   
-2. 分类处理
-   _process_new_info()
-   → 自动分类到不同记忆类别
-   → 更新怀疑/信任列表
-   
-3. 生成摘要
-   get_memory_summary()
-   → 整合记忆内容
-   → 用于AI推理
-```
+Level 0: 元理解层（Meta Understanding）
+  └─ 让AI理解"这是一个什么样的游戏"
 
----
+Level 1: 游戏规则层（Game Rules）
+  └─ 让AI理解基本的游戏机制
 
-### 5. Prompt架构设计
+Level 2: 信息逻辑层（Information Logic）
+  └─ 让AI理解"如何从信息中推理"
 
-#### 设计哲学
+Level 3: 位置逻辑层（Position Logic）
+  └─ 让AI理解发言顺序的重要性
 
-> **授人以渔，而非授人以鱼**
+Level 4: 决策框架层（Decision Framework）
+  └─ 提供思考模板
 
-不是告诉AI"应该怎么做"，而是让AI理解游戏，独立思考判断。
+Level 5: 角色特定层（Role-Specific）
+  └─ 每个角色的特定知识
 
-#### 层次化架构
-
-##### Level 0: 元理解层（Meta Understanding）
-让AI理解"这是一个什么样的游戏"
-
-```
-你在玩狼人杀，这是一个：
-- 信息不对称的推理游戏
-- 阵营对抗游戏（好人 vs 狼人）
-- 需要通过分析、推理、判断来找出对手
-- 每个决策都影响胜负
-```
-
-##### Level 1: 游戏规则层（Game Rules）
-让AI理解基本的游戏机制
-
-```
-胜利条件：
-- 好人：淘汰所有狼人
-- 狼人：数量 >= 好人数量
-
-核心角色：
-- 预言家：每晚验证一个人的身份
-- 女巫：有解药（救人）和毒药（杀人）
-- 狼人：知道所有队友，夜晚协商刀人
-```
-
-##### Level 2: 信息逻辑层（Information Logic）
-让AI理解"如何从信息中推理"
-
-```
-信息类型：
-1. 确定信息（你100%知道的）
-   - 你自己的身份和阵营
-   - 你的技能使用结果
-   
-2. 推理信息（需要分析判断的）
-   - 其他人的身份声称
-   - 投票行为
-   - 发言逻辑
-```
-
-##### Level 3: 位置逻辑层（Position Logic）
-让AI理解发言顺序的重要性
-
-```
-发言顺序规则：
-- 前置位：只能看到之前的发言
-- 后置位：可以看到所有前置位发言
-- 需要根据位置调整策略
-```
-
-##### Level 4: 决策框架层（Decision Framework）
-提供思考模板
-
-```
-当你面对X情况时，你应该思考：
-1. 这个情况对我的阵营意味着什么？
-2. 我有哪些选择？
-3. 每个选择的风险和收益是什么？
-4. 综合分析，哪个选择最有利？
-```
-
-##### Level 5: 角色特定层（Role-Specific）
-每个角色的特定知识
-
-```
-预言家策略：
-- 首夜验人：优先验发言位置靠前的玩家
-- 警上跳：根据场上情况决定是否跳
-- 报验人：根据局势决定报金水还是查杀
-```
-
-##### Level 6: 动态分析层（Dynamic Analysis）
-当前情况分析
-
-```
-当前局势：
-- 轮次：第2轮
-- 存活：8人（5好人，3狼人）
-- 关键信息：3号报5号金水
-- 需要分析：3号是否真预言家？
+Level 6: 动态分析层（Dynamic Analysis）
+  └─ 当前情况分析
 ```
 
 #### v2.0 深度思维框架
@@ -509,86 +390,54 @@ class PlayerMemory:
    - 信任建立
    - 压力施放
 
-#### Prompt构建流程
+#### 设计哲学
+
+> **授人以渔，而非授人以鱼**
+
+- ❌ 不是告诉AI"应该怎么做"
+- ✅ 而是让AI理解游戏，独立思考判断
+
+- ❌ 不是列举"策略1、2、3"
+- ✅ 而是提供"思考框架：威胁分析 → 选择评估 → 独立判断"
+
+### 5. 多模型支持系统
+
+#### 创新点
+- **灵活分配**：可以为不同玩家分配不同模型
+- **差异化能力**：关键角色可以使用推理模型
+- **统一接口**：所有模型通过统一接口调用
+
+#### 实现细节
 
 ```python
-def build_speech_prompt(player, game_state, speech_order):
-    # 1. 获取基础prompt
-    base_prompt = CommonPrompts.build_speech_prompt(...)
-    
-    # 2. 构建思维框架
-    thinking_framework = CoreThinkingFramework.build_complete_framework(...)
-    situation = SituationAwareness.get_complete_awareness(...)
-    language_guide = LanguageMastery.get_complete_language_guide(...)
-    role_strategy = get_role_strategy(...)
-    psychology = PsychologicalWarfare.get_complete_psychology_tactics(...)
-    
-    # 3. 整合成完整prompt
-    enhanced_prompt = f"""
-    {thinking_framework}
-    {situation}
-    {language_guide}
-    {role_strategy}
-    {psychology}
-    {base_prompt}
-    """
-    
-    return enhanced_prompt
-```
+# 抽象接口
+class BaseLLMService(ABC):
+    @abstractmethod
+    async def generate_text(self, messages, **kwargs):
+        pass
 
----
-
-### 6. 多模型支持系统
-
-#### 设计目标
-
-支持多种LLM模型，可以为不同玩家分配不同模型，实现差异化AI能力。
-
-#### 核心组件
-
-##### 6.1 模型工厂（ModelFactory）
-
-```python
+# 模型工厂
 def create_model_client(provider: str, **kwargs) -> BaseLLMService:
-    """通用的模型客户端创建函数"""
-    
     if provider == "qianwen":
         return create_qianwen_client(**kwargs)
     elif provider == "deepseek":
         return create_deepseek_client(**kwargs)
     elif provider == "deepseek-reasoner":
         return create_deepseek_reasoner_client(**kwargs)
-```
 
-##### 6.2 模型管理器（ModelManager）
-
-```python
+# 模型管理器
 class ModelManager:
-    def auto_assign_models(self, player_ids: List[int]):
-        """自动分配模型（轮询分配）"""
-        
     def assign_model_to_player(self, player_id: int, model_key: str):
-        """手动为玩家分配模型"""
+        """为玩家分配模型"""
         
     def get_model_for_player(self, player_id: int) -> BaseLLMService:
         """获取玩家的模型服务"""
 ```
 
-##### 6.3 支持的模型
-
-| 模型 | 提供商 | 特点 | 适用场景 |
-|------|--------|------|----------|
-| qwen-plus | 阿里云 | 通用对话 | 普通玩家 |
-| deepseek-chat | DeepSeek | 快速响应 | 普通玩家 |
-| deepseek-reasoner | DeepSeek | 深度推理 | 关键角色（预言家、女巫） |
-
-#### 使用示例
+#### 使用场景
 
 ```python
-# 自动分配（轮询）
-model_manager.auto_assign_models([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
-
-# 手动分配（为关键角色分配推理模型）
+# 为关键角色分配推理模型
 model_manager.assign_model_to_player(1, "deepseek_reasoner")  # 预言家
 model_manager.assign_model_to_player(3, "deepseek_reasoner")  # 女巫
 
@@ -604,22 +453,21 @@ for i in [2, 4, 5, 6, 7, 8, 9, 10, 11, 12]:
 ### 难点1：信息权限控制
 
 #### 问题描述
-
 狼人杀游戏的核心是信息不对称，每个角色只能看到符合其权限的信息。如何确保信息不泄露？
 
 #### 解决方案
 
-1. **双重权限验证**
-   - 信息存储时按可见性分类
-   - 信息查询时再次验证权限
+**1. 双重权限验证**
+- 信息存储时按可见性分类
+- 信息查询时再次验证权限
 
-2. **消息总线 + 订阅规则**
-   - 通过订阅规则自动过滤
-   - 发布者无需关心接收者
+**2. 消息总线 + 订阅规则**
+- 通过订阅规则自动过滤
+- 发布者无需关心接收者
 
-3. **信息管理器统一管理**
-   - 所有信息通过InfoManager添加
-   - 统一权限验证逻辑
+**3. 信息管理器统一管理**
+- 所有信息通过InfoManager添加
+- 统一权限验证逻辑
 
 #### 实现细节
 
@@ -638,12 +486,9 @@ visible_info = info_manager.get_visible_info(player)
 # 只有预言家能看到seer_result类型的信息
 ```
 
----
-
 ### 难点2：发言顺序与信息可见性
 
 #### 问题描述
-
 在狼人杀中，前置位玩家只能看到之前的发言，后置位可以看到所有前置位发言。如何实现这个规则？
 
 #### 解决方案
@@ -680,27 +525,24 @@ class BeforePositionRule(SubscriptionRule):
    → 玩家1不能接收自己的发言（已发言）
 ```
 
----
-
 ### 难点3：异步AI调用与并发控制
 
 #### 问题描述
-
 12个AI玩家需要同时调用LLM，如何管理并发请求？
 
 #### 解决方案
 
-1. **异步编程**
-   - 使用`async/await`实现异步调用
-   - 支持并发AI请求
+**1. 异步编程**
+- 使用`async/await`实现异步调用
+- 支持并发AI请求
 
-2. **API Key轮询**
-   - 为每个玩家分配不同的API Key
-   - 避免单Key限流
+**2. API Key轮询**
+- 为每个玩家分配不同的API Key
+- 避免单Key限流
 
-3. **错误处理与重试**
-   - 网络错误自动重试
-   - 超时处理
+**3. 错误处理与重试**
+- 网络错误自动重试
+- 超时处理
 
 #### 实现示例
 
@@ -724,28 +566,25 @@ async def execute_night_phase(self):
     return results
 ```
 
----
-
 ### 难点4：Prompt长度与Token限制
 
 #### 问题描述
-
 游戏进行多轮后，历史信息会非常长，如何控制Prompt长度？
 
 #### 解决方案
 
-1. **记忆摘要**
-   - 对历史信息进行摘要
-   - 只保留关键信息
+**1. 记忆摘要**
+- 对历史信息进行摘要
+- 只保留关键信息
 
-2. **分层信息**
-   - 基础信息（当前轮次）
-   - 摘要信息（历史轮次）
-   - 关键事件（重要节点）
+**2. 分层信息**
+- 基础信息（当前轮次）
+- 摘要信息（历史轮次）
+- 关键事件（重要节点）
 
-3. **智能过滤**
-   - 根据角色过滤无关信息
-   - 只保留对当前决策有用的信息
+**3. 智能过滤**
+- 根据角色过滤无关信息
+- 只保留对当前决策有用的信息
 
 #### 实现示例
 
@@ -769,27 +608,24 @@ def get_memory_summary(self) -> str:
     return "\n".join(summary)
 ```
 
----
-
 ### 难点5：游戏状态一致性
 
 #### 问题描述
-
 多个模块同时操作游戏状态，如何保证状态一致性？
 
 #### 解决方案
 
-1. **单一状态源**
-   - GameState是唯一的状态源
-   - 所有状态修改通过GameState
+**1. 单一状态源**
+- GameState是唯一的状态源
+- 所有状态修改通过GameState
 
-2. **事件驱动**
-   - 状态变更通过事件通知
-   - 其他模块订阅状态变更事件
+**2. 事件驱动**
+- 状态变更通过事件通知
+- 其他模块订阅状态变更事件
 
-3. **阶段隔离**
-   - 每个阶段独立执行
-   - 阶段之间通过明确的状态转换
+**3. 阶段隔离**
+- 每个阶段独立执行
+- 阶段之间通过明确的状态转换
 
 #### 实现示例
 
@@ -814,304 +650,263 @@ class GameState:
 
 ---
 
-## 创新设计亮点
+## 最能体现技术能力的点
 
 ### 1. 消息总线系统（发布订阅模式）
 
-#### 创新点
+#### 技术能力体现
+- **架构设计能力**：采用发布订阅模式，实现完全解耦
+- **规则引擎设计**：设计灵活的订阅规则系统，支持复杂过滤需求
+- **可扩展性设计**：易于添加新的消息类型和订阅规则
 
-- **完全解耦**：信息发布者和接收者完全解耦
-- **规则驱动**：通过订阅规则自动过滤，无需手动判断
-- **可扩展性**：易于添加新的消息类型和订阅规则
-- **历史记录**：所有消息自动存储，支持查询和复盘
-
-#### 与传统方案对比
-
-**传统方案**：
-```python
-# 需要手动判断权限
-if player.role.name == "预言家":
-    info_manager.add_seer_result(player, result)
-    
-# 需要手动分发
-for player in players:
-    if player.role.name == "预言家":
-        player.receive_seer_result(result)
-```
-
-**消息总线方案**：
-```python
-# 发布消息，自动分发
-message = create_message(
-    message_type=MessageType.SEER_RESULT,
-    visibility="role",
-    allowed_roles=["预言家"],
-    content={"result": result}
-)
-message_bus.publish(message)  # 自动分发给预言家
-```
-
----
+#### 技术细节
+- 实现了多种订阅规则类型（公共、阵营、角色、私有、前置位等）
+- 支持组合规则（AND/OR逻辑）
+- 纯拉取模式，内存占用更少，实现更简单
 
 ### 2. 信息权限管理系统
 
-#### 创新点
+#### 技术能力体现
+- **安全设计能力**：双重权限验证，确保信息不泄露
+- **数据结构设计**：分层存储，提高查询效率
+- **系统设计能力**：统一管理，易于维护和扩展
 
-- **分层存储**：信息按可见性分类存储，查询效率高
-- **双重验证**：存储时分类，查询时再次验证
-- **统一管理**：所有信息通过InfoManager统一管理
+#### 技术细节
+- 实现了6种信息可见性级别
+- 支持按玩家、按轮次、按类型索引
+- 自动权限验证和过滤
 
-#### 典型场景
+### 3. 层次化Prompt架构
 
-```python
-# 预言家验人结果：只有预言家能看到
-info = GameInfo(
-    info_type="seer_result",
-    visibility=InfoVisibility.ROLE_SPECIFIC,
-    allowed_roles=["预言家"]
-)
+#### 技术能力体现
+- **系统设计能力**：6层架构设计，从元理解到具体策略
+- **AI工程能力**：理解AI推理过程，设计有效的Prompt框架
+- **抽象能力**：将复杂的游戏逻辑抽象为可复用的思维框架
 
-# 女巫看刀口：只有女巫能看到
-info = GameInfo(
-    info_type="witch_death_info",
-    visibility=InfoVisibility.ROLE_SPECIFIC,
-    allowed_roles=["女巫"]
-)
+#### 技术细节
+- v2.0深度思维框架（核心思维、局势感知、语言掌控、心理战术）
+- 角色特定Prompt模块
+- 动态Prompt生成
 
-# 狼人讨论：只有狼人能看到
-info = GameInfo(
-    info_type="werewolf_discussion",
-    visibility=InfoVisibility.TEAM_WEREWOLF
-)
-```
+### 4. 异步并发控制
 
----
+#### 技术能力体现
+- **并发编程能力**：使用async/await实现异步并发
+- **资源管理能力**：API Key轮询，避免限流
+- **错误处理能力**：完善的错误处理和重试机制
 
-### 3. 玩家记忆系统
-
-#### 创新点
-
-- **结构化记忆**：记忆按类型分类存储（观察、分析、策略等）
-- **自动处理**：新信息自动分类和整理
-- **智能摘要**：支持生成记忆摘要，用于Prompt
-
-#### 记忆结构
-
-```python
-memory = {
-    "events": [],              # 事件时间线
-    "observations": [],        # 观察记录
-    "suspicions": {},          # 怀疑列表
-    "trust": {},              # 信任列表
-    "team_analysis": {},       # 阵营分析
-    "strategy": {},           # 当前策略
-}
-```
-
----
-
-### 4. 层次化Prompt架构
-
-#### 创新点
-
-- **层次化设计**：从元理解到具体策略，逐层深入
-- **框架化思维**：提供思考框架而非具体指令
-- **角色特定**：每个角色有专门的策略模块
-
-#### 与传统方案对比
-
-**传统方案**：
-```
-"如果你是预言家，你应该：
-1. 首夜验人
-2. 警上跳
-3. 报验人结果
-4. 带队投票"
-```
-
-**层次化方案**：
-```
-Level 0: 元理解（这是什么游戏）
-Level 1: 游戏规则（胜利条件、角色能力）
-Level 2: 信息逻辑（如何从信息推理）
-Level 3: 位置逻辑（发言顺序的重要性）
-Level 4: 决策框架（如何做决策）
-Level 5: 角色特定（预言家策略）
-Level 6: 动态分析（当前局势）
-```
-
----
+#### 技术细节
+- 支持12个AI玩家同时调用LLM
+- 自动API Key轮询
+- 网络错误自动重试
 
 ### 5. 多模型支持系统
 
-#### 创新点
+#### 技术能力体现
+- **抽象设计能力**：设计统一的LLM服务接口
+- **工厂模式应用**：使用工厂模式创建不同的模型服务
+- **灵活配置能力**：支持运行时分配模型
 
-- **灵活分配**：可以为不同玩家分配不同模型
-- **差异化能力**：关键角色可以使用推理模型
-- **统一接口**：所有模型通过统一接口调用
-
-#### 使用场景
-
-```python
-# 为关键角色分配推理模型
-model_manager.assign_model_to_player(1, "deepseek_reasoner")  # 预言家
-model_manager.assign_model_to_player(3, "deepseek_reasoner")  # 女巫
-
-# 其他玩家使用对话模型
-for i in [2, 4, 5, 6, 7, 8, 9, 10, 11, 12]:
-    model_manager.assign_model_to_player(i, "deepseek_chat")
-```
+#### 技术细节
+- 抽象基类BaseLLMService
+- 模型工厂ModelFactory
+- 模型管理器ModelManager
 
 ---
 
-### 6. 完整的复盘系统
+## 遇到的困难与解决过程
 
-#### 创新点
+### 困难1：信息泄露问题
 
-- **双格式输出**：JSON格式（结构化）和文本格式（可读）
-- **完整记录**：记录所有游戏事件、发言、投票等
-- **信息流追踪**：记录信息分发过程，便于分析
+#### 问题描述
+- 女巫能看到所有信息（包括预言家验人结果）
+- 预言家不知道自己的验人结果
+- 信息混乱，游戏不公平
 
-#### 复盘内容
+#### 解决过程
 
-```json
-{
-    "game_info": {
-        "rounds": 3,
-        "winner": "好人",
-        "players": [...]
-    },
-    "events": [
-        {
-            "round": 1,
-            "phase": "night",
-            "type": "werewolf_attack",
-            "target": 5
-        },
-        ...
-    ],
-    "speeches": [...],
-    "votes": [...],
-    "info_flow": {
-        "messages": [...],
-        "player_memories": {...}
-    }
-}
-```
+**阶段1：发现问题**
+- 通过游戏复盘发现信息泄露
+- 分析代码，找出问题根源
+
+**阶段2：设计解决方案**
+- 设计信息权限管理系统
+- 实现分层信息存储
+- 实现双重权限验证
+
+**阶段3：实现和测试**
+- 实现InfoPermission、GameInfoManager、GodRole、PlayerMemory
+- 集成到游戏引擎
+- 测试验证信息权限控制
+
+**最终结果**
+- ✅ 每个角色只能看到符合权限的信息
+- ✅ 预言家看验人结果，女巫看刀口，狼人看讨论
+- ✅ 信息流完整准确
+
+### 困难2：警上发言信息缺失
+
+#### 问题描述
+- 4号在警上发言时跳预言家并报10号金水
+- 6号在白天发言时说"预言家还没跳出来"
+- 警上发言没有被其他玩家接收
+
+#### 解决过程
+
+**阶段1：发现问题**
+- 通过游戏复盘发现信息缺失
+- 分析代码，找出问题根源（警上发言没有通过GodRole分发）
+
+**阶段2：修复问题**
+- 在SheriffPhase中，每次警上发言后调用`info_manager.god_role.announce_speech()`
+- 所有玩家实时拉取最新信息
+
+**最终结果**
+- ✅ 警上发言信息正确分发
+- ✅ 所有玩家能接收到警上发言
+
+### 困难3：AI决策不合理
+
+#### 问题描述
+- 4号跳预言家并报10号金水，但10号不投给4号
+- 大多数人投给普通村民而不是预言家
+- 狼人不对跳预言家
+
+#### 解决过程
+
+**阶段1：分析问题**
+- 发现Prompt过于简单，缺乏关键信息
+- 发现Prompt是指令式的，限制了AI的思考能力
+
+**阶段2：重新设计Prompt**
+- 从"指令式"改为"思考导向式"
+- 提供思考框架而非具体指令
+- 让AI理解"为什么"而非"怎么做"
+
+**阶段3：实现层次化Prompt架构**
+- 设计6层Prompt架构
+- 实现v2.0深度思维框架
+- 提供角色特定Prompt模块
+
+**最终结果**
+- ✅ AI能够独立分析和推理
+- ✅ 决策更加合理和灵活
+- ✅ 更像真人玩家
+
+### 困难4：Prompt设计问题
+
+#### 问题描述
+- 发现一个bug就加一条规则
+- Prompt变得越来越长、越来越碎片化
+- 像在打补丁而不是建立系统
+
+#### 解决过程
+
+**阶段1：发现问题**
+- 意识到Prompt设计存在问题
+- 分析问题根源（缺乏系统化设计）
+
+**阶段2：重新设计**
+- 设计层次化Prompt架构
+- 从"打补丁"改为"建立系统"
+- 提供思考框架而非具体指令
+
+**阶段3：实现v2.0深度思维框架**
+- 实现CoreThinkingFramework
+- 实现SituationAwareness
+- 实现LanguageMastery
+- 实现PsychologicalWarfare
+
+**最终结果**
+- ✅ Prompt架构清晰，易于维护
+- ✅ AI能够独立思考和分析
+- ✅ 一次性解决所有类似问题
+
+### 困难5：发言顺序与信息可见性
+
+#### 问题描述
+- 前置位玩家只能看到之前的发言
+- 后置位可以看到所有前置位发言
+- 如何实现这个规则？
+
+#### 解决过程
+
+**阶段1：分析需求**
+- 理解发言顺序规则
+- 分析如何实现前置位信息过滤
+
+**阶段2：设计解决方案**
+- 设计BeforePositionRule订阅规则
+- 在发言时动态添加前置位规则
+
+**阶段3：实现和测试**
+- 实现BeforePositionRule
+- 集成到消息总线系统
+- 测试验证前置位信息过滤
+
+**最终结果**
+- ✅ 前置位信息过滤正确实现
+- ✅ 发言顺序规则正确执行
 
 ---
 
-## 技术栈与依赖
+## 项目亮点总结
 
-### 核心技术
+### 1. 架构设计亮点
 
-- **Python 3.8+**：主要编程语言
-- **asyncio**：异步编程支持
-- **dataclasses**：数据类定义
-- **enum**：枚举类型
+- **消息总线系统**：采用发布订阅模式，实现完全解耦
+- **信息权限管理**：双重验证，分层存储，确保信息不泄露
+- **层次化Prompt架构**：6层设计，从元理解到具体策略
+- **多模型支持**：灵活分配，统一接口
 
-### LLM服务
+### 2. 技术实现亮点
 
-- **千问（Qianwen）**：阿里云大模型
-- **DeepSeek**：DeepSeek Chat / DeepSeek-Reasoner
+- **异步并发控制**：支持12个AI玩家同时调用LLM
+- **规则引擎设计**：灵活的订阅规则系统
+- **记忆系统**：结构化记忆，自动处理
+- **复盘系统**：完整的游戏复盘记录
 
-### 项目结构
+### 3. 创新点总结
 
-```
-panda_werewolf/
-├── core/              # 核心模块
-│   ├── game_engine.py
-│   ├── game_state.py
-│   ├── message_bus.py
-│   ├── game_info_manager.py
-│   └── player_memory.py
-├── ai/                # AI相关
-│   ├── ai_player.py
-│   ├── decision_maker.py
-│   └── prompts/       # Prompt模块
-├── phases/            # 游戏阶段
-│   ├── night_phase.py
-│   ├── day_phase.py
-│   └── voting_phase.py
-├── services/          # 服务层
-│   ├── llm_service.py
-│   ├── model_manager.py
-│   └── model_factory.py
-└── utils/            # 工具函数
-    ├── formatter.py
-    └── game_replay.py
-```
+1. **消息总线系统**：发布订阅模式，完全解耦
+2. **信息权限管理**：双重验证，分层存储
+3. **玩家记忆系统**：结构化记忆，自动处理
+4. **层次化Prompt架构**：授人以渔，而非授人以鱼
+5. **多模型支持**：灵活分配，差异化能力
 
----
+### 4. 技术能力体现
 
-## 扩展性设计
+- **架构设计能力**：消息总线、信息权限管理、层次化Prompt
+- **系统设计能力**：统一管理、可扩展性设计
+- **并发编程能力**：异步并发控制
+- **AI工程能力**：理解AI推理过程，设计有效的Prompt框架
+- **抽象能力**：将复杂的游戏逻辑抽象为可复用的思维框架
 
-### 1. 角色扩展
+### 5. 项目价值
 
-通过`Role`类定义新角色，系统自动支持：
-
-```python
-class NewRole(Role):
-    name = "新角色"
-    team = Team.GOOD
-    night_action = True
-    
-    def night_action(self, game_state):
-        # 实现夜晚行动
-        pass
-```
-
-### 2. 模型扩展
-
-通过`BaseLLMService`接口实现新模型：
-
-```python
-class NewModelService(BaseLLMService):
-    def generate_text(self, messages, **kwargs):
-        # 实现模型调用
-        pass
-```
-
-### 3. 阶段扩展
-
-通过`Phase`基类实现新阶段：
-
-```python
-class NewPhase:
-    async def execute(self):
-        # 实现阶段逻辑
-        pass
-```
-
-### 4. 订阅规则扩展
-
-通过`SubscriptionRule`接口实现新规则：
-
-```python
-class NewRule(SubscriptionRule):
-    def matches(self, message: Message, subscriber: Player) -> bool:
-        # 实现匹配逻辑
-        pass
-```
+- **完整性**：实现了完整的12人局游戏规则
+- **智能性**：AI玩家能够独立推理和决策
+- **公平性**：严格的信息权限控制，确保游戏公平
+- **可扩展性**：易于添加新角色、新模型、新功能
+- **可维护性**：清晰的架构设计，易于维护和扩展
 
 ---
 
 ## 总结
 
-Panda Werewolf 项目在以下方面具有创新性：
+Panda Werewolf 项目在以下方面具有突出的技术能力：
 
-1. **消息总线系统**：采用发布订阅模式，实现信息深度解耦
-2. **信息权限管理**：严格的信息可见性控制，确保游戏公平性
-3. **玩家记忆系统**：结构化的记忆管理，支持AI推理
-4. **层次化Prompt架构**：从元理解到具体策略，逐层深入
-5. **多模型支持**：灵活分配不同模型，实现差异化AI能力
-6. **完整复盘系统**：双格式输出，完整记录游戏过程
+1. **架构设计能力**：消息总线系统、信息权限管理、层次化Prompt架构
+2. **系统设计能力**：统一管理、可扩展性设计、规则引擎设计
+3. **并发编程能力**：异步并发控制、资源管理
+4. **AI工程能力**：理解AI推理过程，设计有效的Prompt框架
+5. **抽象能力**：将复杂的游戏逻辑抽象为可复用的思维框架
 
-这些设计使得项目不仅实现了完整的游戏功能，还具备了良好的扩展性和可维护性。
+这些设计使得项目不仅实现了完整的游戏功能，还具备了良好的扩展性和可维护性，是一个高质量的技术项目。
 
 ---
 
-**文档版本**：v1.0  
-**最后更新**：2024-11-10  
+**文档版本**：v2.0  
+**最后更新**：2025-11-11  
 **作者**：Panda Werewolf Team
 

@@ -1,81 +1,53 @@
-# 项目文档索引
+# 文档目录
 
-本目录包含项目的所有**当前有效**的详细文档。
+## 📖 使用指南
 
-## 📚 核心文档
+### 快速开始
+- **[DeepSeek 配置指南](DEEPSEEK_SETUP.md)** ⭐ 推荐 - DeepSeek模型配置和使用
+- **[模型扩展指南](MODEL_EXTENSION_GUIDE.md)** - 如何接入新的AI模型
+- **[角色扩展指南](ROLE_EXTENSION_GUIDE.md)** - 如何添加新角色
 
-### [项目完整总结与规划](PROJECT_SUMMARY.md) ⭐
-- 项目概述和核心特性
-- 当前游戏配置
-- 已实现功能清单
-- 最近修复与优化记录
-- 后续完善规划（P0/P1/P2优先级）
-- 技术架构说明
+### 系统功能
+- **[信息管理README](INFO_MANAGEMENT_README.md)** - 信息权限系统说明
+- **[信息管理设计](INFO_MANAGEMENT_DESIGN.md)** - 信息权限系统设计文档
+- **[信息管理使用指南](INFO_MANAGEMENT_USAGE.md)** - 详细使用方法
 
-**推荐优先阅读此文档了解项目全貌。**
+## 📚 设计文档
 
-### [技术设计文档](TECHNICAL_DESIGN.md)
-- 系统架构设计
-- 核心模块详细说明
-- AI系统架构
-- 数据流和交互设计
+### 核心设计
+- **[技术设计](TECHNICAL_DESIGN.md)** - 整体技术架构和设计
+- **[核心游戏规则](CORE_GAME_RULES.md)** - 游戏规则详细说明
+- **[项目总结](PROJECT_SUMMARY.md)** - 项目整体总结
 
-## 📖 功能文档
+### Prompt 系统
+- **[Prompt 架构](PROMPT_ARCHITECTURE.md)** - Prompt系统架构设计
+- **[Prompt 设计哲学](PROMPT_DESIGN_PHILOSOPHY.md)** - 设计理念和原则
 
-### [新增功能说明](NEW_FEATURES.md)
-- 角色配置调整
-- 警长竞选功能
-- 游戏复盘保存功能
-- 功能实现细节
+### 功能记录
+- **[新功能列表](NEW_FEATURES.md)** - 新增功能说明
 
-### [游戏流程修复说明](GAME_FLOW_FIXES.md)
-- 警长竞选时机修正
-- 遗言环节添加
-- 完善的警长竞选流程
-- 当前游戏流程说明
+## 🗄️ 历史文档
 
-### [角色扩展指南](ROLE_EXTENSION_GUIDE.md)
-- 如何添加新角色
-- 角色能力实现
-- 配置和使用说明
+存档于 `archive/` 目录，包含：
+- 历史实现总结和记录
+- 过时的重构文档
+- 旧的目录结构文档
 
-## 🛠️ 使用文档
+查看完整文档索引：[README_INDEX.md](README_INDEX.md)
 
-### [Web UI使用指南](../ui/README.md)
-- Web界面启动方式
-- 功能说明
-- 界面使用说明
-- 注意事项
+## 📂 推荐阅读顺序
 
-## 📋 项目维护文档
+### 新手入门
+1. [主README](../README.md)
+2. [DeepSeek配置指南](DEEPSEEK_SETUP.md)
+3. [主README的快速开始部分](../README.md#快速开始)
 
-### [文件组织结构](FILE_ORGANIZATION.md)
-- 项目目录结构说明
-- 文件组织原则
-- 最佳实践
+### 开发者
+1. [技术设计](TECHNICAL_DESIGN.md)
+2. [Prompt架构](PROMPT_ARCHITECTURE.md)
+3. [模型扩展指南](MODEL_EXTENSION_GUIDE.md)
 
-### [目录结构说明](DIRECTORY_STRUCTURE.md)
-- docs/ 和 docs_archive/ 职责划分
-- 文档分类和管理原则
-- 使用和维护建议
-
-## 🔍 快速查找
-
-根据你的需求选择文档：
-
-- **想了解项目整体情况** → [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)
-- **想了解技术实现** → [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md)
-- **想添加新功能** → [NEW_FEATURES.md](NEW_FEATURES.md)
-- **想添加新角色** → [ROLE_EXTENSION_GUIDE.md](ROLE_EXTENSION_GUIDE.md)
-- **想使用Web界面** → [ui/README.md](../ui/README.md)
-- **想了解修复历史** → [GAME_FLOW_FIXES.md](GAME_FLOW_FIXES.md)
-- **想了解项目结构** → [FILE_ORGANIZATION.md](FILE_ORGANIZATION.md)
-
----
-
-## 📁 目录说明
-
-- **docs/** - 当前有效的项目文档（本目录）
-- **docs_archive/** - 过时的文档和脚本（历史归档）
-
-返回 [项目主文档](../README.md)
+### 深入理解
+1. [核心游戏规则](CORE_GAME_RULES.md)
+2. [信息管理设计](INFO_MANAGEMENT_DESIGN.md)
+3. [Prompt设计哲学](PROMPT_DESIGN_PHILOSOPHY.md)

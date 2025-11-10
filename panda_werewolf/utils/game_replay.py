@@ -264,6 +264,14 @@ class GameReplaySaver:
                 "content": event.content
             })
         
+        # 保存信息流数据、玩家记忆和消息总线历史（如果提供）
+        if "info_flow" in game_result:
+            replay_data["info_flow"] = game_result["info_flow"]
+        if "player_memories" in game_result:
+            replay_data["player_memories"] = game_result["player_memories"]
+        if "message_bus" in game_result:
+            replay_data["message_bus"] = game_result["message_bus"]
+        
         # 保存到文件
         with open(filepath, 'w', encoding='utf-8') as f:
             json.dump(replay_data, f, ensure_ascii=False, indent=2)
@@ -462,7 +470,8 @@ class GameReplaySaver:
                             if event.event_type == "sheriff_speech":
                                 speaker = next((p for p in players if p.player_id == event.player_id), None)
                                 speaker_name = speaker.name if speaker else format_player_id(event.player_id)
-                                f.write(f"  - {format_player_id(event.player_id)} ({speaker_name}) 警上发言：\"{event.content}\"\n")
+                                speaker_role = speaker.role.name if speaker else "未知"
+                                f.write(f"  - {format_player_id(event.player_id)} ({speaker_name}) ({speaker_role}) 警上发言：\"{event.content}\"\n")
                         
                         # 显示投票
                         votes_dict = {}  # {voter_id: target_id}
@@ -490,6 +499,21 @@ class GameReplaySaver:
                                 sheriff = next((p for p in players if p.player_id == event.player_id), None)
                                 sheriff_name = sheriff.name if sheriff else format_player_id(event.player_id)
                                 f.write(f"  → {format_player_id(event.player_id)} ({sheriff_name}) 当选警长\n")
+                        
+                        # 显示警长竞选结果播报
+                        for event in sheriff_events:
+                            if event.event_type == "sheriff_election_announcement":
+                                f.write(f"  {event.content}\n")
+                    
+                    # 显示首夜遗言（phase 为 "last_words"）
+                    last_words_events_first_night = [e for e in game_state.game_history 
+                                                     if e.round_number == round_num and e.phase == "last_words"]
+                    for event in last_words_events_first_night:
+                        last_words_player = next((p for p in players if p.player_id == event.player_id), None)
+                        last_words_role = last_words_player.role.name if last_words_player else "未知"
+                        last_words_name = last_words_player.name if last_words_player else format_player_id(event.player_id)
+                        f.write(f"  [遗言] {format_player_id(event.player_id)} ({last_words_name}) ({last_words_role}): \"{event.content}\"\n")
+                    
                     f.write("\n")
                 
                 # 白天阶段
@@ -510,11 +534,15 @@ class GameReplaySaver:
                             if dead_player_ids:
                                 dead_display = ", ".join([format_player_id(pid) for pid in dead_player_ids])
                                 f.write(f"  [已死亡玩家（{len(dead_player_ids)}人）] {dead_display}\n")
-                    # 先显示上帝播报的死亡信息
+                    # 先显示上帝播报的死亡信息（首轮）
                     death_announcements = [e for e in day_events if e.event_type == "death_announcement"]
                     for event in death_announcements:
                         if event.content:
-                            f.write(f"  [上帝播报] {event.content}\n")
+                            # 如果内容已经包含[上帝播报]，直接使用；否则添加前缀
+                            if "[上帝播报]" in str(event.content):
+                                f.write(f"  {event.content}\n")
+                            else:
+                                f.write(f"  [上帝播报] {event.content}\n")
                     
                     # 显示警徽转移事件（可能来自上一轮的投票阶段）
                     # 检查上一轮的投票阶段是否有警徽转移
@@ -563,7 +591,7 @@ class GameReplaySaver:
                                 speaker_name = speaker.name if speaker else format_player_id(event.player_id)
                                 speaker_role = speaker.role.name if speaker else "未知"
                                 sheriff_marker = " [警长]" if speaker and speaker.is_sheriff else ""
-                                f.write(f"  - {format_player_id(event.player_id)} ({speaker_name}) [{speaker_role}]{sheriff_marker}: \"{event.content}\"\n")
+                                f.write(f"  - {format_player_id(event.player_id)} ({speaker_name}) ({speaker_role}){sheriff_marker}: \"{event.content}\"\n")
                     else:
                         # 没有记录顺序，按事件顺序显示
                         for event in speech_events:
@@ -571,7 +599,7 @@ class GameReplaySaver:
                             speaker_name = speaker.name if speaker else format_player_id(event.player_id)
                             speaker_role = speaker.role.name if speaker else "未知"
                             sheriff_marker = " [警长]" if speaker and speaker.is_sheriff else ""
-                            f.write(f"  - {format_player_id(event.player_id)} ({speaker_name}) [{speaker_role}]{sheriff_marker}: \"{event.content}\"\n")
+                            f.write(f"  - {format_player_id(event.player_id)} ({speaker_name}) ({speaker_role}){sheriff_marker}: \"{event.content}\"\n")
                     f.write("\n")
                 
                 # 投票阶段
@@ -594,18 +622,19 @@ class GameReplaySaver:
                                     vote_details.append((voter_id, target_id))
                     
                     # 显示每个玩家的投票选择
-                    for voter_id, target_id in sorted(vote_details, key=lambda x: x[0]):
-                        voter = next((p for p in players if p.player_id == voter_id), None)
-                        voter_name = voter.name if voter else format_player_id(voter_id)
-                        voter_role = voter.role.name if voter else "未知"
-                        target = next((p for p in players if p.player_id == target_id), None)
-                        target_name = target.name if target else format_player_id(target_id)
-                        sheriff_marker = " [警长，1.5票]" if voter and voter.is_sheriff else ""
-                        f.write(f"  - {format_player_id(voter_id)} ({voter_name}) [{voter_role}]{sheriff_marker} 投票给：{format_player_id(target_id)} ({target_name})\n")
+                    if vote_details:
+                        for voter_id, target_id in sorted(vote_details, key=lambda x: x[0]):
+                            voter = next((p for p in players if p.player_id == voter_id), None)
+                            voter_name = voter.name if voter else format_player_id(voter_id)
+                            voter_role = voter.role.name if voter else "未知"
+                            target = next((p for p in players if p.player_id == target_id), None)
+                            target_name = target.name if target else format_player_id(target_id)
+                            sheriff_marker = " [警长，1.5票]" if voter and voter.is_sheriff else ""
+                            f.write(f"  - {format_player_id(voter_id)} ({voter_name}) ({voter_role}){sheriff_marker} 投票给：{format_player_id(target_id)} ({target_name})\n")
                     
-                    # 统计汇总
+                    # 统计汇总（得票播报）- 必须显示，即使 votes 为空也要显示提示
                     if votes:
-                        f.write("\n  统计：\n")
+                        f.write("\n  [得票统计]\n")
                         for target_id, voters in sorted(votes.items(), key=lambda x: len(x[1]), reverse=True):
                             target = next((p for p in players if p.player_id == target_id), None)
                             target_name = target.name if target else format_player_id(target_id)
@@ -618,17 +647,39 @@ class GameReplaySaver:
                                 f.write(f"    {format_player_id(target_id)} ({target_name}): {vote_count:.1f}票\n")
                             else:
                                 f.write(f"    {format_player_id(target_id)} ({target_name}): {vote_count}票\n")
+                    elif vote_details:
+                        # 如果有投票但没有统计到 votes 中，至少显示提示
+                        f.write("\n  [得票统计] 无有效投票\n")
                     
-                    # 被淘汰的玩家
+                    # 被淘汰的玩家（死亡信息播报）- 必须显示
                     eliminated = [e for e in voting_events if e.event_type == "death"]
-                    for event in eliminated:
-                        eliminated_player = next((p for p in players if p.player_id == event.player_id), None)
-                        eliminated_role = eliminated_player.role.name if eliminated_player else "未知"
-                        if isinstance(event.content, dict):
-                            votes_received = event.content.get("votes", "")
-                            f.write(f"  → {format_player_id(event.player_id)} [{eliminated_role}] 被投票淘汰（获得{votes_received}票）\n")
-                        else:
-                            f.write(f"  → {format_player_id(event.player_id)} [{eliminated_role}] 被投票淘汰\n")
+                    if eliminated:
+                        for event in eliminated:
+                            eliminated_player = next((p for p in players if p.player_id == event.player_id), None)
+                            eliminated_role = eliminated_player.role.name if eliminated_player else "未知"
+                            eliminated_name = eliminated_player.name if eliminated_player else format_player_id(event.player_id)
+                            if isinstance(event.content, dict):
+                                votes_received = event.content.get("votes", "")
+                                f.write(f"  [死亡信息] {format_player_id(event.player_id)} ({eliminated_name}) ({eliminated_role}) 被投票淘汰（获得{votes_received}票）\n")
+                            else:
+                                content_str = str(event.content) if event.content else ""
+                                if "获得" in content_str:
+                                    f.write(f"  [死亡信息] {format_player_id(event.player_id)} ({eliminated_name}) ({eliminated_role}) {content_str}\n")
+                                else:
+                                    f.write(f"  [死亡信息] {format_player_id(event.player_id)} ({eliminated_name}) ({eliminated_role}) 被投票淘汰\n")
+                    
+                    # 显示特殊技能触发（猎人开枪、狼王开枪、白痴翻牌）
+                    hunter_shots = [e for e in voting_events if e.event_type == "hunter_shot"]
+                    for event in hunter_shots:
+                        f.write(f"  → [猎人开枪] {format_player_id(event.player_id)} {event.content}\n")
+                    
+                    wolf_king_shots = [e for e in voting_events if e.event_type == "wolf_king_shot"]
+                    for event in wolf_king_shots:
+                        f.write(f"  → [狼王开枪] {format_player_id(event.player_id)} {event.content}\n")
+                    
+                    idiot_reveals = [e for e in voting_events if e.event_type == "idiot_revealed"]
+                    for event in idiot_reveals:
+                        f.write(f"  → [白痴翻牌] {format_player_id(event.player_id)} 翻牌免死，失去投票权但保留发言权\n")
                     
                     # 显示投票阶段的警徽转移事件
                     badge_transfers_voting = [e for e in voting_events if e.event_type == "sheriff_badge_transferred"]
@@ -639,6 +690,15 @@ class GameReplaySaver:
                     for event in badge_lost_voting:
                         if event.content:
                             f.write(f"  → [警徽消失] {event.content}\n")
+                    
+                    # 显示遗言信息（投票阶段的遗言）
+                    last_words_events = [e for e in voting_events if e.event_type == "last_words"]
+                    if last_words_events:
+                        for event in last_words_events:
+                            last_words_player = next((p for p in players if p.player_id == event.player_id), None)
+                            last_words_role = last_words_player.role.name if last_words_player else "未知"
+                            last_words_name = last_words_player.name if last_words_player else format_player_id(event.player_id)
+                            f.write(f"  [遗言] {format_player_id(event.player_id)} ({last_words_name}) ({last_words_role}): \"{event.content}\"\n")
                     
                     f.write("\n")
         

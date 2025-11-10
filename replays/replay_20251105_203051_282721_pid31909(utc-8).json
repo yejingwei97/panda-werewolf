@@ -2,9 +2,10 @@
   "game_info": {
     "total_players": 12,
     "game_start_time": "20251105_203051_282721_pid31909",
-    "sheriff_id": null,
-    "total_rounds": 0,
-    "game_result": null
+    "sheriff_id": 1,
+    "total_rounds": 7,
+    "game_result": "狼人阵营胜利！狼人数量已达到或超过好人数量。",
+    "game_end_time": "20251105_203517"
   },
   "players": [
     {
@@ -12,10 +13,10 @@
       "name": "Player 1",
       "role": "村民",
       "team": "good",
-      "is_sheriff": false,
-      "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "is_sheriff": true,
+      "final_status": "dead",
+      "speeches_count": 7,
+      "votes_count": 7,
       "night_actions_count": 0
     },
     {
@@ -24,9 +25,9 @@
       "role": "预言家",
       "team": "good",
       "is_sheriff": false,
-      "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "final_status": "dead",
+      "speeches_count": 2,
+      "votes_count": 2,
       "night_actions_count": 0
     },
     {
@@ -35,9 +36,9 @@
       "role": "狼人",
       "team": "evil",
       "is_sheriff": false,
-      "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "final_status": "dead",
+      "speeches_count": 4,
+      "votes_count": 4,
       "night_actions_count": 0
     },
     {
@@ -46,9 +47,9 @@
       "role": "村民",
       "team": "good",
       "is_sheriff": false,
-      "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "final_status": "dead",
+      "speeches_count": 3,
+      "votes_count": 3,
       "night_actions_count": 0
     },
     {
@@ -58,8 +59,8 @@
       "team": "good",
       "is_sheriff": false,
       "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "speeches_count": 7,
+      "votes_count": 7,
       "night_actions_count": 0
     },
     {
@@ -69,8 +70,8 @@
       "team": "evil",
       "is_sheriff": false,
       "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "speeches_count": 7,
+      "votes_count": 7,
       "night_actions_count": 0
     },
     {
@@ -79,9 +80,9 @@
       "role": "猎人",
       "team": "good",
       "is_sheriff": false,
-      "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "final_status": "dead",
+      "speeches_count": 7,
+      "votes_count": 7,
       "night_actions_count": 0
     },
     {
@@ -90,9 +91,9 @@
       "role": "狼人",
       "team": "evil",
       "is_sheriff": false,
-      "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "final_status": "dead",
+      "speeches_count": 6,
+      "votes_count": 6,
       "night_actions_count": 0
     },
     {
@@ -102,8 +103,8 @@
       "team": "good",
       "is_sheriff": false,
       "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "speeches_count": 7,
+      "votes_count": 7,
       "night_actions_count": 0
     },
     {
@@ -113,8 +114,8 @@
       "team": "evil",
       "is_sheriff": false,
       "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "speeches_count": 7,
+      "votes_count": 7,
       "night_actions_count": 0
     },
     {
@@ -123,9 +124,9 @@
       "role": "村民",
       "team": "good",
       "is_sheriff": false,
-      "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "final_status": "dead",
+      "speeches_count": 5,
+      "votes_count": 5,
       "night_actions_count": 0
     },
     {
@@ -134,12 +135,2850 @@
       "role": "女巫",
       "team": "good",
       "is_sheriff": false,
-      "final_status": "alive",
-      "speeches_count": 0,
-      "votes_count": 0,
+      "final_status": "dead",
+      "speeches_count": 1,
+      "votes_count": 1,
       "night_actions_count": 0
     }
   ],
-  "rounds": [],
-  "game_history": []
+  "rounds": [
+    {
+      "round": 1,
+      "phases": {
+        "night": [],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "dead_players": []
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚是平安夜。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 2,
+            "content": {
+              "reason": "警长 2号玩家 决定从警右 3号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+              "first_speaker_id": 3,
+              "speech_order": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                1,
+                2
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 11,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 12,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 2,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 12
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 12
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 12
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 12
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 12,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 12,
+            "content": "被投票淘汰（获得4票）",
+            "phase": "voting"
+          }
+        ],
+        "special": [
+          {
+            "event_type": "sheriff_candidate",
+            "player_id": 2,
+            "content": "竞选警长",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_speech",
+            "player_id": 2,
+            "content": "我想竞选警长，希望能带领大家找出狼人。",
+            "phase": "sheriff_election"
+          },
+          {
+            "event_type": "sheriff_elected",
+            "player_id": 2,
+            "content": "当选警长",
+            "phase": "sheriff_election"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "phases": {
+        "night": [],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "dead_players": [
+                12
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚是平安夜。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 2,
+            "content": {
+              "reason": "警长 2号玩家 决定从警右 3号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+              "first_speaker_id": 3,
+              "speech_order": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                1,
+                2
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 11,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 2,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 2,
+            "content": {
+              "target_id": 11
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 9
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 2
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 3
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 2,
+            "content": "被投票淘汰（获得3票）",
+            "phase": "voting"
+          },
+          {
+            "event_type": "sheriff_badge_transferred",
+            "player_id": 7,
+            "content": "警长 2号玩家 死亡，警徽移交给 7号玩家",
+            "phase": "voting"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "phases": {
+        "night": [],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "dead_players": [
+                2,
+                12
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚是平安夜。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 7,
+            "content": {
+              "reason": "警长 7号玩家 决定从警右 8号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+              "first_speaker_id": 8,
+              "speech_order": [
+                8,
+                9,
+                10,
+                11,
+                1,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 11,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 4,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 11
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 4
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 4,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 11
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 4
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 8
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 4
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 4,
+            "content": "被投票淘汰（获得3.5票）",
+            "phase": "voting"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "phases": {
+        "night": [],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                3,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "dead_players": [
+                2,
+                4,
+                12
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚是平安夜。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 7,
+            "content": {
+              "reason": "警长 7号玩家 决定从警右 8号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+              "first_speaker_id": 8,
+              "speech_order": [
+                8,
+                9,
+                10,
+                11,
+                1,
+                3,
+                5,
+                6,
+                7
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 11,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 3,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 3,
+            "content": {
+              "target_id": 11
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 3
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 9
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 3
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 8
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 3,
+            "content": "被投票淘汰（获得2.5票）",
+            "phase": "voting"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "phases": {
+        "night": [],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "dead_players": [
+                2,
+                3,
+                4,
+                12
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚是平安夜。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 7,
+            "content": {
+              "reason": "警长 7号玩家 决定从警右 8号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+              "first_speaker_id": 8,
+              "speech_order": [
+                8,
+                9,
+                10,
+                11,
+                1,
+                5,
+                6,
+                7
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 11,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 11
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 11
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 11
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 11,
+            "content": {
+              "target_id": 6
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 11,
+            "content": "被投票淘汰（获得3票）",
+            "phase": "voting"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "phases": {
+        "night": [],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "dead_players": [
+                2,
+                3,
+                4,
+                11,
+                12
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚是平安夜。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 7,
+            "content": {
+              "reason": "警长 7号玩家 决定从警右 8号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+              "first_speaker_id": 8,
+              "speech_order": [
+                8,
+                9,
+                10,
+                1,
+                5,
+                6,
+                7
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 8,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 8
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 10
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 8
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 8,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 8
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 8,
+            "content": "被投票淘汰（获得3.5票）",
+            "phase": "voting"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "phases": {
+        "night": [],
+        "day": [
+          {
+            "event_type": "alive_info",
+            "player_id": null,
+            "content": {
+              "alive_players": [
+                1,
+                5,
+                6,
+                7,
+                9,
+                10
+              ],
+              "dead_players": [
+                2,
+                3,
+                4,
+                8,
+                11,
+                12
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "death_announcement",
+            "player_id": null,
+            "content": "[上帝播报] 昨晚是平安夜。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech_order",
+            "player_id": 7,
+            "content": {
+              "reason": "警长 7号玩家 决定从警右 9号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+              "first_speaker_id": 9,
+              "speech_order": [
+                9,
+                10,
+                1,
+                5,
+                6,
+                7
+              ]
+            },
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 9,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 10,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 1,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 5,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 6,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          },
+          {
+            "event_type": "speech",
+            "player_id": 7,
+            "content": "我需要更多时间思考。",
+            "phase": "day"
+          }
+        ],
+        "voting": [
+          {
+            "event_type": "vote",
+            "player_id": 1,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 5,
+            "content": {
+              "target_id": 1
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 6,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 7,
+            "content": {
+              "target_id": 9
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 9,
+            "content": {
+              "target_id": 7
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "vote",
+            "player_id": 10,
+            "content": {
+              "target_id": 5
+            },
+            "phase": "voting"
+          },
+          {
+            "event_type": "death",
+            "player_id": 7,
+            "content": "被投票淘汰（获得3票）",
+            "phase": "voting"
+          },
+          {
+            "event_type": "sheriff_badge_transferred",
+            "player_id": 1,
+            "content": "警长 7号玩家 死亡，警徽移交给 1号玩家",
+            "phase": "voting"
+          },
+          {
+            "event_type": "hunter_shot",
+            "player_id": 7,
+            "content": "开枪带走了 1号玩家",
+            "phase": "voting"
+          }
+        ]
+      }
+    }
+  ],
+  "game_history": [
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_candidate",
+      "player_id": 2,
+      "content": "竞选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_speech",
+      "player_id": 2,
+      "content": "我想竞选警长，希望能带领大家找出狼人。"
+    },
+    {
+      "round_number": 1,
+      "phase": "sheriff_election",
+      "event_type": "sheriff_elected",
+      "player_id": 2,
+      "content": "当选警长"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "dead_players": []
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚是平安夜。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 2,
+      "content": {
+        "reason": "警长 2号玩家 决定从警右 3号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+        "first_speaker_id": 3,
+        "speech_order": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 11,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 12,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 2,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 12
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 12
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 12
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 12
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 12,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 1,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 12,
+      "content": "被投票淘汰（获得4票）"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "dead_players": [
+          12
+        ]
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚是平安夜。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 2,
+      "content": {
+        "reason": "警长 2号玩家 决定从警右 3号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+        "first_speaker_id": 3,
+        "speech_order": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 11,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 2,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 2,
+      "content": {
+        "target_id": 11
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 9
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 2
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 3
+      }
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 2,
+      "content": "被投票淘汰（获得3票）"
+    },
+    {
+      "round_number": 2,
+      "phase": "voting",
+      "event_type": "sheriff_badge_transferred",
+      "player_id": 7,
+      "content": "警长 2号玩家 死亡，警徽移交给 7号玩家"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "dead_players": [
+          2,
+          12
+        ]
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚是平安夜。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 7,
+      "content": {
+        "reason": "警长 7号玩家 决定从警右 8号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+        "first_speaker_id": 8,
+        "speech_order": [
+          8,
+          9,
+          10,
+          11,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 11,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 4,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 11
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 4
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 4,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 11
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 4
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 8
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 4
+      }
+    },
+    {
+      "round_number": 3,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 4,
+      "content": "被投票淘汰（获得3.5票）"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "dead_players": [
+          2,
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚是平安夜。"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 7,
+      "content": {
+        "reason": "警长 7号玩家 决定从警右 8号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+        "first_speaker_id": 8,
+        "speech_order": [
+          8,
+          9,
+          10,
+          11,
+          1,
+          3,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 11,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 3,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 4,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 3,
+      "content": {
+        "target_id": 11
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 3
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 9
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 3
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 8
+      }
+    },
+    {
+      "round_number": 4,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 3,
+      "content": "被投票淘汰（获得2.5票）"
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "dead_players": [
+          2,
+          3,
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚是平安夜。"
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 7,
+      "content": {
+        "reason": "警长 7号玩家 决定从警右 8号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+        "first_speaker_id": 8,
+        "speech_order": [
+          8,
+          9,
+          10,
+          11,
+          1,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 11,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 5,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 5,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 11
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 11
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 11
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 11,
+      "content": {
+        "target_id": 6
+      }
+    },
+    {
+      "round_number": 5,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 11,
+      "content": "被投票淘汰（获得3票）"
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "dead_players": [
+          2,
+          3,
+          4,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚是平安夜。"
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 7,
+      "content": {
+        "reason": "警长 7号玩家 决定从警右 8号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+        "first_speaker_id": 8,
+        "speech_order": [
+          8,
+          9,
+          10,
+          1,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 8,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 6,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 6,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 6,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 8
+      }
+    },
+    {
+      "round_number": 6,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 10
+      }
+    },
+    {
+      "round_number": 6,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 8
+      }
+    },
+    {
+      "round_number": 6,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 8,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 6,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 6,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 8
+      }
+    },
+    {
+      "round_number": 6,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 8,
+      "content": "被投票淘汰（获得3.5票）"
+    },
+    {
+      "round_number": 7,
+      "phase": "day",
+      "event_type": "alive_info",
+      "player_id": null,
+      "content": {
+        "alive_players": [
+          1,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "dead_players": [
+          2,
+          3,
+          4,
+          8,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "round_number": 7,
+      "phase": "day",
+      "event_type": "death_announcement",
+      "player_id": null,
+      "content": "[上帝播报] 昨晚是平安夜。"
+    },
+    {
+      "round_number": 7,
+      "phase": "day",
+      "event_type": "speech_order",
+      "player_id": 7,
+      "content": {
+        "reason": "警长 7号玩家 决定从警右 9号玩家 开始，顺时针发言，警长最后发言归票（理由：默认设置（决策失败））",
+        "first_speaker_id": 9,
+        "speech_order": [
+          9,
+          10,
+          1,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "round_number": 7,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 9,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 7,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 10,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 7,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 1,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 7,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 5,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 7,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 6,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 7,
+      "phase": "day",
+      "event_type": "speech",
+      "player_id": 7,
+      "content": "我需要更多时间思考。"
+    },
+    {
+      "round_number": 7,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 1,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 7,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 5,
+      "content": {
+        "target_id": 1
+      }
+    },
+    {
+      "round_number": 7,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 6,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 7,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 7,
+      "content": {
+        "target_id": 9
+      }
+    },
+    {
+      "round_number": 7,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 9,
+      "content": {
+        "target_id": 7
+      }
+    },
+    {
+      "round_number": 7,
+      "phase": "voting",
+      "event_type": "vote",
+      "player_id": 10,
+      "content": {
+        "target_id": 5
+      }
+    },
+    {
+      "round_number": 7,
+      "phase": "voting",
+      "event_type": "death",
+      "player_id": 7,
+      "content": "被投票淘汰（获得3票）"
+    },
+    {
+      "round_number": 7,
+      "phase": "voting",
+      "event_type": "sheriff_badge_transferred",
+      "player_id": 1,
+      "content": "警长 7号玩家 死亡，警徽移交给 1号玩家"
+    },
+    {
+      "round_number": 7,
+      "phase": "voting",
+      "event_type": "hunter_shot",
+      "player_id": 7,
+      "content": "开枪带走了 1号玩家"
+    }
+  ]
 }

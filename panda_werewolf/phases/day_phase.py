@@ -1,10 +1,12 @@
 """
 白天阶段处理
 """
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from panda_werewolf.models.player import Player
 from panda_werewolf.core.game_state import GameState, GameEvent
+from panda_werewolf.core.message_bus import MessageBus, Subscriber, BeforePositionRule, create_default_subscription
 from panda_werewolf.ai.ai_player import AIPlayer
+from panda_werewolf.ai.prompts import PromptBuilder
 from panda_common.logger_config import logger
 
 
@@ -16,16 +18,32 @@ def format_player_id(player_id: int) -> str:
 class DayPhase:
     """白天阶段"""
     
-    def __init__(self, game_state: GameState, ai_players: Dict[int, AIPlayer]):
+    def __init__(self, game_state: GameState, ai_players: Dict[int, AIPlayer], 
+                 info_manager=None, message_bus: Optional[MessageBus] = None,
+                 player_subscribers: Optional[Dict[int, Subscriber]] = None):
+        """
+        初始化白天阶段
+        
+        Args:
+            game_state: 游戏状态
+            ai_players: AI玩家字典
+            info_manager: 信息管理器（可选）
+            message_bus: 消息总线（可选）
+            player_subscribers: 玩家订阅者字典（可选）
+        """
         self.game_state = game_state
         self.ai_players = ai_players
+        self.info_manager = info_manager
+        self.message_bus = message_bus
+        self.player_subscribers = player_subscribers or {}
     
-    async def execute(self, night_results: Dict[str, Any]) -> List[Dict[str, Any]]:
+    async def execute(self, night_results: Dict[str, Any], is_first_day: bool = False) -> List[Dict[str, Any]]:
         """
         执行白天阶段
         
         Args:
             night_results: 夜晚行动结果
+            is_first_day: 是否是第一天（控制死讯公布和遗言的顺序）
         
         Returns:
             发言记录列表
@@ -49,65 +67,100 @@ class DayPhase:
         )
         self.game_state.add_event(alive_info_event)
         
-        # 公布死亡信息（完善版：区分平安夜被救和空刀）
+        # 初始化deaths列表（用于后续判断发言顺序）
         deaths = []
-        attacks = night_results.get("attacks", [])
-        saves = night_results.get("saves", [])
-        saved_ids = {s["target_id"] for s in saves}
-        poisons = night_results.get("poisons", [])
         
-        # 收集所有死亡（攻击但没被救、被毒死）
-        for attack in attacks:
-            if attack["target_id"] not in saved_ids:  # 没被救
-                deaths.append(f"{format_player_id(attack['target_id'])}（被狼人攻击）")
-        
-        for poison in poisons:
-            deaths.append(f"{format_player_id(poison['target_id'])}（被女巫毒死）")
-        
-        # 构建详细的死亡播报信息
-        # 规则：如果是平安夜（有人被救），不透露被攻击的玩家ID（只有女巫知道）
-        announcement_lines = []
-        if attacks:
+        # 公布死亡信息（完善版：区分平安夜被救和空刀）
+        # 第一天：死讯在警长竞选后、遗言前公布（在game_engine中单独处理）
+        # 后续天：死讯在day_phase开始时公布（这里处理）
+        if not is_first_day:
+            attacks = night_results.get("attacks", [])
+            saves = night_results.get("saves", [])
+            saved_ids = {s["target_id"] for s in saves}
+            poisons = night_results.get("poisons", [])
+            
+            # 收集所有死亡（攻击但没被救、被毒死）
+            for attack in attacks:
+                if attack["target_id"] not in saved_ids:  # 没被救
+                    deaths.append(f"{format_player_id(attack['target_id'])}（被狼人攻击）")
+            
+            for poison in poisons:
+                deaths.append(f"{format_player_id(poison['target_id'])}（被女巫毒死）")
+            
+            # 构建详细的死亡播报信息
+            # 规则：如果是平安夜（有人被救），不透露被攻击的玩家ID（只有女巫知道）
+            announcement_lines = []
+            if attacks:
+                for attack in attacks:
+                    target_id = attack["target_id"]
+                    if target_id in saved_ids:
+                        # 被攻击但被救 - 平安夜，不透露被攻击的玩家ID
+                        # 所有玩家只知道"昨晚是平安夜"（可能是女巫救人，也可能是空刀）
+                        pass  # 不添加任何信息，稍后统一处理
+                    else:
+                        # 被攻击且死亡 - 可以透露死亡信息
+                        announcement_lines.append(f"- {format_player_id(target_id)}被狼人攻击，死亡。")
+            else:
+                # 空刀 - 在平安夜情况下也不透露，统一显示"平安夜"
+                pass
+            
+            # 检查是否有被毒的
+            if poisons:
+                for poison in poisons:
+                    announcement_lines.append(f"- {format_player_id(poison['target_id'])}被女巫使用毒药毒死。")
+            
+            # 生成最终播报信息（统一格式）
+            # 统计死亡人数
+            deaths_count = len(deaths)
+            if announcement_lines or deaths_count > 0:
+                # 有死亡的情况
+                announcement_text = "[上帝播报] 昨晚发生以下情况：\n"
+                if announcement_lines:
+                    announcement_text += "\n".join(announcement_lines)
+                announcement_text += f"\n\n共 {deaths_count} 人死亡。"
+            else:
+                # 平安夜（无人死亡）
+                announcement_text = "[上帝播报] 昨晚是平安夜。"
+            
+            logger.info(announcement_text)
+            death_event = GameEvent(
+                event_type="death_announcement",
+                round_number=self.game_state.round_number,
+                phase="day",
+                player_id=None,
+                content=announcement_text
+            )
+            self.game_state.add_event(death_event)
+            
+            # 后续轮次：检查夜间死亡玩家中是否有猎人（被刀死亡的猎人可开枪）
+            # 规范：开枪技能在公布死讯后立即发动
+            # 需要通过info_manager回调到game_engine处理，这里只是标记
+            # 实际开枪逻辑应该在game_engine中处理
+            # 这里先记录需要开枪的猎人，返回给game_engine处理
+            self.game_state.night_hunters_to_shoot = []
             for attack in attacks:
                 target_id = attack["target_id"]
-                if target_id in saved_ids:
-                    # 被攻击但被救 - 平安夜，不透露被攻击的玩家ID
-                    # 所有玩家只知道"昨晚是平安夜"（可能是女巫救人，也可能是空刀）
-                    pass  # 不添加任何信息，稍后统一处理
-                else:
-                    # 被攻击且死亡 - 可以透露死亡信息
-                    announcement_lines.append(f"- {format_player_id(target_id)}被狼人攻击，死亡。")
+                if target_id not in saved_ids:  # 被刀且未被救
+                    from panda_werewolf.models.player import Player
+                    # 需要访问game_state的完整players列表
+                    for player in self.game_state.players:
+                        if player.player_id == target_id and not player.alive and player.role.name == "猎人":
+                            if not player.was_poisoned and not player.hunter_shot_used:
+                                self.game_state.night_hunters_to_shoot.append(player.player_id)
         else:
-            # 空刀 - 在平安夜情况下也不透露，统一显示"平安夜"
-            pass
-        
-        # 检查是否有被毒的
-        if poisons:
+            # 第一天：死讯已在game_engine中公布，但这里需要构建deaths列表用于确定发言顺序
+            attacks = night_results.get("attacks", [])
+            saves = night_results.get("saves", [])
+            saved_ids = {s["target_id"] for s in saves}
+            poisons = night_results.get("poisons", [])
+            
+            # 收集所有死亡（攻击但没被救、被毒死）
+            for attack in attacks:
+                if attack["target_id"] not in saved_ids:  # 没被救
+                    deaths.append(f"{format_player_id(attack['target_id'])}（被狼人攻击）")
+            
             for poison in poisons:
-                announcement_lines.append(f"- {format_player_id(poison['target_id'])}被女巫使用毒药毒死。")
-        
-        # 生成最终播报信息（统一格式）
-        # 统计死亡人数
-        deaths_count = len(deaths)
-        if announcement_lines or deaths_count > 0:
-            # 有死亡的情况
-            announcement_text = "[上帝播报] 昨晚发生以下情况：\n"
-            if announcement_lines:
-                announcement_text += "\n".join(announcement_lines)
-            announcement_text += f"\n\n共 {deaths_count} 人死亡。"
-        else:
-            # 平安夜（无人死亡）
-            announcement_text = "[上帝播报] 昨晚是平安夜。"
-        
-        logger.info(announcement_text)
-        death_event = GameEvent(
-            event_type="death_announcement",
-            round_number=self.game_state.round_number,
-            phase="day",
-            player_id=None,
-            content=announcement_text
-        )
-        self.game_state.add_event(death_event)
+                deaths.append(f"{format_player_id(poison['target_id'])}（被女巫毒死）")
         
         # 确定发言顺序
         # 规则：
@@ -115,11 +168,10 @@ class DayPhase:
         # 2. 如果有死者，从死者的下一位开始（但不能是警长）
         # 3. 如果没有死者且有警长，警长决定从自己的左边或右边开始（不能从自己开始）
         # 4. 如果没有死者也没有警长，从Player 1开始
-        # 注意：白痴被投票后失去发言权，但仍存活，需要过滤
+        # 注意：白痴被投票后保留发言权，只失去投票权
         # 确保按玩家ID排序，保证发言顺序的一致性
         alive_players = sorted(
-            [p for p in self.game_state.alive_players 
-             if not (p.role.name == "白痴" and p.idiot_revealed)],
+            self.game_state.alive_players,
             key=lambda p: p.player_id
         )
         if not alive_players:
@@ -325,8 +377,22 @@ class DayPhase:
             player = alive_players[idx]
             ai_player = self.ai_players[player.player_id]
             
+            # 动态更新订阅规则：添加前置位规则
+            if self.message_bus and player.player_id in self.player_subscribers:
+                subscriber = self.player_subscribers[player.player_id]
+                # 添加前置位规则到订阅规则列表
+                before_position_rule = BeforePositionRule(order + 1, alive_players)
+                if before_position_rule not in subscriber.rules:
+                    subscriber.rules.append(before_position_rule)
+            
             logger.info(f"{format_player_id(player.player_id)} ({player.name}) 正在发言...")
             # 传递当前轮次已收集的发言，让当前玩家只能看到前置位发言
+            # 打印第一个和第二个发言人员的prompt（仅用于排查问题）
+            if order + 1 <= 2:
+                prompt = PromptBuilder.build_speech_prompt(
+                    player, self.game_state, order + 1, speeches
+                )
+                logger.info(f"\n{'='*80}\n[DEBUG] 第{self.game_state.round_number}轮 - 第{order + 1}个发言玩家 ({format_player_id(player.player_id)}) 的Prompt:\n{'='*80}\n{prompt}\n{'='*80}\n")
             speech = await ai_player.generate_speech(
                 self.game_state, 
                 order + 1, 
@@ -352,6 +418,21 @@ class DayPhase:
             })
             
             logger.info(f"{format_player_id(player.player_id)}: \"{speech}\"")
+            
+            # 通过消息总线发布发言（包含发言顺序）
+            if self.info_manager:
+                self.info_manager.god_role.announce_speech(
+                    player_id=player.player_id,
+                    speech=speech,
+                    round_number=self.game_state.round_number,
+                    speech_order=order + 1
+                )
+                
+                # 所有玩家拉取最新信息（消息总线会自动过滤前置位信息）
+                from panda_werewolf.core.player_memory import PlayerMemory
+                for ai_p in self.ai_players.values():
+                    if hasattr(ai_p, 'player_memory') and isinstance(ai_p.player_memory, PlayerMemory):
+                        ai_p.player_memory.pull_latest_info()
         
         return speeches
 

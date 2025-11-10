@@ -4,19 +4,26 @@ AI狼人杀游戏主入口
 import asyncio
 import sys
 from panda_werewolf.core.game_engine import GameEngine
+from panda_werewolf.config import get_config
 from panda_common.logger_config import logger
 
 
 async def main():
     """主函数"""
     try:
+        # 初始化配置（会自动加载 .env 文件）
+        config = get_config()
+        
         print("=" * 60)
         print("AI狼人杀游戏")
         print("=" * 60)
         print()
         
+        # 从统一配置读取默认玩家数
+        num_players = config.game.default_num_players
+        
         # 创建游戏引擎（默认12人局：4民、4狼、预女猎白）
-        engine = GameEngine(num_players=12)
+        engine = GameEngine(num_players=num_players)
         
         # 运行游戏
         result = await engine.run_game()

@@ -5,6 +5,7 @@ import streamlit as st
 import json
 import asyncio
 import sys
+import os
 from pathlib import Path
 
 # 添加项目路径（从ui目录回到项目根目录）
@@ -15,15 +16,32 @@ sys.path.insert(0, str(project_root))
 try:
     from panda_werewolf.core.game_engine import GameEngine
     from panda_werewolf.utils.game_replay import GameReplaySaver
+    from panda_werewolf.config import get_config
     GAME_ENGINE_AVAILABLE = True
 except ImportError as e:
     GAME_ENGINE_AVAILABLE = False
     IMPORT_ERROR = str(e)
 
 
+def get_replay_dir():
+    """获取复盘目录路径"""
+    if GAME_ENGINE_AVAILABLE:
+        try:
+            config = get_config()
+            replay_path = config.game.replay_save_path
+            if os.path.isabs(replay_path):
+                return Path(replay_path)
+            else:
+                return project_root / replay_path
+        except Exception:
+            pass
+    # 默认路径
+    return project_root / "replays"
+
+
 def load_latest_replay():
     """加载最新的复盘文件"""
-    replay_dir = project_root / "replays"
+    replay_dir = get_replay_dir()
     if not replay_dir.exists():
         return None
     
@@ -36,6 +54,29 @@ def load_latest_replay():
         return json.load(f)
 
 
+def list_all_replays():
+    """列出所有复盘文件"""
+    replay_dir = get_replay_dir()
+    if not replay_dir.exists():
+        return []
+    
+    json_files = list(replay_dir.glob("replay_*.json"))
+    # 按修改时间排序，最新的在前
+    json_files.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return json_files
+
+
+def load_replay_by_filename(filename: str):
+    """根据文件名加载复盘文件"""
+    replay_dir = get_replay_dir()
+    filepath = replay_dir / filename
+    if not filepath.exists():
+        return None
+    
+    with open(filepath, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+
 def format_player_id(player_id: int) -> str:
     """格式化玩家ID为中文显示"""
     return f"{player_id}号玩家"
@@ -45,6 +86,7 @@ def format_role_name(role_name: str) -> str:
     """格式化角色名称"""
     role_icons = {
         "狼人": "🐺",
+        "狼王": "👑🐺",
         "村民": "👤",
         "预言家": "🔮",
         "女巫": "🧪",
@@ -252,16 +294,41 @@ def main():
         st.markdown("---")
         st.header("复盘")
         
-        if st.button("加载最新复盘", use_container_width=True):
-            replay_data = load_latest_replay()
+        # 列出所有复盘文件供选择
+        replay_files = list_all_replays()
+        if replay_files:
+            # 创建文件选择列表（显示文件名和修改时间）
+            file_options = {}
+            for f in replay_files:
+                mtime = f.stat().st_mtime
+                from datetime import datetime
+                time_str = datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M:%S")
+                display_name = f"{f.name} ({time_str})"
+                file_options[display_name] = f.name
+            
+            if file_options:
+                selected_display = st.selectbox(
+                    "选择复盘文件",
+                    options=list(file_options.keys()),
+                    index=0,
+                    help="选择要查看的复盘文件"
+                )
+                
+                if st.button("加载复盘", use_container_width=True):
+                    selected_file = file_options[selected_display]
+                    replay_data = load_replay_by_filename(selected_file)
             if replay_data:
                 st.session_state.replay_data = replay_data
+                st.session_state.replay_filename = selected_file
                 st.success("复盘加载成功！")
             else:
-                st.error("未找到复盘文件")
+                st.error("加载复盘文件失败")
+        else:
+            st.warning("未找到复盘文件")
         
         if "replay_data" in st.session_state:
-            st.info("已加载复盘数据")
+            filename = st.session_state.get("replay_filename", "未知")
+            st.info(f"已加载: {filename}")
     
     # 依赖检查（不显示警告，仅在需要时提示）
     # 查看复盘不需要游戏引擎，所以不需要显示警告
@@ -549,13 +616,52 @@ def main():
                 # 投票阶段
                 if phases.get("voting"):
                     st.markdown("#### 🗳️ 投票阶段")
+                    votes = []
+                    hunter_shots = []
+                    wolf_king_shots = []
+                    idiot_reveals = []
+                    
                     for event in phases["voting"]:
-                        if event.get("event_type") == "vote":
+                        event_type = event.get("event_type", "")
+                        
+                        if event_type == "vote":
                             content = event.get("content", {})
                             if isinstance(content, dict):
                                 voter_id = event.get('player_id')
                                 target_id = content.get('target_id')
+                                votes.append((voter_id, target_id))
+                        
+                        elif event_type == "hunter_shot":
+                            player_id = event.get('player_id')
+                            content = event.get("content", "")
+                            hunter_shots.append((player_id, content))
+                        
+                        elif event_type == "wolf_king_shot":
+                            player_id = event.get('player_id')
+                            content = event.get("content", "")
+                            wolf_king_shots.append((player_id, content))
+                        
+                        elif event_type == "idiot_revealed":
+                            player_id = event.get('player_id')
+                            idiot_reveals.append(player_id)
+                    
+                    # 显示投票
+                    if votes:
+                        st.markdown("**📊 投票详情：**")
+                        for voter_id, target_id in votes:
                                 st.text(f"  - {format_player_id(voter_id)} 投票给 {format_player_id(target_id)}")
+                    
+                    # 显示猎人开枪
+                    for player_id, content in hunter_shots:
+                        st.success(f"**🔫 猎人开枪**：{format_player_id(player_id)} {content}")
+                    
+                    # 显示狼王开枪
+                    for player_id, content in wolf_king_shots:
+                        st.warning(f"**👑🐺 狼王开枪**：{format_player_id(player_id)} {content}")
+                    
+                    # 显示白痴翻牌
+                    for player_id in idiot_reveals:
+                        st.info(f"**🤡 白痴翻牌**：{format_player_id(player_id)} 翻牌免死，失去投票权但保留发言权")
                 
                 # 如果是最后一轮且游戏结束，显示游戏结束信息
                 if is_last_round and game_result:
@@ -594,6 +700,34 @@ def main():
                             st.markdown(f"  - {player_info}")
                     else:
                         st.markdown("  - 无")
+        
+        # 显示新系统数据（如果存在）
+        if "info_flow" in replay or "player_memories" in replay or "message_bus" in replay:
+            st.markdown("---")
+            st.markdown("### 🔍 新系统数据")
+            
+            with st.expander("📊 数据详情", expanded=False):
+                if "message_bus" in replay:
+                    message_bus = replay["message_bus"]
+                    st.markdown("#### 📨 消息总线")
+                    total_messages = message_bus.get("total_messages", 0)
+                    st.metric("总消息数", total_messages)
+                    
+                    if "statistics" in message_bus:
+                        stats = message_bus["statistics"]
+                        st.json(stats)
+                
+                if "info_flow" in replay:
+                    st.markdown("#### 📋 信息流")
+                    info_flow = replay["info_flow"]
+                    st.json(info_flow)
+                
+                if "player_memories" in replay:
+                    st.markdown("#### 🧠 玩家记忆")
+                    memories = replay["player_memories"]
+                    for player_id, memory in memories.items():
+                        with st.expander(f"玩家 {player_id} 的记忆"):
+                            st.json(memory)
     
     else:
         # 欢迎页面
@@ -607,12 +741,14 @@ def main():
         
         ### 当前配置
         
-        - **默认12人局**: 4民、4狼、预女猎白
-        - **支持角色**: 狼人、村民、预言家、女巫、猎人、白痴
+        - **默认12人局**: 预女猎白+狼王（4民、4狼、预女猎白）
+        - **支持角色**: 狼人、狼王、村民、预言家、女巫、猎人、白痴
         - **游戏特性**: 
           - 狼人团队协商攻击目标
           - 警长竞选和发言顺序控制
+          - 狼王开枪、猎人开枪、白痴翻牌等特殊技能
           - 完整的事件记录和复盘系统
+          - 消息总线、玩家记忆等新系统数据
         
         ### 使用提示
         

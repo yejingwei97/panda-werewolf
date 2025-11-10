@@ -20,9 +20,16 @@ class Player:
         # 女巫特殊属性
         self.has_antidote: bool = False  # 是否有解药（女巫专用）
         self.has_poison: bool = False  # 是否有毒药（女巫专用）
-        self.was_poisoned: bool = False  # 是否被女巫毒死（猎人专用，被毒死不能开枪）
+        self.was_poisoned: bool = False  # 是否被女巫毒死（猎人/狼王专用，被毒死不能开枪）
+        self.antidote_used_on_self: bool = False  # 女巫是否已对自己使用过解药（首夜后不可自救）
         # 白痴特殊属性
         self.idiot_revealed: bool = False  # 是否已发动白痴技能（被投票淘汰但未死亡）
+        self.idiot_can_speak: bool = True  # 白痴是否保留发言权（翻牌后失去投票权但保留发言权）
+        # 猎人特殊属性
+        self.hunter_shot_used: bool = False  # 猎人是否已使用开枪技能
+        # 狼王特殊属性
+        self.wolf_king_shot_used: bool = False  # 狼王是否已使用开枪技能
+        self.is_suicide: bool = False  # 是否是自爆（自爆的狼王不能开枪）
     
     def kill(self, death_type: str = "normal"):
         """

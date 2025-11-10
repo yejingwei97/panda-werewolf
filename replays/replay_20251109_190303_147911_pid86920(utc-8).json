@@ -1,0 +1,145 @@
+{
+  "game_info": {
+    "total_players": 12,
+    "game_start_time": "20251109_190303_147911_pid86920",
+    "sheriff_id": null,
+    "total_rounds": 0,
+    "game_result": null
+  },
+  "players": [
+    {
+      "player_id": 1,
+      "name": "Player 1",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 2,
+      "name": "Player 2",
+      "role": "女巫",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 3,
+      "name": "Player 3",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 4,
+      "name": "Player 4",
+      "role": "猎人",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 5,
+      "name": "Player 5",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 6,
+      "name": "Player 6",
+      "role": "预言家",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 7,
+      "name": "Player 7",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 8,
+      "name": "Player 8",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 9,
+      "name": "Player 9",
+      "role": "白痴",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 10,
+      "name": "Player 10",
+      "role": "村民",
+      "team": "good",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 11,
+      "name": "Player 11",
+      "role": "狼人",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    },
+    {
+      "player_id": 12,
+      "name": "Player 12",
+      "role": "狼王",
+      "team": "evil",
+      "is_sheriff": false,
+      "final_status": "alive",
+      "speeches_count": 0,
+      "votes_count": 0,
+      "night_actions_count": 0
+    }
+  ],
+  "rounds": [],
+  "game_history": []
+}
