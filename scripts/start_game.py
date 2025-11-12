@@ -121,7 +121,7 @@ def main():
             print("AI狼人杀游戏 - 使用千问模型")
             print("=" * 60)
             print()
-            engine = GameEngine(num_players=config.game.default_num_players)
+            engine = GameEngine(num_players=config.game.default_num_players, board_name=config.game.default_board)
             result = await engine.run_game()
             print("\n" + "=" * 60)
             print("游戏结束！")

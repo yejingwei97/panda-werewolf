@@ -40,13 +40,13 @@ def _get_project_root() -> str:
 class GameEngine:
     """游戏引擎"""
     
-    def __init__(self, num_players: int = 12, board_name: Optional[str] = None):
+    def __init__(self, num_players: int = None, board_name: Optional[str] = None):
         """
         初始化游戏引擎
         
         Args:
             num_players: 玩家数量（当board_name为None时使用）
-            board_name: 游戏板型名称（如"预女猎白+狼王"，优先级高于num_players）
+            board_name: 游戏板型名称
         """
         # 配置游戏板型
         if board_name and board_name in BOARD_CONFIGS:

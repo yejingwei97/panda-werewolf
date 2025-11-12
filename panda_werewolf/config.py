@@ -101,10 +101,10 @@ BOARD_CONFIGS = {
 class GameConfig:
     """游戏配置"""
     # 默认玩家数量
-    default_num_players: int = 12
+    default_num_players: int = 9
     
     # 默认板型
-    default_board: str = "预女猎白+狼王"
+    default_board: str = "标准9人局"
     
     # 最大游戏轮次
     max_rounds: int = 20

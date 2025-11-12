@@ -67,7 +67,7 @@ class NightPhase:
                 previous_discussions = all_discussions.copy() if all_discussions else None
                 
                 # 打印第一个和第二个狼人的prompt（仅用于排查问题）
-                if idx < 2:
+                if idx == 2:
                     prompt = PromptBuilder.build_night_action_prompt(
                         werewolf, self.game_state, "werewolf_discussion",
                         discussion_round=1,

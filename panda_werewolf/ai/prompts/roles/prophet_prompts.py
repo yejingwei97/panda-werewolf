@@ -23,54 +23,38 @@ class ProphetPrompts:
         Returns:
             完整的提示词
         """
-        # 获取白天发言信息，帮助预言家做决策
+        # 获取当轮白天的最近发言（最多5条，简要预览）
         recent_speeches = []
-        for event in game_state.game_history[-20:]:  # 最近20个事件
+        for event in game_state.game_history[-20:]:
             if event.event_type == "speech" and event.round_number == game_state.round_number:
-                speaker = next((p for p in game_state.players if p.player_id == event.player_id), None)
-                if speaker:
-                    speech_preview = str(event.content)[:100] + "..." if len(str(event.content)) > 100 else str(event.content)
-                    recent_speeches.append(f"{format_player_id(event.player_id)}: {speech_preview}")
-        
+                preview = str(event.content)
+                preview = preview[:100] + "..." if len(preview) > 100 else preview
+                recent_speeches.append(f"{format_player_id(event.player_id)}: {preview}")
         speeches_context = "\n".join(recent_speeches[-5:]) if recent_speeches else "暂无发言信息"
         
-        prompt = f"""你是预言家，现在是夜晚阶段，你可以查验一名玩家的身份。
+        # 近3次查验记录（如有）
+        history_checks = (
+            "\n".join([
+                f"第{act.get('round', '?')}轮: 验 {format_player_id(act.get('target_id'))} → {act.get('result', '?')}"
+                for act in player.night_actions[-3:]
+            ]) if getattr(player, "night_actions", None) else "暂无历史查验"
+        )
+        
+        prompt = f"""你是预言家，现在是夜晚查验阶段。
 
 {build_role_strategy_text(player, game_state)}
 
-=== 当前状态 ===
-轮次：第 {game_state.round_number} 轮
-存活玩家：{", ".join([f"{format_player_id(p.player_id)} ({p.name})" for p in game_state.alive_players if p.player_id != player.player_id])}
+=== 要点（简版）===
+- 优先验关键位/模糊位；有线索时围绕链路扩展
+- 首夜可盲验；后续结合发言与票型
+- 仅用已公开信息，不泄露他人特权细节
 
-=== 你的历史查验 ===
-{chr(10).join([f"第{action.get('round', '?')}轮: 查验{format_player_id(action.get('target_id'))}, 结果: {action.get('result', '?')}" 
-              for action in player.night_actions[-3:]]) if player.night_actions else "暂无历史查验"}
+=== 当前信息 ===
+- 存活（除你）：{", ".join([f"{format_player_id(p.player_id)} ({p.name})" for p in game_state.alive_players if p.player_id != player.player_id])}
+- 最近发言：{speeches_context}
+- 历史查验：{history_checks}
 
-=== 最近发言（如果有） ===
-{speeches_context}
-
-💭 预言家查验战术思考：
-预言家查验是核心能力，查验目标的选择需要战术考量：
-
-**查验策略思考：**
-- 如果白天发言有可疑的，查验验证的收益是什么？
-- 查验关键位置（如警长、关键发言者）的价值是什么？
-- 如果之前有金水，查验金水的关联玩家的目的是什么？
-- 如果之前有查杀，查验与查杀相关的玩家的目的是什么？
-- 查验发言少、存在感低的玩家的价值是什么？
-- 当前场上局势、轮次、存活人数，如何影响你的查验选择？
-
-**首夜策略思考：**
-- 第一夜盲查（随机选择或基于位置）的利弊是什么？
-- 有针对性的查验（比如查中间位置、查某个号码）的利弊是什么？
-
-**后续轮次策略思考：**
-- 如何根据白天发言选择最可疑的目标？
-- 如何通过查验关键位置建立信息链？
-- 如何根据已掌握的查杀/金水信息扩展？
-
-请分析局势，思考最值得查验的目标。
-请以JSON格式返回：{{"target_id": <玩家编号>, "reason": "<选择理由，说明战术考量>"}}"""
+请以JSON返回：{{"target_id": <玩家编号>, "reason": "<1句关键依据>"}}"""
         
         return prompt
     

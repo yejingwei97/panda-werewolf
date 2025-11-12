@@ -22,8 +22,8 @@ async def main():
         # 从统一配置读取默认玩家数
         num_players = config.game.default_num_players
         
-        # 创建游戏引擎（默认12人局：4民、4狼、预女猎白）
-        engine = GameEngine(num_players=num_players)
+        # 创建游戏引擎
+        engine = GameEngine(num_players=num_players, board_name=config.game.default_board)
         
         # 运行游戏
         result = await engine.run_game()

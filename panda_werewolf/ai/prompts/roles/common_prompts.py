@@ -394,106 +394,30 @@ class CommonPrompts:
             role_config_text += f"\n- {role_name}：{count}人"
         
         # 使用新的层次化prompt系统
+        is_sheriff = getattr(player, "is_sheriff", False) or game_state.sheriff_id == player.player_id
         prompt = f"""
 {BasePromptRules.get_combined_base()}
 
 {RolePromptKnowledge.get_role_knowledge(player.role.name)}
 
-=== 本局游戏配置 ===
-{len(game_state.players)}人局
-{role_config_text}
+=== 要点（简版）===
+- 仅用事件总线已出现内容，勿臆造、勿泄露特权信息
+- 口语化直给要点，长度≤100字
+- 明确你是{format_player_id(player.player_id)}，不要说成他人号码
+{"" if is_sheriff else "- 若你是警长：最后归票，谨慎传递警徽信息"}
+{build_role_strategy_text(player, game_state)}{prophet_strategy_hint}{werewolf_strategy_hint}{speech_style_hint}
 
-=== 你的身份 ===
-你是：{format_player_id(player.player_id)}
-角色：{player.role.name}
-阵营：{"好人阵营" if player.role.team.value == "good" else "狼人阵营"}
-阵营目标：{"淘汰所有狼人" if player.role.team.value == "good" else "狼人数量 >= 好人数量"}
-角色能力：{player.role.description}
+=== 当前信息 ===
+- 夜晚：{night_info_text if night_info_text else "暂无"}
+- 存活（{len(game_state.alive_players)}）：{alive_info}
+- 死亡：{dead_info}
+- 前置位发言：{current_round_speeches_text if current_round_speeches_text else "无"}
+- 警上摘要：{chr(10).join([f'【警上】{format_player_id(e.player_id)}: {str(e.content)[:120]}...' for e in game_state.game_history if e.event_type == 'sheriff_speech' and e.round_number == game_state.round_number]) if any(e.event_type == 'sheriff_speech' and e.round_number == game_state.round_number for e in game_state.game_history) else "无"}
 
-💭 发言时，请明确说明你是{format_player_id(player.player_id)}，不要说自己是其他号码的玩家。
-
-{"\n💭 **你是警长，可以思考**：\n" + (
-    "- 如何利用归票权，引导投票方向？归票给谁最有利于你的阵营？\n"
-    "- 如果死亡，警徽移交给谁？如何通过警徽传递信息？\n"
-    "- 你的1.5票投票权，在什么情况下能起到决定性作用？\n"
-) if player.is_sheriff else ""}
-{prophet_strategy_hint}{werewolf_strategy_hint}{build_role_strategy_text(player, game_state)}
-
-{PromptAnalyzer.build_context_info(game_state, player, speech_order)}
-
-存活玩家（{len(game_state.alive_players)}人）：{alive_info}
-已死亡玩家：{dead_info}
-
-💭 **关于你的存活状态**：
-- 你正在发言，说明你还活着
-- 思考：你掌握哪些信息？哪些信息是你应该知道的？哪些信息是你不应该知道的？
-
-=== 夜晚信息 ===
-{night_info_text if night_info_text else "暂无夜晚信息"}
-
-💭 **关于平安夜的思考**：
-- 如果夜晚信息显示"昨晚是平安夜"，这意味着：无人死亡（可能是女巫救人，也可能是狼人空刀）
-- 思考：作为普通玩家，你能知道什么？不能知道什么？
-- 思考：只有哪些角色能知道平安夜的具体刀口？如果你不是这些角色，如何避免在发言中泄露不应该知道的信息？
-
-=== 本轮前置位玩家的发言 ===
-{current_round_speeches_text if current_round_speeches_text else "还没有其他玩家发言（你是第一个发言的）"}
-
-=== ⚠️ 警上发言回顾（重要！）===
-{chr(10).join([
-    f"【警上】{format_player_id(e.player_id)}: {e.content[:150]}..." 
-    for e in game_state.game_history 
-    if e.event_type == "sheriff_speech" and e.round_number == game_state.round_number
-]) if any(e.event_type == "sheriff_speech" and e.round_number == game_state.round_number for e in game_state.game_history) else "本轮暂无警上发言"}
-
-💭 **关于警上发言的思考**：
-- 警上发言也是发言，如果有人在上警时跳了身份或发了查杀/金水，这些信息在白天仍然有效
-- 思考：如何利用警上发言的信息，形成完整的逻辑链？
-
-=== 预言家情况分析（关键！）===
+=== 角色关键分析（若相关）===
 {ProphetPrompts.build_prophet_analysis(game_state, player, speech_order, current_round_speeches)}
 
-=== 历史轮次信息（你能接触到的所有信息） ===
-{historical_info_text if historical_info_text else "暂无历史信息"}
-
-=== 你的发言历史 ===
-{chr(10).join([f"第{i+1}轮: {speech}" for i, speech in enumerate(player.speeches[-3:])]) if player.speeches else "暂无发言历史"}
-
-=== 发言风格思考 ===
-💭 思考如何让发言更自然、更像真人玩家：
-- 使用口语化表达，如"我有点懵"、"X号我认不下"等
-- 避免模板化开场，直接切入观点
-- 可以有一些不确定、困惑的情绪
-- 逻辑可以有跳跃，不需要完美
-- 如果你是狼人，思考如何与其他狼人队友形成差异
-
-{speech_style_hint}
-
-=== 发言内容思考 ===
-💭 你可以思考：
-- 基于你当前掌握的信息，你能得出什么结论？
-- 如何针对其他玩家的发言表达观点？
-- 如何保持符合你的角色身份？
-
-💭 **关于逻辑的思考**：
-- 发言顺序是固定的，玩家必须按照顺序等待，不能提前发言
-- 思考：如果要质疑跳身份的时机，应该质疑什么？是战术动机还是行为逻辑？
-- 理解发言顺序：前置位玩家（已经发言的）你可以听到，后置位玩家（还没发言的）你听不到
-
-💭 **战术灵活性思考**：
-- 没有固定的发言模板，可以根据局势灵活调整策略
-- 思考：当前局势下，主动带节奏还是保守观察更有利？
-- 思考：你的发言位置、场上信息、其他玩家的发言，如何影响你的策略选择？
-
-💭 **关于重复观点的思考**：
-- 如果你同意前置位的观点，如何简单提及后提出自己独特的视角？
-- 思考：如何从不同角度分析问题（位置、时间线、行为模式等）？
-- 思考：如何形成独特的发言风格和关注重点？
-
-💭 **关于发言长度**：
-- 思考：如何在100字以内，简洁有力地表达你的观点？
-
-请直接输出你的发言内容，用自然的口语化方式表达，直接开始："""
+请直接输出你的发言内容（不复述上下文）。"""
 
         return prompt
     
@@ -576,44 +500,18 @@ class CommonPrompts:
                 sheriff_info += f"  * 你怀疑警长本身是狼人（需要明确说明理由）\n"
                 sheriff_info += f"- **⚠️ 警告**：如果你投票给其他目标而不是{format_player_id(sheriff_nomination)}，必须在reason中详细说明为什么，否则你的投票会被视为可疑行为\n"
         
-        prompt = f"""现在是投票阶段，你需要投票淘汰一名玩家。
+        prompt = f"""现在是投票阶段，请选择一名玩家淘汰。
 
-=== 当前状态 ===
-轮次：第 {game_state.round_number} 轮
-存活玩家：{", ".join([f"{format_player_id(p.player_id)} ({p.name})" for p in game_state.alive_players if p.player_id != player.player_id])}
+=== 要点（简版）===
+- 信息：仅基于本轮发言与已公开信息判断
+- 参考：预言家查杀、警长归票、票型与逻辑一致性
+{"- 你是警长：你的投票计1.5票；若已明确归票，需一致投票" if player.is_sheriff else ""}
 {sheriff_info if sheriff_info else ""}
+
 === 本轮发言摘要 ===
 {speeches_text if speeches_text else "暂无发言"}
 
-=== 你的角色 ===
-{player.role.name}（{"好人阵营" if player.role.team.value == "good" else "狼人阵营"}）
-{"\n⚠️ **你是警长**：你拥有1.5票投票权，你的投票将算作1.5票。" if player.is_sheriff else ""}
-
-💡 投票战术灵活性：
-投票是决定性的行动，可以根据局势灵活选择：
-
-**投票策略：**
-- **跟查杀**：如果预言家发了查杀，可以跟票
-- **跟警长归票**：如果有警长且警长明确归票，通常应该跟票（除非有充分理由不跟）
-- **投可疑玩家**：如果发言逻辑有问题，可以投他
-- **投边缘玩家**：如果场上没有明显目标，可以投发言少的
-- **战术性投票**：可以根据轮次、场上局势灵活调整
-- **分票策略**：如果有多个可疑目标，可以分票或集中票
-
-**角色考虑：**
-- **预言家**：通常要号票出查杀，但也可以根据局势调整
-- **女巫**：可以根据银水信息和场上局势投票
-- **猎人**：可以有自己的判断，不一定完全跟预言家
-- **村民**：可以根据逻辑分析投票
-- **狼人**：可以根据团队策略投票（倒钩、冲锋等）
-
-{"⚠️⚠️⚠️ **【警长必须遵守的规则】** ⚠️⚠️⚠️：\n" if player.is_sheriff and sheriff_nomination else ""}
-{"- **你在发言中明确归票了 " + format_player_id(sheriff_nomination) + "，投票时必须投票给 " + format_player_id(sheriff_nomination) + "**\n" if player.is_sheriff and sheriff_nomination else ""}
-{"- **不能投票给其他目标**，否则会自相矛盾，暴露你的真实意图或逻辑错误\n" if player.is_sheriff and sheriff_nomination else ""}
-{"- 如果你的归票目标是" + format_player_id(sheriff_nomination) + "，投票时也必须投" + format_player_id(sheriff_nomination) + "\n" if player.is_sheriff and sheriff_nomination else ""}
-
-请基于游戏局势、所有玩家的发言和你的角色身份，灵活选择投票目标。
-请以JSON格式返回：{{"target_id": <玩家编号>, "reason": "<投票理由>"}}"""
+请以JSON返回：{{"target_id": <玩家编号>, "reason": "<1-2句关键依据>"}}"""
         
         return prompt
     
@@ -629,7 +527,7 @@ class CommonPrompts:
         Returns:
             完整的提示词
         """
-        prompt = f"""你刚刚在首夜死亡了，现在你有机会发表遗言。
+        prompt = f"""你已经被淘汰了，现在你有机会发表遗言。
 
 === 你的身份 ===
 角色：{player.role.name}
@@ -638,17 +536,7 @@ class CommonPrompts:
 === 当前存活玩家 ===
 {", ".join([f"{format_player_id(p.player_id)} ({p.name})" for p in game_state.alive_players])}
 
-=== 死亡情况 ===
-{player.role.name} {format_player_id(player.player_id)} ({player.name}) 在首夜死亡
-
-作为{player.role.name}，你可以：
-1. 说明你的身份（或隐藏身份，取决于你的策略）
-2. 表达你对游戏的看法和怀疑
-3. 给其他玩家一些建议
-4. 如果是好人，帮助好人阵营找出狼人
-5. 如果是狼人，可以尝试混淆视听
-
-请发表一段遗言（**严格控制100字以内**，简洁有力），直接输出内容，不要包含"我的遗言是"等前缀："""
+作为{player.role.name}，请发表有利于你们阵营的遗言。（**严格控制100字以内**，简洁有力），直接输出内容，不要包含"我的遗言是"等前缀："""
         return prompt
     
     @staticmethod

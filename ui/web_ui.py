@@ -428,6 +428,7 @@ def main():
         replay = st.session_state.replay_data
         
         st.markdown("### 📖 游戏复盘")
+        player_lookup = {p.get("player_id"): p for p in replay.get("players", [])}
         
         # 显示基本信息
         game_info = replay.get("game_info", {})
@@ -481,6 +482,27 @@ def main():
             is_last_round = (round_num == total_rounds)
             with st.expander(f"Round {round_num}" + (" 🏁" if is_last_round and game_result else ""), expanded=False):
                 phases = round_data.get("phases", {})
+                
+                # 统计本轮淘汰与遗言
+                elimination_entries = []
+                voting_events = phases.get("voting") or []
+                if voting_events:
+                    last_words_map = {}
+                    for event in voting_events:
+                        if event.get("event_type") == "last_words" and event.get("player_id"):
+                            last_words_map[event["player_id"]] = event.get("content", "")
+                    for event in voting_events:
+                        if event.get("event_type") == "death" and event.get("player_id"):
+                            player_id = event["player_id"]
+                            player_info = player_lookup.get(player_id, {})
+                            role_name = player_info.get("role", "未知")
+                            elimination_entries.append({
+                                "player_id": player_id,
+                                "player_name": format_player_id(player_id),
+                                "role": role_name,
+                                "reason": event.get("content", ""),
+                                "last_words": last_words_map.get(player_id)
+                            })
                 
                 # 显示当前轮次的存活玩家信息（从day阶段的事件中获取）
                 if phases.get("day"):
@@ -662,6 +684,26 @@ def main():
                     # 显示白痴翻牌
                     for player_id in idiot_reveals:
                         st.info(f"**🤡 白痴翻牌**：{format_player_id(player_id)} 翻牌免死，失去投票权但保留发言权")
+                
+                if elimination_entries:
+                    st.markdown("#### 🕯️ 本轮出局与遗言")
+                    for entry in elimination_entries:
+                        role_text = format_role_name(entry["role"]) if entry["role"] else "未知"
+                        reason_text = entry["reason"] if isinstance(entry["reason"], str) else str(entry["reason"])
+                        last_words_block = ""
+                        if entry["last_words"]:
+                            formatted_last_words = entry["last_words"].replace("\n", "<br>")
+                            last_words_block = f"<div style='margin-top:8px;padding:10px;background-color:#fef8ec;border-radius:4px;'><b>遗言：</b>{formatted_last_words}</div>"
+                        st.markdown(
+                            f"""
+                            <div style="background-color:#fff0f0;border-left:4px solid #d9534f;padding:12px;margin:8px 0;border-radius:6px;">
+                                <div style="font-weight:bold;font-size:1.05em;">{entry['player_name']} · {role_text}</div>
+                                <div style="color:#7f1d1d;margin-top:6px;">淘汰原因：{reason_text or '无'}</div>
+                                {last_words_block}
+                            </div>
+                            """,
+                            unsafe_allow_html=True
+                        )
                 
                 # 如果是最后一轮且游戏结束，显示游戏结束信息
                 if is_last_round and game_result:
